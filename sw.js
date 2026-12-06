@@ -1,6 +1,6 @@
 /* Service worker — app shell offline, amigável a updates. Só ativa em http(s). */
 const PREFIXO = 'wbrc-shell-';
-const CACHE = PREFIXO + 'v24';
+const CACHE = PREFIXO + 'v25';
 const ASSETS = [
   './brew.html',
   './manifest.webmanifest',

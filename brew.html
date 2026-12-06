@@ -384,6 +384,9 @@ border-radius:10px;cursor:pointer;font-family:inherit;transition:transform .1s,b
 .finish-tip{font-size:14px;font-weight:700;color:var(--green);line-height:1.45;
 text-align:center;max-height:0;opacity:0;overflow:hidden;transition:max-height .25s,opacity .25s,margin .25s}
 .finish-tip.show{max-height:140px;opacity:1;margin-bottom:22px}
+/* v27 · a dica da torra (o mesmo café azedo três vezes): o terra do «valor alterado», logo abaixo da dica */
+.finish-torra{color:var(--terra-text)}
+.finish-tip.show+.finish-torra.show{margin-top:-10px}
 /* ══ MEMÓRIA NA TELA SETUP ══ */
 .setup-memory{display:none;background:var(--green-bg);border:2px solid var(--green);
 border-radius:12px;padding:12px 14px;margin-bottom:16px;flex-direction:column;gap:3px}
@@ -391,6 +394,18 @@ border-radius:12px;padding:12px 14px;margin-bottom:16px;flex-direction:column;ga
 .setup-memory .sm-label{font-size:10px;font-weight:800;color:var(--green);
 text-transform:uppercase;letter-spacing:1px}
 .setup-memory .sm-tip{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+/* v29 · o aviso do silencioso (só no iPhone e no iPad, até o primeiro preparo): o desenho da nota da
+   receita, com o azul-gelo do Flash Brew no lugar do terra */
+.silent-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:var(--surface);
+border:2px solid var(--border);border-left:4px solid var(--ice);border-radius:13px;padding:12px 14px;margin-bottom:16px}
+.silent-note[hidden]{display:none}
+.sn-ic{font-size:20px;line-height:1;flex-shrink:0}
+.sn-body{flex:1 1 12em;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sn-l{font-size:10px;font-weight:800;color:var(--ice);text-transform:uppercase;letter-spacing:1px}
+.sn-t{font-size:13px;font-weight:500;color:var(--text);line-height:1.45}
+.sn-ok{min-height:44px;min-width:44px;padding:0 16px;margin-left:auto;border-radius:12px;cursor:pointer;
+background:transparent;border:1.5px solid var(--ice);color:var(--ice);font-family:inherit;font-size:13px;font-weight:800}
+.sn-ok:active{background:var(--ice);color:var(--bg)}
 /* nota por despejo (variantes Kasuya) */
 .pour-note{display:block;font-weight:600;color:var(--text-muted);
 font-size:10.5px;margin-top:2px}
@@ -1191,6 +1206,18 @@ column-gap:12px;row-gap:7px;align-items:center}
 .next-content.has-temp .next-countdown{grid-column:3;grid-row:1}
 .next-content.has-temp .next-temp{grid-column:2;grid-row:2;justify-self:start}
 .temp-chip.changed.next-temp{font-size:12px;padding:5px 10px;box-shadow:none}
+/* v30 · a faixa com fonte grande (item 16 do plano até a volta). A régua é a fonte do texto da faixa
+   (13px): quando a faixa tem menos de 20 vezes essa fonte (fonte do sistema de ~130 % em diante, ou o
+   zoom), o rótulo e o relógio ficam em cima e o texto desce inteiro, quebrando onde precisar. Abaixo
+   disso, a regra da r04 continua: o alvo da balança nunca some, e quem encolhe é o nome. */
+.next-bar{container-type:inline-size;font-size:13px}
+@container (max-width:20em){
+.next-content,.next-content.has-temp{display:flex;flex-wrap:wrap;row-gap:4px}
+.next-content .next-action{order:3;flex:1 1 100%;white-space:normal;overflow:visible}
+.next-content .next-action.na-pour{flex-wrap:wrap}
+.next-content .na-name{white-space:normal;overflow:visible}
+.next-content.has-temp .next-temp{order:4}
+}
 /* 320 px: sem o ícone e com menos respiro, "2º Despejo · até 500 ml" cabe inteiro */
 @media (max-width:340px){
 .next-content.is-pour{gap:8px}
@@ -1258,6 +1285,238 @@ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:
 #bld-save{height:50px;bottom:max(10px,env(safe-area-inset-bottom))}
 #s-builder .bld-spacer{height:calc(76px + env(safe-area-inset-bottom))}
 }
+
+/* ═══ v9 · HISTÓRICO ═══
+   O app já gravava cada preparo; esta camada só mostra. */
+/* Entrada: no canto superior direito do cabeçalho, na linha do selo do Instagram.
+   Ao lado do contador, o título quebrava em 320 px e o cabeçalho crescia 44 px.
+   Fora do fluxo (absoluto) e oculto sem registro: a lista não muda um pixel.
+   Relógio em cima e número embaixo, como o contador logo abaixo: 44 × 44 até com 300. */
+.s1-top{position:relative}
+.hist-btn{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,calc(50% - 310px));
+display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+min-width:44px;height:44px;padding:0 6px;border-radius:13px;border:1.5px solid var(--border);
+background:var(--surface);color:var(--text);font-family:'JetBrains Mono',monospace;
+font-size:11px;font-weight:700;line-height:1;cursor:pointer;
+transition:background .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.hist-btn:active{transform:scale(.94);border-color:var(--green)}
+.hist-btn[hidden]{display:none}
+.hist-btn .hb-ic{font-size:16px;line-height:1}
+/* Tela: nav, faixa fixa com o filtro e o resumo (como o resumo do construtor) e a
+   lista, que rola. */
+.hist-bar{flex-shrink:0;padding:10px max(20px,calc(50% - 310px)) 11px;border-bottom:1px solid var(--border)}
+.hist-bar .chips{margin-top:0}
+.hist-sum{margin-top:9px;min-height:18px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text-dim)}
+#s-history .s2-body{padding-top:16px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.hist-day{margin-bottom:20px}
+/* a contagem do dia herdaria 75% de opacidade do cabeçalho de ano: 3,2:1 */
+.hist-day .yh-n{opacity:1;color:var(--text-dim)}
+#hist-del{margin-top:4px}
+/* Cartão: mesma pele do cartão de receita, mas não é botão — não reage ao toque. */
+.hist-card{border-radius:14px;padding:13px 15px;margin-bottom:9px;border:2px solid var(--border);
+background:linear-gradient(155deg,var(--surface-2) 0%,var(--surface) 62%);box-shadow:var(--sh-sm)}
+.hc-top{display:flex;align-items:baseline;gap:9px}
+.hc-ic{flex-shrink:0;font-size:16px;line-height:1.2}
+.hc-name{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:-.3px;color:var(--text);overflow-wrap:anywhere}
+.hc-hour{flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--text-dim)}
+.hc-time{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:7px}
+.hc-real{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;line-height:1.1;
+color:var(--text);font-variant-numeric:tabular-nums}
+.hc-time .fin-cmp{margin-top:0}
+.hc-meta{margin-top:8px;font-size:12px;font-weight:600;line-height:1.45;color:var(--text-dim);overflow-wrap:anywhere}
+.hc-auto{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--text-dim)}
+.hc-tip{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);
+font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text)}
+.hc-tip.none{font-weight:500;color:var(--text-dim)}
+/* dica de duas partes (acidez · força): um conselho por linha */
+.hc-part{display:block}
+.hc-part+.sr-only+.hc-part{margin-top:3px}
+.hist-sum b{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text)}
+@media (orientation:landscape) and (max-height:520px){
+#s-history .s2-nav{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+.hist-bar{padding-top:6px;padding-bottom:6px}
+.hist-sum{margin-top:5px}
+}
+
+/* ═══ v10 · CONSTRUTOR SEM PERDAS ═══
+   Nome e nota por despejo, pausa com nome por intervalo, nome e pausa na
+   drenagem. Tudo fechado por padrão: só aparece o que foi preenchido. */
+.bp-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}
+.bp-link{min-height:44px;min-width:44px;padding:0 2px;background:none;border:none;color:var(--green);
+font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:left}
+.bp-link:active{opacity:.7}
+.bp-more{display:grid;gap:6px;margin-top:10px}
+.bp-more .fld-l{margin:4px 0 0}
+.bld-pour.is-pause{border-top-style:dashed;padding-top:10px}
+#bld-drain-w .bld-pour.is-pause{border-top:1px dashed var(--border)}
+.pour-time.pause{color:var(--blue);background:var(--blue-bg)}
+.is-pause .bld-fields{margin-bottom:10px}
+/* nome dado pelo barista quebra em vez de sumir na reticência */
+#s-builder .bp-l{white-space:normal;overflow-wrap:anywhere}
+/* ══ v26 · CONSTRUTOR DE IMERSÃO ══ etapas depois da água (espera ou ação) e o nome do fim.
+   Mesmas peças do construtor: linha tracejada como a da pausa, o chip azul da espera e o verde
+   da ação (o mesmo verde do cartão de ação do preparo). */
+#bld-etapas .be-title{margin:10px 0 4px}
+.bld-pour.is-etapa{border-top-style:dashed;padding-top:10px}
+.pour-time.etapa{color:var(--blue);background:var(--blue-bg)}
+.is-etapa.is-act .pour-time.etapa{color:var(--green);background:var(--green-bg)}
+.be-kind{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.be-k{min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;background:var(--bg);
+border:1.5px solid var(--border);color:var(--text-dim);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.be-k.on{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.be-k:active{transform:scale(.94)}
+#bld-end .bp-more{margin-top:6px}
+#bld-end .be-kind{margin:2px 0 4px}
+/* ══ v21 · CAFÉ E MOAGEM NA TELA FINAL ══ */
+/* A tela final rola desde o topo: as margens automáticas centram quando cabe e não cortam o
+   ícone quando não cabe (em 844×390 ele ficava 68 px acima da tela, sem rolagem que o
+   alcançasse). Nada nela encolhe: o botão «Nova Extração» caía para 21 px em 320×568. */
+.finish-overlay{justify-content:flex-start}
+.finish-overlay>*{flex-shrink:0}
+.finish-overlay>:first-child{margin-top:auto}
+.finish-overlay>:last-child{margin-bottom:auto}
+.finish-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;
+width:100%;max-width:300px;margin-bottom:18px}
+.fn-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fn-lab{font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
+.fn-in{width:100%;min-width:0;height:44px;background:var(--surface);border:2px solid var(--border);
+border-radius:10px;color:var(--text);font-family:inherit;font-size:16px;font-weight:600;padding:0 10px}
+.fn-in::placeholder{color:var(--text-muted);font-weight:500}
+.fn-in:focus{outline:none;border-color:var(--green)}
+.hc-note{font-size:12px;font-weight:600;color:var(--text-dim);line-height:1.4;overflow-wrap:anywhere;margin-top:2px}
+/* tela baixa: a xícara decorativa sai para a avaliação inteira caber sem rolar (320×568) */
+@media (max-height:700px){.finish-icon{display:none}.finish-title{margin-top:auto}}
+/* ══ v22 · PREPARAR DE NOVO ══ */
+.hc-act{display:flex;justify-content:flex-end;margin-top:10px}
+.hc-redo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;
+background:transparent;border:2px solid var(--border);border-radius:10px;color:var(--green);
+font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.hc-redo:active{transform:scale(.97)}
+.hc-redo:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* ══ v23 · SEUS DADOS E CÓPIA DE SEGURANÇA ══ */
+.data-foot{margin-top:22px}
+.data-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 14px;
+border-radius:13px;border:2px solid var(--border);background:transparent;color:var(--text-dim);
+font-family:inherit;font-size:14px;font-weight:800;line-height:1.3;text-align:center;cursor:pointer}
+.data-link:active{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+#hist-data{margin:4px 0 10px}
+#s-data .s2-body{padding-top:12px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.dt-intro{margin:0 0 16px;font-size:13px;font-weight:500;line-height:1.5;color:var(--text-dim)}
+.dt-card{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:2px solid var(--border);
+border-radius:16px;padding:16px;margin-bottom:14px}
+.dt-lab{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim)}
+.dt-count{font-size:15px;font-weight:700;line-height:1.45;color:var(--text)}
+.dt-prot{margin-top:10px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text-dim)}
+.dt-prot.on{color:var(--green)}
+.dt-prot[hidden]{display:none}
+.dt-btn,.dt-btn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 14px;
+border-radius:13px;border:2px solid var(--green);font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;
+text-align:center;cursor:pointer}
+.dt-btn{background:var(--green);color:var(--bg)}
+.dt-btn2{min-height:48px;background:transparent;color:var(--green);font-size:14px}
+.dt-btn:active,.dt-btn2:active{transform:scale(.98)}
+.dt-btn2:active{background:var(--green-bg)}
+.dt-btn:disabled,.dt-btn2:disabled{opacity:.4;cursor:default;transform:none}
+.dt-btn2[hidden]{display:none}
+#dt-persist{margin-top:12px}
+.dt-hint+.dt-btn2{margin-top:14px}
+.dt-hint{margin:8px 0 0;font-size:12px;font-weight:500;line-height:1.45;color:var(--text-dim)}
+.dt-st{margin-top:10px;font-size:13px;font-weight:700;line-height:1.45;color:var(--text)}
+/* a mensagem vazia continua na árvore de acessibilidade (role=status), só sem espaço */
+.dt-st:empty{margin:0}
+.dt-st.err{color:var(--red)}
+.dt-file{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+/* confirmar sem perigo (restaurar só acrescenta): verde, com o mesmo texto escuro */
+.modal-btn-confirm.calm{background:var(--green)}
+@media (orientation:landscape) and (max-height:520px){
+#s-data .s2-nav{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+}
+/* ══ v25 · AJUSTE DA FUSÃO (06/12/2026) ══
+   A mensagem de erro de «Seus dados» (v23 da nuvem) é texto vermelho sobre o cartão em degradê de surface-2
+   a surface. Com a paleta da marca (v22–v24 do computador) a surface-2 clareou (#14323a), e o vermelho
+   (#df6f54) ficou em 4,23:1. --red-text é a mesma família, a 4,79:1 sobre a surface-2 e 5,50:1 sobre a
+   surface: o mesmo jeito do --terra-text. O --red continua nos fundos, nas bordas e no texto sobre o red-bg. */
+:root{--red-text:#e27e66}
+.dt-st.err{color:var(--red-text)}
+/* ══════════════════════════════════════════════════════════
+   v28 · FONTE E ZOOM DE 200% (item 11 do plano até a volta; achado da auditoria da v24).
+   Dois jeitos de aumentar: a fonte do sistema (o Firefox do Android aplica; aqui, as fontes
+   ×1,3 a ×2,0) e o zoom de página (Chrome do Android e Safari do iPhone: a tela fica com
+   260 px a 150 % e 195 px a 200 %). As regras só agem no que não cabe: no tamanho normal
+   nenhuma caixa muda (testes/fonte200.js, seção A).
+   ══════════════════════════════════════════════════════════ */
+/* Lista · cabeçalho: o selo do Instagram nunca passa por baixo do botão do histórico; o
+   nome quebra onde precisar e o botão cresce com a fonte. (Um <wbr> depois dos pontos quebraria
+   mais bonito, mas mede o texto em pedaços e muda a largura do selo em 0,01 px no normal.) */
+.s1-top:has(#hist-btn:not([hidden])) .s1-brand{max-width:calc(100% - 58px)}
+.s1-brand-text{min-width:0;overflow-wrap:anywhere}
+.hist-btn{height:auto;min-height:44px}
+/* Lista · cartões: quando o nome não cabe ao lado da medalha, a proporção e a bandeira descem
+   para a linha de baixo. O nome continua com reticências; o método quebra nas palavras. */
+.rc-top,.ex-top{flex-wrap:wrap;row-gap:8px}
+.rc-info,.ex-head{min-width:auto}
+.rc-name{width:0;min-width:100%}
+.rc-method{min-width:7.5em}
+.rc-method,.ex-title,.ex-author{overflow-wrap:break-word}
+/* Ajuste · proporção: com a fonte grande, o número fica sozinho em cima e os botões descem
+   (a régua é o tamanho do número: 34px, a fonte da .ratio-val) */
+.ratio-row:not(#steep-row){container-type:inline-size;font-size:34px}
+@container (max-width:calc(3.6em + 104px)){
+.ratio-control{flex-wrap:wrap;row-gap:10px}
+.ratio-val{order:-1;flex-basis:100%}
+}
+/* Ajuste · despejos: a grade de quatro colunas vira uma linha que quebra; o que não cabe
+   (a quantidade) desce e fica à direita */
+.pour-row{display:flex;flex-wrap:wrap;column-gap:9px;row-gap:4px}
+.pour-row>.pour-time{flex:0 0 auto;min-width:48px}
+.pour-row>.pour-name{flex:1 1 0;min-width:auto;overflow-wrap:break-word}
+.pour-row>.pour-temp{flex:0 0 auto;min-width:42px}
+.pour-row>.pour-amt{flex:0 0 auto;min-width:64px;margin-left:auto}
+@media (max-width:380px){
+.pour-row{column-gap:7px}
+.pour-row>.pour-time{min-width:44px}
+.pour-row>.pour-temp{min-width:40px}
+.pour-row>.pour-amt{min-width:60px}
+}
+.cc-t,.cc-s{overflow-wrap:break-word}
+/* Avaliação: as colunas encolhem e os rótulos quebram; a coluna dos rótulos das linhas fica
+   com no máximo um quarto da grade (no normal ela tem bem menos que isso) */
+.rate-grid{grid-template-columns:fit-content(25%) repeat(3,minmax(0,1fr))}
+.rate-colh,.rate-rowh{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+/* Construtor · rótulos dos campos («TEMPERATURA» a 200 % não cabe na coluna) */
+.fld-l{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+/* Construtor · resumo: com a fonte grande, 2 × 2 (a régua é a fonte do valor, 17px) */
+.bld-sum{display:flex;flex-wrap:wrap}
+.bs-cell{font-size:17px;flex:1 1 clamp(calc(25% - 5.25px),calc((16em - 100%) * 999),calc(50% - 3.5px))}
+/* Preparo · anel: com a fonte grande o número cresce e o anel cresce junto (3,4 vezes o
+   número, até a largura do cartão). No tamanho normal o anel continua com 180, 126 ou 96 px. */
+.countdown-ring{font-size:50px;height:auto;aspect-ratio:1;min-width:min(3.4em,100%)}
+@media (max-height:700px){.countdown-ring{font-size:36px}}
+@media (orientation:landscape) and (max-height:520px){.countdown-ring{font-size:28px}}
+/* Preparo · cartão mais alto que a área (fonte grande, tela baixa): começa do topo e rola, em
+   vez de centralizar e esconder o começo, que a rolagem não alcança. «safe» só age quando
+   transborda; navegador que não o conhece ignora a regra e fica como antes. */
+.step-wrap>.step-area{justify-content:safe center}
+/* Tela estreita (zoom de 150 % a 200 %: menos de 320 px; nenhum celular comum fica aqui) */
+@media (max-width:319.98px){
+.s1-top,.s1-list,.s2-body,.s2-nav{padding-left:12px;padding-right:12px}
+.hist-btn{right:12px}
+.bld-card{padding:12px}
+.bp-head{flex-wrap:wrap;row-gap:2px}
+.bp-name{order:1;flex-basis:100%}
+.bp-rm{margin-left:auto}
+.progress-dots{flex-wrap:wrap;row-gap:3px}
+.s2-title{margin:0 6px;font-size:13.5px}
+.dose-control{gap:8px}
+.dose-btn{width:46px;height:46px;font-size:22px}
+.dose-value{font-size:44px;min-width:0}
+.setup-stats{grid-template-columns:minmax(0,1fr)}
+.rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rate-corner{display:none}
+.rate-rowh{grid-column:1/-1;text-align:left;padding:4px 0 0}
+.ratio-val{font-size:30px}
+.tscale-row{flex-direction:column;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -1274,9 +1533,14 @@ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:
 <div class="finish-title" id="finish-title">Pronto!</div>
 <div class="finish-time" id="finish-time">00:00</div>
 <div class="finish-sub" id="finish-sub"></div>
+<div class="finish-note" id="finish-note">
+<label class="fn-field"><span class="fn-lab">Moagem</span><input class="fn-in" id="fin-grind" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="ex.: 22"></label>
+<label class="fn-field"><span class="fn-lab">Café</span><input class="fn-in" id="fin-coffee" type="text" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="ex.: Arara natural"></label>
+</div>
 <div class="finish-rate-label">Como ficou? <span>(1 toque · opcional)</span></div>
 <div id="finish-rate" role="group" aria-label="Avaliação da extração em dois eixos"></div>
 <div class="finish-tip" id="finish-tip" aria-live="polite"></div>
+<div class="finish-tip finish-torra" id="finish-torra" aria-live="polite"></div>
 <button class="finish-btn" onclick="goHome()">Nova Extração</button>
 </div>
 
@@ -1325,6 +1589,9 @@ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:
 <svg class="s1-escudo" viewBox="-75 -109 150 184" aria-hidden="true" focusable="false"><defs><clipPath id="brewEscudoPlaca"><path d="M-39 -73 H39 V0 A39 39 0 0 1 -39 0 Z"/></clipPath></defs><path d="M-74 -108 H74 V0 A74 74 0 0 1 -74 0 Z" fill="#ba744d"/><path d="M-65 -99 H65 V0 A65 65 0 0 1 -65 0 Z" fill="#5d3007"/><path d="M-48 -82 H48 V0 A48 48 0 0 1 -48 0 Z" fill="#ba744d"/><path d="M-39 -73 H39 V0 A39 39 0 0 1 -39 0 Z" fill="#da9c5e"/><g clip-path="url(#brewEscudoPlaca)"><path d="M0 -85.7 L190.56 200 L-190.56 200 Z" fill="#ba744d"/><path d="M0 -70 L180.09 200 L-180.09 200 Z" fill="#fad9b8"/></g><circle r="22" fill="#ba744d"/><circle r="13" fill="#5d3007"/></svg>
 <span class="s1-brand-text">@original.coffee.roaster</span>
 </a>
+<button class="hist-btn" id="hist-btn" type="button" hidden onclick="openHistory()" aria-label="Histórico de preparos">
+<span class="hb-ic" aria-hidden="true">🕘</span> <span class="hb-n" id="hist-btn-n">0</span>
+</button>
 <div class="head-row">
 <div>
 <h1 class="s1-title">WBrC Timer</h1>
@@ -1344,8 +1611,56 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 </div>
 <div class="chips" id="filter-chips" role="group" aria-label="Filtrar por método"></div>
 </header>
-<div class="s1-list" id="recipe-list" aria-label="Receitas por ano"></div>
+<div class="s1-list" id="recipe-list" role="region" aria-label="Receitas por ano"></div>
 </main>
+
+<!-- SCREEN: HISTÓRICO -->
+<section id="s-history" class="screen" aria-labelledby="hist-title">
+<nav class="s2-nav" aria-label="Navegação">
+<button class="back-btn" type="button" onclick="goBack()" aria-label="Voltar para a lista de receitas">←</button>
+<h2 class="s2-title" id="hist-title">🕘 Histórico</h2>
+<div style="width:48px" aria-hidden="true"></div>
+</nav>
+<div class="hist-bar" id="hist-bar">
+<div class="chips" id="hist-chips" role="group" aria-label="Filtrar por receita"></div>
+<p class="hist-sum" id="hist-sum" role="status"></p>
+</div>
+<div class="s2-body" id="hist-body"></div>
+</section>
+
+<!-- SCREEN: SEUS DADOS (v23) -->
+<section id="s-data" class="screen" aria-labelledby="data-title">
+<nav class="s2-nav" aria-label="Navegação">
+<button class="back-btn" type="button" onclick="goBack()" aria-label="Voltar">←</button>
+<h2 class="s2-title" id="data-title">💾 Seus dados</h2>
+<div style="width:48px" aria-hidden="true"></div>
+</nav>
+<div class="s2-body" id="data-body">
+<p class="dt-intro">O que o app guarda fica só neste aparelho, dentro do navegador. Uma cópia num arquivo traz tudo de volta se o navegador apagar ou se você trocar de aparelho.</p>
+<div class="dt-card" role="group" aria-labelledby="dt-l1">
+<h3 class="dt-lab" id="dt-l1">Neste aparelho</h3>
+<p class="dt-count" id="dt-count"></p>
+<p class="dt-prot" id="dt-prot" hidden></p>
+<button class="dt-btn2" id="dt-persist" type="button" onclick="askPersist()" hidden>Pedir proteção ao navegador</button>
+<p class="dt-st" id="dt-st-prot" role="status"></p>
+</div>
+<div class="dt-card" role="group" aria-labelledby="dt-l2">
+<h3 class="dt-lab" id="dt-l2">Guardar</h3>
+<button class="dt-btn" id="dt-save" type="button" onclick="exportCopy()"><span aria-hidden="true">💾</span> Guardar uma cópia</button>
+<p class="dt-hint">Um arquivo com tudo: suas receitas, os preparos, a dose lembrada e as preferências. Guarde fora do aparelho: no e-mail, numa conversa ou na nuvem.</p>
+<button class="dt-btn2" id="dt-csv" type="button" onclick="exportCSV()"><span aria-hidden="true">📊</span> Planilha dos preparos</button>
+<p class="dt-hint">Para abrir no Excel ou no Planilhas Google. Não serve para restaurar.</p>
+<p class="dt-st" id="dt-st-save" role="status"></p>
+</div>
+<div class="dt-card" role="group" aria-labelledby="dt-l3">
+<h3 class="dt-lab" id="dt-l3">Restaurar</h3>
+<button class="dt-btn2" id="dt-load" type="button" onclick="pickCopy()"><span aria-hidden="true">📥</span> Restaurar de uma cópia</button>
+<p class="dt-hint">Escolha o arquivo .json de uma cópia. Só entra o que falta aqui: nada deste aparelho é apagado ou mudado.</p>
+<input type="file" id="dt-file" class="dt-file" tabindex="-1" aria-hidden="true">
+<p class="dt-st" id="dt-st-load" role="status"></p>
+</div>
+</div>
+</section>
 
 <!-- SCREEN: KASUYA VARIANTS -->
 <section id="s-variants" class="screen" aria-label="Variantes do método 4:6 de Tetsu Kasuya">
@@ -1366,6 +1681,12 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 <div id="setup-spacer" style="width:48px" aria-hidden="true"></div>
 </nav>
 <div class="s2-body">
+<div class="silent-note" id="silent-note" role="note" aria-labelledby="silent-note-l" hidden>
+<span class="sn-ic" aria-hidden="true">🔕</span>
+<span class="sn-body"><span class="sn-l" id="silent-note-l">Modo silencioso</span>
+<span class="sn-t">No iPhone e no iPad, o silencioso cala os bipes das trocas de etapa. Para ouvi-los, desligue o silencioso antes de começar.</span></span>
+<button class="sn-ok" type="button" onclick="dismissSilentNote()">Entendi</button>
+</div>
 <div class="setup-memory" id="setup-memory" aria-live="polite"></div>
 <div class="recipe-note" id="recipe-note" hidden>
 <span class="rn-label" id="recipe-note-label">Sobre a receita</span>
@@ -1477,6 +1798,13 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <span class="ts-detail" id="bld-vary-d"></span>
 </span>
 </div>
+<div class="tscale-row bld-vary">
+<button class="tscale-sw" id="bld-imm" type="button" role="switch" aria-checked="false" aria-labelledby="bld-imm-l" aria-describedby="bld-imm-d" onclick="toggleImm()"><span class="ts-track"><span class="ts-knob"></span></span></button>
+<span class="ts-body">
+<span class="ts-label" id="bld-imm-l">Imersão</span>
+<span class="ts-detail" id="bld-imm-d"></span>
+</span>
+</div>
 <label class="fld-l" for="bld-notes">Notas <span class="fld-u">(opcional)</span></label>
 <textarea class="bld-in" id="bld-notes" maxlength="280" rows="3" placeholder="Moagem, filtro, técnica de despejo…" oninput="bldText('notes',this.value)"></textarea>
 </div>
@@ -1486,17 +1814,21 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <div class="tl-axis" id="bld-axis" aria-hidden="true"></div>
 <div id="bld-pours"></div>
 <button class="bld-add" id="bld-add" type="button" onclick="addPour()">+ Adicionar despejo</button>
+<div id="bld-etapas"></div>
 <div class="bld-pour is-drain" role="group" aria-labelledby="bd-l">
 <div class="bp-head">
 <span class="pour-time drain" id="bd-t">0:00</span>
 <span class="bp-name"><span class="bp-l" id="bd-l">⬇ Drenagem final</span><span class="bp-acc">0 s = sem etapa de drenagem</span></span>
 </div>
 <div class="bld-fields" id="bld-drain-f"></div>
+<div id="bld-drain-x"></div>
 </div>
+<div id="bld-drain-w"></div>
 <div class="bld-serve">
 <span class="pour-time drain" id="bsv-t">0:00</span>
-<span class="bp-name"><span class="bp-l">✓ Servir</span><span class="bp-acc">fim do plano · tempo total</span></span>
+<span class="bp-name"><span class="bp-l" id="bsv-l">✓ Servir</span><span class="bp-acc">fim do plano · tempo total</span></span>
 </div>
+<div id="bld-end"></div>
 </div>
 <button class="bld-del" id="bld-del" type="button" hidden onclick="deleteBuilderRecipe()"><span aria-hidden="true">🗑</span> Excluir receita</button>
 <div class="bld-spacer" aria-hidden="true"></div>
@@ -1509,13 +1841,14 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <div class="s3-top" id="s3-top">
 <div class="clock-block">
 <div class="timer-clock" id="brew-clock" role="timer" aria-label="Tempo decorrido">00:00</div>
-<div class="timer-meta" id="brew-meta" aria-live="polite">—</div>
+<div class="timer-meta" id="brew-meta">—</div>
 </div>
 <div class="progress-dots" id="prog-dots" role="progressbar" aria-label="Progresso das etapas"></div>
 </div>
 <div class="gap-notice" id="gap-notice" hidden role="alert" onclick="dismissGap()"></div>
+<p class="sr-only" id="brew-sr" role="status"></p>
 <div class="s3-main">
-<div class="next-bar" id="next-bar" aria-live="polite">
+<div class="next-bar" id="next-bar">
 <div class="next-content">
 <span class="next-label">A seguir</span>
 <span class="next-action">—</span>
@@ -1936,6 +2269,49 @@ steep:{min:420,max:540,step:30,def:480,temp:85},
 tagline:'Imersão de 7 a 9 min. O tempo total inclui a descida do êmbolo e termina no corte.',
 desc:'Brew ratio de 6% (60 g de café por litro · 1:16,7), água a 85 °C e moagem fina, de espresso (EK43). Escolha o tempo de 7:00 a 9:00, de 30 em 30 s: amargou na xícara, use menos tempo ou moa um pouco mais grosso; ácido demais, mais tempo ou um pouco mais fino. Agitação leve com a espátula a cada 3 min. Nos 30 s antes da descida, a última agitação e o encaixe do êmbolo; a descida leva 45 s e termina no corte, quando a AeroPress sai do recipiente. O tempo total vai da água tocando o pó até o corte.',
 designDose:18,steps:steepSteps(480,85)},
+
+/* v25 · Prova de torra — protocolo fixo de cupping de Scott Rao (The Coffee Roaster’s Best Practices,
+   2020, cap. 15): 10 g para 170 g de água por xícara (1:17), ~97 °C, moagem médio-fina (EK43 em
+   11:00–11:30), quebra da crosta aos 4:00, prova entre 11:00 e 13:00 e de novo em 30–60 min, já frio.
+   Para comparar torras, nada do preparo muda: é imersão (`cup`), então os tempos não escalam com a
+   dose, não há alerta de 4:00 nem aviso de percolação, e a dica depois da avaliação fala da torra.
+   O protocolo da SCA (2003) usa 8,25 g para 150 ml, 93 °C, quebra entre 3 e 5 min e prova a partir de
+   71 °C (8–10 min): fica de alternativa na nota. */
+{id:'provatorra',key:'provatorra',badge:'TORRA',flag:'🔬',
+champion:'Scott Rao',country:'protocolo de cupping',year:2026,isExtra:true,cup:true,defaultDose:10,
+title:'Prova de Torra',byline:'Protocolo de cupping · Scott Rao',
+dripper:'Xícaras de cupping',dripperShort:'Cupping',ratio:17,
+tagline:'Protocolo fixo para comparar torras: mesma dose, mesma água e os mesmos tempos.',
+desc:'Protocolo de cupping de Scott Rao (The Coffee Roaster’s Best Practices, 2020): 10 g para 170 g de água por xícara (1:17), água a ~97 °C e moagem médio-fina (EK43 em 11:00–11:30). Quebre a crosta aos 4:00, prove entre 11:00 e 13:00 e de novo em 30–60 min, já frio. Para comparar torras, não mude dose, proporção nem moagem, e prove às cegas: assim a diferença na xícara é da torra. Alternativa: o protocolo da SCA usa 8,25 g para 150 ml, água a 93 °C e prova a partir de 71 °C (8–10 min).',
+designDose:10,steps:[
+{atSec:0,type:'pour',label:'Água em todas as xícaras',frac:1,temp:97,note:'170 g em cada xícara, na ordem · o tempo conta da primeira'},
+{atSec:30,type:'wait',label:'Crosta: cheire sem mexer',dur:210},
+{atSec:240,type:'wait',act:true,icon:'🥄',cue:'🥄 QUEBRE A CROSTA',label:'Quebre a crosta e retire a espuma',note:'3 mexidas por xícara, com o nariz junto · depois, duas colheres tiram a espuma, na mesma ordem',dur:60},
+{atSec:300,type:'wait',label:'Esfriando até a prova',dur:360},
+{atSec:660,type:'wait',act:true,icon:'👅',cue:'👅 PROVE AGORA',label:'Prove todas as xícaras',note:'colher funda, sorva e cuspa · na mesma ordem, sem saber qual é qual',dur:120},
+{atSec:780,type:'serve',icon:'✓',cue:'✓ FIM DA PRIMEIRA PROVA',label:'Fim da primeira prova'}]},
+
+/* v31 · AeroPress campeã mundial de 2025 — Némo Pop (Austrália), World AeroPress Championship, final de
+   6/12/2025 em Seul. 18 g; Comandante Trailmaster X25 (mós Tigershark) em 31 cliques, sem os finos
+   (peneira de 200 µm); AeroPress em pé, tampa Flow Control e dois filtros de papel; água de 125 ppm.
+   70 g de água a 50 °C na jarra antes de começar e 100 g a 84 °C no café; mexer aos 0:25 («NSNS-WEWE»);
+   pressionar dos 0:50 a ~1:10. A água da jarra é 70/170 do rendimento: a mesma conta do gelo do Flash
+   Brew (`iceFrac`), com a temperatura (`jarTemp`). Imersão (`imm`, v26): sem alerta de 4:00, sem aviso de
+   percolação e sem escala do tempo pela dose. Os 10 s do despejo e da mexida só trocam o cartão.
+   Fontes: worldaeropresschampionship.com/pages/1st-nemo-pop-australia-2025 e
+   aeropress.com/blogs/w-a-c-aeropress-recipes/1st-nemo-pop-australia-2025 (abertas em 04/12/2026). */
+{id:'wac2025',key:'wac2025',badge:'CAMPEÃ',flag:'🇦🇺',champion:'Némo Pop',country:'Austrália',
+year:2025,isExtra:true,imm:true,defaultDose:18,title:'AeroPress Campeã 2025',byline:'Némo Pop · Mundial de AeroPress',
+dripper:'AeroPress + água na jarra',dripperShort:'AeroPress',ratio:170/18,iceFrac:70/170,jarTemp:50,
+tagline:'Concentrado sobre água morna na jarra: a receita do mundial de AeroPress de 2025.',
+desc:'A receita campeã do Campeonato Mundial de AeroPress de 2025 (Némo Pop, Austrália; final de 6/12/2025, em Seul). Antes de começar, pese a água morna na jarra: 70 g a 50 °C para 18 g de café, 41% do rendimento. A AeroPress vai em pé sobre a jarra, com a tampa Flow Control e dois filtros de papel; sem a Flow Control, ela pinga na jarra durante a infusão. Os 100 g a 84 °C molham todo o pó; aos 0:25, mexa em cruz (norte–sul duas vezes, depois oeste–leste duas vezes); aos 0:50, pressione devagar por uns 20 s, e o concentrado cai sobre a água da jarra. Na receita: Comandante Trailmaster X25 (mós Tigershark) em 31 cliques, sem os finos (peneira de 200 µm), e água de 125 ppm.',
+designDose:18,steps:[
+{atSec:0,type:'pour',label:'Água no café',frac:100/170,temp:84,note:'a água da jarra já está embaixo · molhe todo o pó'},
+{atSec:10,type:'wait',label:'Infusão',dur:15},
+{atSec:25,type:'wait',act:true,icon:'🥄',cue:'🥄 MEXA AGORA',label:'Mexer em cruz',note:'norte–sul duas vezes, depois oeste–leste duas vezes',dur:10},
+{atSec:35,type:'wait',label:'Infusão',dur:15},
+{atSec:50,type:'wait',act:true,icon:'⬇',cue:'⬇ PRESSIONE O ÊMBOLO',label:'Pressionar devagar',note:'pressão leve · uns 20 s até o fim',dur:20},
+{atSec:70,type:'serve',icon:'✓',cue:'✓ SIRVA',label:'Servir'}]},
 ];
 
 /* ═══ IMERSÃO LONGA: agenda ═══
@@ -1969,6 +2345,7 @@ return steps;
    STATE & HELPERS
    ═══════════════════════════════════════════ */
 let R=null,dose=18,t0=null,curIdx=0,ticker=null,audioCtx=null,wlock=null;
+let srState=null,wlPedido=null;   // v24: estado do relógio já dito ao leitor de tela · pedido de trava a caminho
 let cameFromVariants=false;
 let paused=false,pausedElapsed=0;
 let finalMs=null;
@@ -2031,14 +2408,33 @@ const recipeKey=()=>R?(R.key||R.id):null;
 
 /* Coaching determinístico — azedo/amargo = extração (moagem/temp); fraco/forte = concentração (dose/água).
    Como o app não controla a moagem, a dica vira instrução verbal para o moedor do usuário. */
-function coachingTip(a,sg){
-const p=[],imm=!!(R&&R.steep);
+/* `imm` (imersão) vem por parâmetro: o histórico mostra a dica de preparos antigos,
+   de qualquer receita, sem depender da que está aberta. */
+function coachingTipFor(a,sg,imm){
+/* v25 · prova de torra (imm === 'cup'): o preparo é fixo, então a dica fala da torra, pelo eixo da
+   acidez (desenvolvimento mais longo baixa a acidez: Münchow, 2020) */
+if(imm==='cup'){
+if(a===0)return'🍋 Azedo → na torra, confira o desenvolvimento: mais tempo depois do 1C costuma baixar a acidez';
+if(a===2)return'🔥 Amargo → na torra, confira o fim: desenvolvimento mais curto ou DROP mais cedo';
+return'✓ Equilibrado. Guarde a curva desta torra como referência.';
+}
+/* v27 · os quatro cantos (rodada 2 do plano até a volta): uma ação só, que corrige os dois eixos. O azedo
+   sobe com o TDS e cai com a extração; o amargo sobe com o TDS (Batali, Ristenpart e Guinard, 2020).
+   Na imersão, a dica continua a de antes até o teste do Pedro. */
+if(!imm&&a!==1&&sg!==1){
+if(a===0&&sg===0)return'🍋 Azedo e forte → mais água com a mesma dose: dilui e extrai mais';
+if(a===0)return'🍋 Azedo e leve → moa mais fino: extrai mais e encorpa';
+if(sg===0)return'🔥 Amargo e forte → moa mais grosso: extrai menos e fica mais leve';
+return'🔥 Amargo e leve → mais dose e moa um pouco mais grosso';
+}
+const p=[];
 if(a===0)p.push(imm?'🍋 Azedo → 30 s a mais na próxima ou moa um pouco mais fino':'🍋 Azedo → moa mais fino ou suba a temperatura');
 else if(a===2)p.push(imm?'🔥 Amargo → 30 s a menos na próxima ou moa um pouco mais grosso':'🔥 Amargo → moa mais grosso ou baixe 2–3°C');
 if(sg===0)p.push('💪 Forte → reduza a dose ou aumente a água');
 else if(sg===2)p.push('☁️ Leve → aumente a dose ou reduza a água');
 return p.length?p.join(' · '):'✓ Equilibrado. Da próxima, repita igual.';
 }
+function coachingTip(a,sg){return coachingTipFor(a,sg,R&&R.cup?'cup':!!(R&&(R.steep||R.imm)));}   // v25 · v26
 
 /* Restaura a dose memorizada desta receita (fallback: última dose da sessão) */
 function restoreDose(){
@@ -2073,7 +2469,9 @@ const RATIO_BAND=3;      // quanto se pode afastar da proporção da receita
 const RATIO_MIN=10,RATIO_MAX=22;   // faixa física do coado
 function ratioBounds(){
 const base=R.baseRatio||R.ratio;
-return{lo:Math.max(RATIO_MIN,base-RATIO_BAND),hi:Math.min(RATIO_MAX,base+RATIO_BAND)};
+/* v31 · uma receita abaixo de 1:10 (a AeroPress campeã de 2025, 1:9,4) começa na própria proporção e só sobe:
+   sem isso, os dois botões ficavam desligados. Nas outras, a faixa é a mesma. */
+return{lo:Math.min(base,Math.max(RATIO_MIN,base-RATIO_BAND)),hi:Math.min(RATIO_MAX,base+RATIO_BAND)};
 }
 /* Os passos são contados a partir da proporção da RECEITA, não da grade absoluta.
    Antes, arredondar para a grade e depois clampar em lo/hi dava passos de 0,382 e
@@ -2097,19 +2495,46 @@ function saveBrew(){
 const key=recipeKey();if(!key)return;
 const s=loadStore();
 s.recipes=s.recipes||{};
-s.recipes[key]={dose:dose,ratio:R.ratio,...(R.steep?{steep:R.steepSec}:{}),ts:Date.now()};   // avaliação é anexada depois por rateBrew
+/* v21: a moagem lembrada sobrevive ao preparo novo; o resto da memória é refeito aqui */
+const g0=noteTxt((s.recipes[key]||{}).grind,GRIND_MAX);
+s.recipes[key]={dose:dose,ratio:R.ratio,...(R.steep?{steep:R.steepSec}:{}),...(g0?{grind:g0}:{}),ts:Date.now()};   // avaliação é anexada depois por rateBrew
 s.log=s.log||[];
 /* `water` é a água que PASSOU no café (no Flash Brew o rendimento inclui 40% de
    gelo que nunca toca a cama); `yield` guarda o rendimento quando difere.
    `ratio` é sempre número — antes era string aqui e number em s.recipes. */
+noteLogTs=Date.now();     // v21: o preparo que a tela final mostra
 s.log.push({key,champion:R.champion,year:R.year,dose:dose,water:pourTotalDisp(),
 yield:rnd(totalW()),ratio:R.ratio,target:targetSec(),
-ms:finalMs,auto:autoFinished,ts:Date.now()});
+ms:finalMs,auto:autoFinished,ts:noteLogTs,...(R.imm?{imm:true}:{})});   // v26: a imersão do usuário fica marcada
 if(s.log.length>300)s.log=s.log.slice(-300);
 saveStore(s);
 }
 
 /* Avaliação de 2 eixos → coaching + persistência (1 toque) */
+/* v27 · rodada 1 (Rob Hoos): quando o mesmo café sai azedo em três preparos seguidos, mesmo mudando a
+   moagem, o problema provavelmente é a torra — desenvolvimento curto deixa o café mais ácido (Münchow,
+   2020). Vale para qualquer receita (o café é o lote, v21), menos a prova de torra, cuja dica já é da
+   torra. Precisa do café e da moagem anotados: sem moagem, ou com a mesma nos três, a dica de moer mais
+   fino ainda é a primeira. Só aparece na tela final; não entra na memória da receita. */
+function roastHint(a){
+if(a!==0||(R&&R.cup))return'';
+const rows=histRows(),key=recipeKey();
+const atual=rows.find(r=>r.ts===noteLogTs&&r.key===key);
+const cafe=atual&&atual.coffee;if(!cafe)return'';
+const k=cafe.toLowerCase();
+const tres=rows.filter(r=>r.acid!=null&&r.coffee&&r.coffee.toLowerCase()===k).slice(0,3);
+if(tres.length<3||tres.some(r=>r.acid!==0))return'';
+const moagens=new Set(tres.map(r=>(r.grind||'').toLowerCase()));
+if(moagens.has('')||moagens.size<2)return'';
+return`☕ Três preparos seguidos de «${cafe}» saíram azedos, mesmo mudando a moagem: confira o desenvolvimento desse lote na torra.`;
+}
+function refreshRoastHint(){
+const el=document.getElementById('finish-torra');if(!el)return;
+const sel=document.querySelector('#finish-rate .rate-cell.sel');
+const h=sel?roastHint(+sel.dataset.a):'';
+if(el.textContent!==h)el.textContent=h;
+el.classList.toggle('show',!!h);
+}
 function rateBrew(a,sg){
 const key=recipeKey();if(!key)return;
 const tip=coachingTip(a,sg);
@@ -2118,11 +2543,13 @@ s.recipes=s.recipes||{};
 s.recipes[key]={...(s.recipes[key]||{}),dose:dose,ratio:R.ratio,acid:a,strength:sg,tip:tip,ts:Date.now()};
 if(s.log&&s.log.length){const L=s.log[s.log.length-1];if(L.key===key){L.acid=a;L.strength=sg;}}
 saveStore(s);
+saveFinishNote();     // v21: avaliar confirma a moagem e o café que estão na tela
 document.querySelectorAll('#finish-rate .rate-cell').forEach(c=>{c.classList.remove('sel');c.setAttribute('aria-pressed','false');});
 const cell=document.querySelector(`#finish-rate .rate-cell[data-a="${a}"][data-s="${sg}"]`);
 if(cell){cell.classList.add('sel');cell.setAttribute('aria-pressed','true');}
 const tipEl=document.getElementById('finish-tip');
 if(tipEl){tipEl.textContent=tip;tipEl.classList.add('show');}
+refreshRoastHint();   // v27
 beep(660,.12,.2);vib(40);
 }
 
@@ -2144,42 +2571,164 @@ h+='</div>';
 wrap.innerHTML=h;
 const tipEl=document.getElementById('finish-tip');
 if(tipEl){tipEl.textContent='';tipEl.classList.remove('show');}
+const torEl=document.getElementById('finish-torra');   // v27
+if(torEl){torEl.textContent='';torEl.classList.remove('show');}
 }
 
 /* Banner "da última vez" na tela Setup (memória do último ajuste) */
+/* v29 · o silencioso no iPhone e no iPad (item 13 do plano até a volta). Ali o som de páginas segue o modo
+   silencioso (a sessão de áudio «ambient», o padrão do WebKit), e os bipes somem sem aviso. O aviso aparece
+   no ajuste só nesses aparelhos, até o primeiro preparo ou até «Entendi», e a marca fica na loja
+   (silentNote). Não há como a página saber se o silencioso está ligado, então o aviso é o mesmo para
+   todos. O iPad com o navegador «de computador» se apresenta como Mac, mas tem toque. */
+const SILENT_DEV=(()=>{try{return /iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}catch(e){return false;}})();
+function renderSilentNote(){
+const el=document.getElementById('silent-note');if(!el)return;
+el.hidden=!(SILENT_DEV&&!loadStore().silentNote);
+}
+function markSilentNote(){
+if(!SILENT_DEV)return;
+const s=loadStore();if(s.silentNote)return;
+s.silentNote=1;saveStore(s);
+}
+function dismissSilentNote(){
+markSilentNote();renderSilentNote();
+const t=document.getElementById('s2-title');   // o foco não se perde com o botão que sumiu
+if(t){t.setAttribute('tabindex','-1');t.focus();}
+}
 function renderSetupMemory(){
 const el=document.getElementById('setup-memory');if(!el)return;
+if(renderRedoMemory(el))return;   // v22: preparando de novo um preparo do histórico
 const recs=loadStore().recipes||{};
 const rec=recs[recipeKey()];
+const gl=rec?noteTxt(rec.grind,GRIND_MAX):'';   // v21: texto do usuário, escapado abaixo
 if(rec&&rec.acid!=null&&rec.strength!=null){
 const rl=(typeof rec.ratio==='number'&&isFinite(rec.ratio))?' · '+ratioLabel(rec.ratio):'';
 const sl=(R&&R.steep&&isFinite(Number(rec.steep)))?' · '+fmtShort(Number(rec.steep)):'';
-el.innerHTML=`<span class="sm-label">↻ Da última vez (${fmtDose(rec.dose)}${rl}${sl})</span><span class="sm-tip">${esc(rec.tip)}</span>`;
+el.innerHTML=`<span class="sm-label">↻ Da última vez (${fmtDose(rec.dose)}${rl}${sl}${gl?' · moagem '+esc(gl):''})</span><span class="sm-tip">${esc(rec.tip)}</span>`;
 el.classList.add('show');
 }else if(rec&&rec.dose){
 const sl=(R&&R.steep&&isFinite(Number(rec.steep)))?' e '+fmtShort(Number(rec.steep)):'';
-el.innerHTML=`<span class="sm-label">↻ Última vez</span><span class="sm-tip">você usou ${fmtDose(rec.dose)}${sl} nesta receita.</span>`;
+el.innerHTML=`<span class="sm-label">↻ Última vez</span><span class="sm-tip">você usou ${fmtDose(rec.dose)}${sl} nesta receita${gl?', moagem '+esc(gl):''}.</span>`;
 el.classList.add('show');
 }else{el.classList.remove('show');el.innerHTML='';}
 }
 
+/* ═══ v22 · PREPARAR DE NOVO ═══
+   No histórico, «↻ Preparar de novo» abre a receita daquele preparo com a dose (1–80 g) e a
+   proporção dele (dentro da faixa da receita) e, na imersão, com o tempo de infusão, quando é
+   uma das opções. O aviso da tela de ajuste diz de qual preparo se trata, com a moagem e a dica
+   dele, e a tela final preenche a moagem dele. Nada é gravado: é a tela de ajuste de sempre, e
+   o preparo novo segue o caminho normal. Voltar leva ao histórico. */
+let redo=null,cameFromHistory=false;
+function redoBrew(li){
+const row=histRows().find(r=>r.i===li);
+if(!row){renderHistory();return;}
+const key=row.key;
+const x=EXTRAS.findIndex(q=>(q.key||q.id)===key);
+const k=KASUYA.findIndex(v=>'kasuya_'+v.variantName===key);
+const rc=RECIPES.find(q=>q.id===key&&!q.isVariantGroup);
+const c=key.indexOf('custom_')===0?loadCustoms().find(q=>'custom_'+q.id===key):null;
+if(x>=0)pickExtra(x);else if(k>=0)pickKasuya(k);else if(rc)pickRecipe(rc.id);else if(c)pickCustom(c.id);
+else{renderHistory();return;}
+cameFromHistory=true;   // o «voltar» olha esta marca antes da das variantes
+if(row.dose!=null){dose=Math.min(80,Math.max(1,row.dose));lastDose=dose;}
+if(row.ratio!=null){const b=ratioBounds();R.ratio=Math.min(b.hi,Math.max(b.lo,row.ratio));}
+if(R.steep&&row.target!=null){const st=R.steep,t=row.target;
+if(t>=st.min&&t<=st.max&&(t-st.min)%st.step===0){R.steepSec=t;R.baseSteps=steepSteps(t,st.temp);}}
+redo={key,ts:row.ts,dose:row.dose,ratio:row.ratio,grind:row.grind,acid:row.acid,strength:row.strength,steep:!!R.steep,cup:!!R.cup,imm:!!R.imm,target:row.target};
+recompute();
+}
+/* O aviso «↻ De novo», com os números gravados daquele preparo. Devolve true quando vale. */
+function renderRedoMemory(el){
+if(!redo||redo.key!==recipeKey())return false;
+const d=new Date(redo.ts),parts=[];
+if(redo.dose!=null)parts.push(fmtDose(redo.dose));
+if(redo.ratio!=null)parts.push(ratioLabel(redo.ratio));
+if(redo.steep&&redo.target!=null)parts.push(fmtShort(redo.target));
+if(redo.grind)parts.push('moagem '+esc(redo.grind));
+const tip=(redo.acid!=null&&redo.strength!=null)?esc(coachingTipFor(redo.acid,redo.strength,redo.cup?'cup':(redo.steep||redo.imm))):'Aquele preparo ficou sem avaliação.';
+el.innerHTML=`<span class="sm-label">↻ De novo · ${histDayLabel(redo.ts,Date.now())} às ${p2(d.getHours())}:${p2(d.getMinutes())}${parts.length?' ('+parts.join(' · ')+')':''}</span><span class="sm-tip">${tip}</span>`;
+el.classList.add('show');
+return true;
+}
+
+/* ═══ v21 · CAFÉ E MOAGEM NA TELA FINAL ═══
+   A moagem lembrada é a última DESTA receita (recipes[chave].grind). O café lembrado é o
+   último usado em qualquer receita (lastCoffee): é o pacote que está aberto. Os campos vêm
+   preenchidos, mas nada entra no registro do preparo só por estar na tela: os valores são
+   gravados quando a pessoa avalia ou edita um campo. Campo vazio = chave ausente, e um
+   preparo sem nada anotado fica igual ao da v20. */
+const GRIND_MAX=24,COFFEE_MAX=40;
+const noteTxt=(v,max)=>(typeof v==='string'||(typeof v==='number'&&isFinite(v)))?String(v).trim().slice(0,max):'';
+let noteLogTs=null;   // ts do preparo que a tela final está mostrando
+function fillFinishNote(){
+const s=loadStore(),rec=(s.recipes||{})[recipeKey()]||{};
+const g=document.getElementById('fin-grind'),c=document.getElementById('fin-coffee');
+if(g)g.value=noteTxt((redo&&redo.key===recipeKey()&&redo.grind)?redo.grind:rec.grind,GRIND_MAX);   // v22
+if(c)c.value=noteTxt(s.lastCoffee,COFFEE_MAX);
+}
+function saveFinishNote(){
+const key=recipeKey();if(!key||noteLogTs==null)return;
+const g=document.getElementById('fin-grind'),c=document.getElementById('fin-coffee');
+const grind=noteTxt(g?g.value:'',GRIND_MAX),coffee=noteTxt(c?c.value:'',COFFEE_MAX);
+const s=loadStore();
+const L=Array.isArray(s.log)&&s.log.length?s.log[s.log.length-1]:null;
+if(L&&L.key===key&&L.ts===noteLogTs){
+if(grind)L.grind=grind;else delete L.grind;
+if(coffee)L.coffee=coffee;else delete L.coffee;
+}
+s.recipes=s.recipes||{};
+const rec=s.recipes[key]=s.recipes[key]||{};
+if(grind)rec.grind=grind;else delete rec.grind;
+if(coffee)s.lastCoffee=coffee;else delete s.lastCoffee;
+saveStore(s);
+}
+['fin-grind','fin-coffee'].forEach(id=>{
+const el=document.getElementById(id);if(!el)return;
+el.addEventListener('input',saveFinishNote);
+el.addEventListener('input',refreshRoastHint);   // v27: anotar o café depois de avaliar também conta
+/* Enter fecha o teclado: o campo perde o foco e a avaliação fica à vista */
+el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});
+});
+
 /* Audio — resume() é obrigatório no mobile (iOS/Android bloqueiam AudioContext até interação) */
 function ensureAudio(){
 if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-if(audioCtx.state==='suspended') audioCtx.resume();
+/* v24: «interrupted» (iPhone: outro app, ligação, tela bloqueada) também pede resume(). Antes, só
+   «suspended», e o som podia não voltar depois de bloquear a tela. Fechado, o navegador recusaria. */
+if(audioCtx.state!=='running'&&audioCtx.state!=='closed'){try{const p=audioCtx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 }
+/* v24: a volta ao app e o primeiro toque, clique ou tecla religam o som parado (no iPhone, às vezes
+   só um toque religa). Só age se o som já foi ligado alguma vez. */
+function wakeAudio(){if(audioCtx&&audioCtx.state!=='running'&&audioCtx.state!=='closed')ensureAudio();}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,wakeAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeAudio();});
 function beep(f=660,d=.3,v=.3){try{ensureAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
 function beepSeq(seq){seq.forEach(([f,d,v,t])=>setTimeout(()=>beep(f,d,v),t*1000));}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
 
-/* Wake Lock — tela sempre acesa enquanto o app estiver ativo */
+/* Wake Lock — tela sempre acesa enquanto o app estiver ativo.
+   v24: uma trava por vez. Pedir de novo com uma trava na mão (abrir a receita e depois começar o
+   preparo) empilhava travas, e o wakeLockOff só soltava a última: depois do preparo, a tela não
+   apagava mais. `wlActive` é a intenção, que vale até o wakeLockOff, mesmo se o navegador negar;
+   a volta ao app pede de novo. */
 let wlActive=false;
-async function wakeLockOn(){
-try{if('wakeLock'in navigator){wlock=await navigator.wakeLock.request('screen');wlActive=true;}}catch(e){}
+function wakeLockOn(){
+wlActive=true;
+if(wlock&&wlock.released)wlock=null;   // o sistema soltou (tela apagada, outro app): pede de novo
+if(wlock||wlPedido||!navigator.wakeLock)return;
+try{
+wlPedido=navigator.wakeLock.request('screen').then(s=>{
+wlPedido=null;
+if(!wlActive||wlock){try{s.release();}catch(e){}return;}   // soltaram enquanto o pedido vinha
+wlock=s;
+},()=>{wlPedido=null;});
+}catch(e){wlPedido=null;}
 }
 function wakeLockOff(){
 wlActive=false;
-if(wlock){try{wlock.release();}catch(e){}wlock=null;}
+if(wlock){const s=wlock;wlock=null;try{s.release();}catch(e){}}
 }
 /* Re-adquire wake lock ao voltar pra aba (browser libera ao sair) */
 document.addEventListener('visibilitychange',()=>{
@@ -2191,13 +2740,17 @@ el.classList.add('show');
 setTimeout(()=>{el.classList.remove('show');},kind==='risk'?260:100);}
 
 /* ═══ NAVIGATION ═══ */
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='s-setup')revealDose(true);}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='s-setup')revealDose(true);
+if(id==='s-select')refreshHistEntry();   // um preparo novo (ou o histórico apagado) muda o botão da lista
+}
 function goBack(){
 const screens=document.querySelectorAll('.screen.active');
 const active=screens[0]?.id;
 if(active==='s-variants'){wakeLockOff();show('s-select');}
+else if(active==='s-data'){wakeLockOff();if(dataFrom==='s-history'){renderHistory();show('s-history');}else show('s-select');}   // v23
 else if(active==='s-setup'){
-if(cameFromVariants){show('s-variants');}
+if(cameFromHistory){wakeLockOff();renderHistory();show('s-history');}   // v22
+else if(cameFromVariants){show('s-variants');}
 else{wakeLockOff();show('s-select');}
 }else{wakeLockOff();show('s-select');}
 }
@@ -2360,7 +2913,7 @@ html=`<div class="empty-state" role="status">
 <div class="es-t">Nenhuma receita encontrada</div>
 <div class="es-s">Tente outro termo ou volte para o filtro <strong>Todas</strong>.</div></div>`;
 }
-document.getElementById('recipe-list').innerHTML=html;
+document.getElementById('recipe-list').innerHTML=html+`<div class="data-foot">${dataLinkHTML('s-select')}</div>`;   // v23
 const n=mine.length+extras.length+recipes.length;
 const hc=document.getElementById('head-count-n');if(hc)hc.textContent=n;
 }
@@ -2383,6 +2936,7 @@ i.value='';onSearch('');i.focus();
 
 /* ═══ EXTRA (receitas fora do WBrC) ═══ */
 function pickExtra(i){
+redo=null;cameFromHistory=false;   // v22
 ensureAudio();wakeLockOn();
 R=JSON.parse(JSON.stringify(EXTRAS[i]));
 if(R.steep)prepareSteep();
@@ -2435,6 +2989,7 @@ show('s-variants');
 }
 
 function pickKasuya(i){
+redo=null;cameFromHistory=false;   // v22
 ensureAudio();wakeLockOn();
 const v=KASUYA[i];
 R={...v,champion:'Tetsu Kasuya',country:'Japão',flag:'🇯🇵',year:2016,place:1,
@@ -2450,6 +3005,7 @@ renderSetup();show('s-setup');
 
 /* ═══ PICK RECIPE ═══ */
 function pickRecipe(id){
+redo=null;cameFromHistory=false;   // v22
 ensureAudio();wakeLockOn();
 R=JSON.parse(JSON.stringify(RECIPES.find(r=>r.id===id)));
 cameFromVariants=false;restoreDose();
@@ -2521,11 +3077,15 @@ recompute();vib(15);
    muda a geometria da cama, e o cronograma original deixa de descrever o que vai
    acontecer.
 
-   O que NÃO se faz aqui: esticar o tempo proporcionalmente à dose. O tempo de
-   percolação não é proporcional à massa. Num cone, a altura da cama cresce com a
-   raiz cúbica do volume e a área de escoamento com o quadrado dessa altura, o que
-   põe o tempo em dose^(2/3). O ajuste log-log das 37 receitas do app dá expoente
-   entre 0,44 e 0,74 conforme o recorte — coerente com 2/3, incompatível com 1.
+   O tempo cresce com dose^(2/3), e não na proporção da dose. Num cone, a cama tem
+   altura proporcional à raiz cúbica do volume e área proporcional ao quadrado dessa
+   altura. Pela lei de Darcy, a vazão cresce com a área e cai com a altura da cama, e o
+   tempo fica entre dose^(1/3) (a altura da água acompanha a cama) e dose^(2/3) (altura
+   da água constante): 2/3 é o limite de cima. O ajuste log-log das 39 receitas de
+   percolação do app dá 0,75 (margem de 95 %: 0,44 a 1,06; R² 0,38) e, sem a Hoffmann
+   (a única de 30 g), 0,94: as receitas de hoje não excluem 1. O número fica em 2/3 até
+   um teste de bancada (15, 20, 25 e 30 g, mesma moagem) dizer outro. (v27: revisão da
+   rodada 2 do plano até a volta, que refez a conta e o ajuste.)
 
    E o bloom não escala: é cinética de degasagem (liberação de CO₂), governada
    pelo relógio, não pela massa. Por isso a fase inicial fica congelada e só o que
@@ -2546,11 +3106,11 @@ const doseFactor=()=>(R&&R.designDose)?dose/R.designDose:1;
 const SCALE_MIN=0.6,SCALE_MAX=2.2;
 const MIN_POUR_GAP=6;   // s · um humano não despeja e reposiciona a chaleira mais rápido
 /* imersão (R.steep): o tempo de contato é escolha da receita, não percolação */
-const rawTimeFactor=()=>(R&&R.designDose&&timeScaleOn&&!R.steep)?Math.pow(doseFactor(),TIME_EXP):1;
+const rawTimeFactor=()=>(R&&R.designDose&&timeScaleOn&&!isImmersion())?Math.pow(doseFactor(),TIME_EXP):1;   // v25
 const timeFactor=()=>Math.min(SCALE_MAX,Math.max(SCALE_MIN,rawTimeFactor()));
 const scaleIsClamped=()=>Math.abs(rawTimeFactor()-timeFactor())>1e-9;
 /* só vale falar em escala quando a dose realmente saiu do projeto */
-const scaleIsActive=()=>!!(R&&R.designDose&&!R.steep&&Math.abs(doseFactor()-1)>0.02);
+const scaleIsActive=()=>!!(R&&R.designDose&&!isImmersion()&&Math.abs(doseFactor()-1)>0.02);   // v25
 const fmtDose=g=>String(g).replace('.',',')+' g';
 
 /* Fim do bloom = instante do SEGUNDO despejo. Não dá para usar base[1]:
@@ -2599,7 +3159,7 @@ document.getElementById('tscale-detail').innerHTML=timeScaleOn&&orig===now
 function renderBrewWarn(){
 const el=document.getElementById('brew-warn');if(!el)return;
 /* os dois avisos (tempo acima do teto, volume acima do dripper) são de percolação */
-if(R.steep){el.hidden=true;return;}
+if(isImmersion()){el.hidden=true;return;}   // v25
 const total=R.steps[R.steps.length-1].atSec;
 /* Mede a água que PASSA no cone, não o rendimento: no Flash Brew 40% do
    rendimento é gelo na jarra e nunca toca a cama. E compara com o volume de
@@ -2616,7 +3176,7 @@ const m=[];
 const item=(acao,motivo)=>`<span class="bw-item"><b class="bw-act">${acao}</b><span class="bw-why">${motivo}</span></span>`;
 const lvRisk=total>=RISK_SEC;
 if(lvRisk)m.push(item('Moa 2–3 clicks mais grosso',
-`${fmtShort(total)} projetado passa de 4:00 — a faixa em que o risco de amargor cresce.`));
+`${fmtShort(total)} projetado passa de 4:00: sinal de moagem fina demais, que extrai demais e de forma desigual.`));
 else if(total>CEIL_SEC)m.push(item('Considere moer 1–2 clicks mais grosso',
 `${fmtShort(total)} projetado passa do teto de 3:30 que nenhuma receita do app ultrapassa no seu ponto de projeto.`));
 if(designWater&&water>designWater*1.35)m.push(item('Suba de dripper — V60-03, Chemex ou equivalente',
@@ -2650,7 +3210,7 @@ const hot=pourTotal();
 document.getElementById('dose-val').textContent=String(dose).replace('.',',');
 /* Com gelo, o número grande é a água QUENTE (o que se despeja); o rendimento
    final vai na sublinha. Sem gelo, os dois são a mesma coisa. */
-document.getElementById('water-label').textContent=hasIce?'Água quente':'Água total';
+document.getElementById('water-label').textContent=hasIce?(R.jarTemp?'Água no café':'Água quente'):'Água total';   // v31: a água da jarra também é quente
 document.getElementById('water-val').textContent=pourTotalDisp();   // mesma fonte da tabela nos dois ramos
 const wsub=document.getElementById('water-sub');
 if(wsub){
@@ -2659,7 +3219,14 @@ else wsub.hidden=true;
 }
 const iceRow=document.getElementById('ice-row');
 if(iceRow){
-if(hasIce){document.getElementById('ice-val').textContent=rnd(iceMl);iceRow.hidden=false;}
+if(hasIce){document.getElementById('ice-val').textContent=rnd(iceMl);iceRow.hidden=false;
+/* v31 · a linha da jarra: gelo (o texto de sempre) ou água, com a temperatura. Refeita a cada ajuste,
+   porque a mesma linha serve às duas receitas */
+const jw=!!R.jarTemp,im=iceRow.querySelector('.ice-main');
+iceRow.querySelector('.ice-ic').textContent=jw?'💧':'🧊';
+im.firstChild.nodeValue=jw?'Água na jarra ':'Gelo na jarra ';
+im.lastChild.nodeValue=jw?` g a ${R.jarTemp} °C`:' g';
+iceRow.querySelector('.ice-note').textContent=`pese antes de começar · o café cai sobre ${jw?'ela':'ele'}`;}
 else iceRow.hidden=true;
 }
 const last=R.steps[R.steps.length-1];
@@ -2669,7 +3236,7 @@ document.getElementById('time-val').textContent=fmtShort(last.atSec);
    não o referencial: aqui compara-se o plano com o teto do corpus. */
 const tbox=document.getElementById('time-box');
 /* os tetos de 3:30/4:00 são de coado: numa imersão longa o plano é sempre neutro */
-if(tbox)tbox.setAttribute('data-tstate',R.steep?'ok':planLevel(last.atSec));
+if(tbox)tbox.setAttribute('data-tstate',isImmersion()?'ok':planLevel(last.atSec));   // v25
 const pours=R.steps.filter(s=>s.type==='pour');
 document.getElementById('pours-count').textContent=`${pours.length} despejo${pours.length>1?'s':''} · ${ratioLabel(R.ratio)}`;
 
@@ -2678,7 +3245,7 @@ const ed=document.getElementById('setup-edit'),sp=document.getElementById('setup
 if(ed){ed.hidden=!R.isCustom;if(sp)sp.hidden=!!R.isCustom;}
 /* receitas do app: "Criar minha versão" (nas do usuário, o ✎ já resolve) */
 /* imersão: o construtor não tem esse modelo (a cópia ganharia alerta de 4:00) */
-const cpb=document.getElementById('setup-copy');if(cpb)cpb.hidden=!!R.isCustom||!!R.steep;
+const cpb=document.getElementById('setup-copy');if(cpb)cpb.hidden=!!R.isCustom||!!R.cup||!!R.jarTemp;   // v31: nem na jarra com água (o construtor não tem a jarra)   // v26: a AeroPress ganha cópia; a prova continua sem
 const nl=document.getElementById('recipe-note-label');
 if(nl)nl.textContent=R.isCustom?'Suas notas':'Sobre a receita';
 /* nota descritiva (só aparece quando a receita traz uma) */
@@ -2697,11 +3264,11 @@ renderTimeline();
 
 /* tabela: despejos + esperas/drenagens, com acumulado por linha */
 const prepRow=hasIce?`<div class="pour-row prep-row">
-<div class="pour-time">🧊</div>
-<div class="pour-name">Gelo na jarra<span class="pour-note">antes de iniciar · o café cai sobre ele</span></div>
-<div class="pour-temp" style="color:var(--text-muted)">—</div>
+<div class="pour-time">${R.jarTemp?'💧':'🧊'}</div>
+<div class="pour-name">${R.jarTemp?'Água':'Gelo'} na jarra<span class="pour-note">antes de iniciar · o café cai sobre ${R.jarTemp?'ela':'ele'}</span></div>
+${R.jarTemp?`<div class="pour-temp">${R.jarTemp}°C</div>`:`<div class="pour-temp" style="color:var(--text-muted)">—</div>`}
 <div class="pour-amt">${rnd(iceMl)}g</div>
-</div>`:'';
+</div>`:'';   // v31: a jarra com água
 document.getElementById('pours-table').innerHTML=prepRow+R.steps.map((s,i)=>{
 if(s.type==='serve')return'';
 if(s.type==='pour'){
@@ -2720,6 +3287,7 @@ return `<div class="pour-row">
 </div>`;
 }).join('');
 renderSetupMemory();
+renderSilentNote();   // v29
 }
 function changeDose(d){
 dose=Math.max(1,Math.min(80,dose+d));
@@ -2732,6 +3300,7 @@ recompute();            // R2: ml absolutos E cronograma mudam com a dose
    ═══════════════════════════════════════════ */
 function beginCountdown(){
 ensureAudio();
+markSilentNote();   // v29: o primeiro preparo encerra o aviso do silencioso
 show('s-brew');wakeLockOn();
 const ovl=document.getElementById('cd-overlay');
 const num=document.getElementById('cd-num');
@@ -2854,7 +3423,7 @@ function togglePause(){paused?resumeBrew():pauseBrew();}
    afirmava 3:30 (210 s), deixando uma faixa cega de 15 s.
 
    CEIL_SEC (3:30) é o teto observado no corpus, cada receita no seu ponto de
-   projeto. RISK_SEC (4:00) é o limiar de risco de amargor.
+   projeto. RISK_SEC (4:00) é o limiar do aviso de moagem fina demais (v27: o tempo em si não amarga).
 
    A escada é APRESENTAÇÃO: nenhum destes valores altera o cronograma calculado.
 
@@ -2866,30 +3435,41 @@ function togglePause(){paused?resumeBrew():pauseBrew();}
    ═══════════════════════════════════════════ */
 const CEIL_SEC=210;    // 3:30 · teto do corpus no ponto de projeto
 const OVERTIME_CAP=120; // s · prorrogação máxima antes de encerrar sozinho
-const RISK_SEC=240;    // 4:00 · risco de amargor
+const RISK_SEC=240;    // 4:00 · sinal de moagem fina demais, que extrai demais e de forma desigual (v27)
 /* Régua do PLANO: compara um cronograma com o teto do corpus. Uma só função
    para o setup (#time-box) e o construtor (#bs-time-cell). */
 function planLevel(sec){return sec>=RISK_SEC?'risk':sec>CEIL_SEC?'over':'ok';}
 let riskAnnounced=false, frozenState=null, lastTickEl=0, gapShown=false;
 
 const targetSec=()=>R&&R.steps?R.steps[R.steps.length-1].atSec:0;
+/* v25: imersão = a AeroPress longa (`steep`) ou a prova de torra (`cup`). As duas ficam sem o alerta de
+   4:00, sem a escala de tempo pela dose e sem os avisos de percolação. */
+function isImmersion(){return !!(R&&(R.steep||R.cup||R.imm));}   // v26: + a imersão do usuário (`imm`)
 /* Escoar um pouco além do plano é normal — a própria Hoffmann diz "3:30, até
    4:00 é normal". Sem esta faixa, como quem encerra é o barista (sempre depois
    do passo servir), TODA extração terminava em amarelo e a cor perdia sentido.
    30 s é metade da folga de drenagem mediana do corpus (~1:05). */
 const GRACE_SEC=30;
-function timeState(el){
-const t=Math.floor(el),T=targetSec();   // mesmo truncamento do relógio na tela
-if(t>=RISK_SEC&&!(R&&R.steep))return'risk';   // 4:00 vence tudo (menos na imersão longa)
+/* A escada recebe o alvo e o tipo da receita: o histórico aplica a mesma régua a
+   preparos antigos, de qualquer receita. `timeState` é ela com a receita aberta. */
+function timeStateFor(el,T,steep){
+const t=Math.floor(el);                 // mesmo truncamento do relógio na tela
+if(t>=RISK_SEC&&!steep)return'risk';    // 4:00 vence tudo (menos na imersão longa)
 if(t>T+GRACE_SEC)return'over';          // passou a folga de escoamento
 if(t>T)return'draining';                // escoando dentro do esperado
 return'ok';
 }
+function timeState(el){return timeStateFor(el,targetSec(),isImmersion());}   // v25
+/* Texto do selo "tempo × alvo": a tela final e o histórico dizem a mesma coisa. */
+function cmpText(real,alvo){
+const dif=real-alvo;
+return `alvo ${fmtShort(alvo)} · ${dif===0?'no alvo':(dif>0?'+':'−')+fmtShort(Math.abs(dif))}`;
+}
 function timerMetaText(el,st){
 const T=targetSec(),e=Math.floor(el),d=Math.abs(e-T);
-if(st==='risk')return e>T?`⚠ amargor · +${fmtShort(d)} do alvo`:`⚠ amargor · alvo ${fmtShort(T)}`;
+if(st==='risk')return e>T?`⚠ moagem fina demais · +${fmtShort(d)}`:`⚠ moagem fina demais · alvo ${fmtShort(T)}`;   // v27
 if(st==='over')return `alvo ${fmtShort(T)} · +${fmtShort(d)}`;
-if(st==='draining')return `${R&&R.steep?'após o corte':'escoando'} · +${fmtShort(d)}`;
+if(st==='draining')return `${R&&R.steep?'após o corte':R&&R.cup?'depois da prova':R&&R.imm?'depois do fim':'escoando'} · +${fmtShort(d)}`;
 if(e===T)return `alvo ${fmtShort(T)} · no alvo`;
 return `alvo ${fmtShort(T)} · faltam ${fmtShort(d)}`;
 }
@@ -2903,10 +3483,14 @@ top.setAttribute('data-frozen',frozen?'1':'0');
 const m=document.getElementById('brew-meta');
 if(m)m.textContent=frozen?`encerrado · alvo ${fmtShort(targetSec())}`:timerMetaText(el,st);
 const c=document.getElementById('brew-clock');
-const diz={risk:'risco de amargor',over:'passou do alvo',draining:R&&R.steep?'após o tempo de corte':'escoando após o alvo',ok:'dentro do alvo'};
+const diz={risk:'sinal de moagem fina demais',over:'passou do alvo',draining:R&&R.steep?'após o tempo de corte':R&&R.cup?'depois do fim da prova':R&&R.imm?'depois do fim do plano':'escoando após o alvo',ok:'dentro do alvo'};
 if(c)c.setAttribute('aria-label',`Tempo decorrido, ${diz[st]}`);
+/* v24 · leitor de tela: o texto da meta muda a cada segundo e deixou de ser região viva; o estado
+   (alvo atingido, passou do alvo, amargor) é dito uma vez, quando muda */
+if(!frozen&&st!==srState){if(srState!=null)srSay(diz[st].charAt(0).toUpperCase()+diz[st].slice(1)+'.');srState=st;}
 return st;
 }
+function srSay(t){const e=document.getElementById('brew-sr');if(e&&e.textContent!==t)e.textContent=t;}
 /* marco único ao cruzar 4:00 — som e clarão distintos do beep de despejo */
 function announceRisk(){
 if(riskAnnounced)return;riskAnnounced=true;
@@ -2924,7 +3508,7 @@ const el=document.getElementById('gap-notice');if(!el)return;
 const pulados=[];
 for(let i=fromIdx+1;i<toIdx;i++)if(R.steps[i].type==='pour')pulados.push(R.steps[i].label);
 const np=pulados.length;   // concordância: "1 despejo passou", "2 despejos passaram"
-el.textContent=`⚠ O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${pulados.join(', ')})`:''}`;
+el.innerHTML=`⚠ O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${pulados.join(', ')})`:''}`;
 el.hidden=false;gapShown=true;
 }
 function dismissGap(){const el=document.getElementById('gap-notice');if(el){el.hidden=true;}gapShown=false;}
@@ -2937,7 +3521,7 @@ const elapsed=(Date.now()-t0)/1000;
 document.getElementById('brew-clock').textContent=fmtMs(Date.now()-t0);
 /* camada de apresentação sobre o tempo REAL — não altera nenhum cálculo */
 applyTimeState(elapsed,false);
-if(elapsed>=RISK_SEC&&!R.steep)announceRisk();
+if(elapsed>=RISK_SEC&&!isImmersion())announceRisk();   // v25
 const steps=R.steps;
 let newIdx=0;
 for(let i=0;i<steps.length;i++){if(elapsed>=steps[i].atSec)newIdx=i;}
@@ -3110,7 +3694,7 @@ area.innerHTML=`<div class="step-wait${s.act?' step-act':''}">
 <circle class="ring-fill" id="ring-fill" cx="90" cy="90" r="78"
 stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/>
 </svg>
-<div class="ring-time" id="ring-time">${fmtS(dur)}</div>
+<div class="ring-time" id="ring-time" aria-hidden="true">${fmtS(dur)}</div>
 </div>
 </div>`;
 }
@@ -3126,7 +3710,7 @@ area.innerHTML=`<div class="step-drain">
 <circle class="ring-fill" id="ring-fill" cx="90" cy="90" r="78"
 stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/>
 </svg>
-<div class="ring-time" id="ring-time">${dur>0?fmtS(dur):'—'}</div>
+<div class="ring-time" id="ring-time" aria-hidden="true">${dur>0?fmtS(dur):'—'}</div>
 </div>
 </div>`;
 }
@@ -3135,7 +3719,7 @@ area.innerHTML=`<div class="step-serve">
 <div class="serve-icon" aria-hidden="true">☕</div>
 <div class="step-type">${s.cue||'✓ PRONTO'}</div>
 <div class="step-name">${s.label}</div>
-<div class="step-sub" style="margin:8px 0 0">${R.steep?'Separe agora e toque em <b>Concluir</b>':'Toque em <b>Concluir</b> quando terminar de escoar'}</div>
+<div class="step-sub" style="margin:8px 0 0">${R.steep?'Separe agora e toque em <b>Concluir</b>':R.cup?'Prove de novo em 30–60 min, já frio · toque em <b>Concluir</b> quando terminar':R.imm?'Toque em <b>Concluir</b> quando terminar':'Toque em <b>Concluir</b> quando terminar de escoar'}</div>
 </div>`;
 /* finish é agendado de forma cancelável em onStepChange (C1/C2) */
 }
@@ -3166,7 +3750,7 @@ const bar=document.getElementById('next-bar');
 const ns=R.steps[curIdx+1];
 if(!ns){
 bar.className='next-bar';
-bar.innerHTML=`<div class="next-content"><span class="next-action" style="text-align:center;color:var(--text-dim)">${overtime?(R.steep?'✂ Separe a AeroPress e toque em Concluir':'⏳ Escoamento final — o relógio segue correndo'):'Última etapa'}</span></div>`;
+bar.innerHTML=`<div class="next-content"><span class="next-action" style="text-align:center;color:var(--text-dim)">${overtime?(R.steep?'✂ Separe a AeroPress e toque em Concluir':R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':R.imm?'✓ Toque em Concluir quando terminar':'⏳ Escoamento final — o relógio segue correndo'):'Última etapa'}</span></div>`;
 return;
 }
 let txt='',cls='next-action',chip='';
@@ -3177,7 +3761,7 @@ cls+=' na-pour';
 txt=`<span class="na-name"><span class="na-ic" aria-hidden="true">☕ </span>${ns.label}</span><span class="na-amt"> · até ${accumDispAt(curIdx+1)} ml</span>`;
 chip=tempChipHTML(curIdx+1,true);
 }
-else if(ns.type==='serve')txt=R.steep?`${ns.icon||'✓'} ${ns.label}`:'✓ Servir';
+else if(ns.type==='serve')txt=(R.steep||R.cup||R.imm)?`${ns.icon||'✓'} ${ns.label}`:'✓ Servir';   // v25 · v26
 else if(ns.type==='wait')txt=`${ns.icon||'⏱'} ${ns.label}`;
 else if(ns.type==='drain')txt=`⬇ ${ns.label}`;
 else txt=ns.label;
@@ -3208,16 +3792,17 @@ const ft=document.getElementById('finish-time');
 ft.textContent=fmtMs(finalMs!=null?finalMs:(Date.now()-t0));
 ft.setAttribute('data-tstate',frozenState||'ok');   // mesma verdade do chip abaixo
 const alvo=targetSec(),real=Math.floor((finalMs!=null?finalMs:0)/1000);
-const dif=real-alvo;
 document.getElementById('finish-sub').innerHTML=(R.isCustom
 ?`📝 ${esc(R.title)}<br>${esc(R.dripper)}`
 :R.isExtra
 ?`✨ ${R.title} · ${R.champion}<br>${R.dripper}`
 :`${medals[R.place]||''} ${R.champion} · ${R.year}<br>${R.dripper}`)
-+`<br><span class="fin-cmp" data-tstate="${frozenState||'ok'}">alvo ${fmtShort(alvo)} · ${dif===0?'no alvo':(dif>0?'+':'−')+fmtShort(Math.abs(dif))}</span>`
++`<br><span class="fin-cmp" data-tstate="${frozenState||'ok'}">${cmpText(real,alvo)}</span>`
 +(autoFinished?`<br><span class="fin-auto">encerrado automaticamente — tempo não confirmado</span>`:'');
+noteLogTs=null;         // v21: até o saveBrew dizer qual é o preparo desta tela
 saveBrew();             // item 2+3: auto-log + memoriza a dose desta receita
 buildFinishRating();    // item 4: matriz de avaliação fresca a cada extração
+fillFinishNote();       // v21: moagem desta receita e café do pacote aberto
 const f=document.getElementById('finish');
 f.classList.add('show');f.setAttribute('aria-hidden','false');
 }
@@ -3229,6 +3814,7 @@ const ovl=document.getElementById('cd-overlay');
 if(ovl)ovl.classList.remove('show');
 paused=false;pausedElapsed=0;overtime=false;autoFinished=false;setPaused(false);
 riskAnnounced=false;frozenState=null;lastTickEl=0;dismissGap();
+srState=null;srSay('');   // v24
 applyTimeState(0,false);
 }
 
@@ -3282,18 +3868,58 @@ show('s-setup');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* limites de cada campo; o passo é o do ± (digitando, qualquer inteiro da faixa) */
 const BL={dose:{min:5,max:80,step:1},temp:{min:60,max:100,step:1},
-ml:{min:5,max:600,step:5},gap:{min:10,max:300,step:5},drain:{min:0,max:300,step:5}};
+ml:{min:5,max:600,step:5},gap:{min:10,max:300,step:5},drain:{min:0,max:300,step:5},
+wdur:{min:1,max:299,step:5},ddur:{min:1,max:299,step:5},edur:{min:5,max:600,step:5}};
 /* gap mínimo de 10 s > MIN_POUR_GAP (6 s): applyTimeScale nunca precisa
    empurrar um despejo do usuário na dose de projeto */
-const BK={dose:'dose',temp:'temp',ptemp:'temp',ml:'ml',gap:'gap',drain:'drain'};
-const UNIT={dose:'g',temp:'°C',ptemp:'°C',ml:'ml',gap:'s',drain:'s'};
-const UNIT_SPOKEN={dose:'gramas',temp:'graus Celsius',ptemp:'graus Celsius',ml:'mililitros',gap:'segundos',drain:'segundos'};
+const BK={dose:'dose',temp:'temp',ptemp:'temp',ml:'ml',gap:'gap',drain:'drain',wdur:'wdur',ddur:'ddur',edur:'edur'};
+const UNIT={dose:'g',temp:'°C',ptemp:'°C',ml:'ml',gap:'s',drain:'s',wdur:'s',ddur:'s',edur:'s'};
+const UNIT_SPOKEN={dose:'gramas',temp:'graus Celsius',ptemp:'graus Celsius',ml:'mililitros',gap:'segundos',drain:'segundos',wdur:'segundos',ddur:'segundos',edur:'segundos'};
 const MAX_POURS=15,NAME_MAX=40,DRIPPER_MAX=24,NOTES_MAX=280;
+/* v20 · construtor sem perdas: nome e nota do despejo, nome de pausa e de drenagem */
+const PNAME_MAX=24,PNOTE_MAX=60,WAIT_MAX=40;
+/* v26 · construtor de imersão: depois da água, etapas de espera ou de ação (o cartão verde do
+   preparo), e o nome do fim. Só existem com a imersão ligada (`imm`). */
+const MAX_ETAPAS=15,CUE_MAX=24,ENOTE_MAX=100;
+const ACT_ICONS=['🥄','⬇','✂','👅'],END_ICONS=['✓','✂','👅'];
+const ETAPA_PADRAO={wait:'Infusão','🥄':'Agitar','⬇':'Pressionar','✂':'Separar','👅':'Provar'};
+const ACT_NOME={'🥄':'mexer ou agitar','⬇':'pressionar','✂':'separar ou cortar','👅':'provar'};
+const END_NOME={'✓':'Fim: pronto','✂':'Fim: separar ou cortar','👅':'Fim: provar'};
+const etapaPadrao=e=>ETAPA_PADRAO[e&&e.act?e.icon:'wait']||'Infusão';
 const clampTo=(k,v)=>Math.min(BL[k].max,Math.max(BL[k].min,Math.round(v)));
 const pourLabel=(i,n)=>n===1?'Despejo único':i===0?'Bloom':`${i+1}º Despejo`;
 const sumMl=pours=>pours.reduce((a,p)=>a+p.ml,0);
 
 /* ── armazenamento ── o que vem do localStorage é entrada externa: revalida tudo */
+/* v20: nome, nota e pausa são opcionais e só viram chave quando preenchidos — uma
+   receita antiga sai idêntica. A pausa ocupa os últimos `dur` s do intervalo
+   (é assim em todas as receitas do app): de 1 s ao intervalo − 1. */
+const txtOpt=(v,max)=>v==null?'':String(v).trim().slice(0,max);
+function waitOf(w,span){
+if(!w||typeof w!=='object'||Array.isArray(w)||!(span>=2))return null;
+const d=(w.dur==null||w.dur==='')?NaN:Number(w.dur);
+if(!isFinite(d))return null;
+return{dur:Math.min(span-1,Math.max(1,Math.round(d))),label:txtOpt(w.label,WAIT_MAX)||'Aguardar'};
+}
+function pourExtras(o,p){
+const nm=txtOpt(p.name,PNAME_MAX),nt=txtOpt(p.note,PNOTE_MAX),w=waitOf(p.wait,o.gap);
+if(nm)o.name=nm;
+if(nt)o.note=nt;
+if(w)o.wait=w;
+return o;
+}
+/* v26: uma etapa vinda do armazenamento. Sem duração numérica, sai; a duração entra em 5–600 s,
+   um ícone desconhecido vira 🥄 e os textos são cortados nos limites. */
+function etapaOf(e){
+if(!e||typeof e!=='object'||Array.isArray(e))return null;
+const d=(e.dur==null||e.dur==='')?NaN:Number(e.dur);
+if(!isFinite(d))return null;
+const act=e.act===true,icon=act?(ACT_ICONS.includes(e.icon)?e.icon:'🥄'):'';
+const o={dur:clampTo('edur',d),label:txtOpt(e.label,WAIT_MAX)||etapaPadrao({act,icon})};
+if(act){o.act=true;o.icon=icon;const cu=txtOpt(e.cue,CUE_MAX);if(cu)o.cue=cu;}
+const nt=txtOpt(e.note,ENOTE_MAX);if(nt)o.note=nt;
+return o;
+}
 function sanitizeCustom(c){
 if(!c||typeof c!=='object')return null;
 if(typeof c.id!=='string'||!/^[a-z0-9]{4,24}$/i.test(c.id))return null;
@@ -3303,7 +3929,7 @@ if(!isFinite(dose)||!isFinite(temp)||!Array.isArray(c.pours))return null;
 const T=clampTo('temp',temp);
 const pours=c.pours.slice(0,MAX_POURS)
 .filter(p=>p&&typeof p==='object'&&isFinite(num(p.ml))&&isFinite(num(p.gap)))
-.map(p=>({ml:clampTo('ml',num(p.ml)),temp:isFinite(num(p.temp))?clampTo('temp',num(p.temp)):T,gap:clampTo('gap',num(p.gap))}));
+.map(p=>pourExtras({ml:clampTo('ml',num(p.ml)),temp:isFinite(num(p.temp))?clampTo('temp',num(p.temp)):T,gap:clampTo('gap',num(p.gap))},p));
 if(!pours.length)return null;
 const drain=num(c.drain),cr=num(c.created),up=num(c.updated);
 const o={id:c.id,name:String(c.name==null?'':c.name).trim().slice(0,NAME_MAX)||'Receita sem nome',
@@ -3312,6 +3938,19 @@ dose:clampTo('dose',dose),temp:T,vary:c.vary===true,
 notes:String(c.notes==null?'':c.notes).trim().slice(0,NOTES_MAX),
 pours,drain:isFinite(drain)?clampTo('drain',drain):0,
 created:isFinite(cr)?cr:0,updated:isFinite(up)?up:0};
+const dn=txtOpt(c.drainName,WAIT_MAX),dw=waitOf(c.drainWait,o.drain);
+if(dn)o.drainName=dn;
+if(dw)o.drainWait=dw;
+/* v26: imersão — sem ela, etapas e fim são ignorados; até 15 etapas válidas */
+if(c.imm===true){
+o.imm=true;
+const et=Array.isArray(c.etapas)?c.etapas.map(etapaOf).filter(Boolean).slice(0,MAX_ETAPAS):[];
+if(et.length)o.etapas=et;
+const en=txtOpt(c.endName,NAME_MAX),ec=txtOpt(c.endCue,CUE_MAX);
+if(en)o.endName=en;
+if(END_ICONS.includes(c.endIcon))o.endIcon=c.endIcon;
+if(ec)o.endCue=ec;
+}
 /* a mesma faixa que o construtor exige para salvar */
 const r=sumMl(o.pours)/o.dose;
 if(r<RATIO_MIN-1e-9||r>RATIO_MAX+1e-9)return null;
@@ -3343,15 +3982,37 @@ return trySaveStore(s);
 }
 
 /* ── conversão para o formato do motor ── fonte única da prévia e do timer */
+/* Contrato (v20): rótulo e nota de passo são HTML seguro — o cartão do preparo, a
+   barra «A seguir», a tabela do setup e o aviso de relógio parado montam HTML com
+   eles. As receitas do app não têm caractere especial (um teste garante); o texto
+   digitado no construtor sai escapado aqui. */
 function customSteps(c){
 const n=c.pours.length,total=sumMl(c.pours)||1,steps=[];
 let t=0;
 c.pours.forEach((p,i)=>{
-steps.push({atSec:t,type:'pour',label:pourLabel(i,n),frac:p.ml/total,temp:c.vary?p.temp:c.temp});
+const st={atSec:t,type:'pour',label:p.name?esc(p.name):pourLabel(i,n),frac:p.ml/total,temp:c.vary?p.temp:c.temp};
+if(p.note)st.note=esc(p.note);
+steps.push(st);
+/* a pausa ocupa o fim do intervalo, até o passo seguinte */
+if(p.wait)steps.push({atSec:t+p.gap-p.wait.dur,type:'wait',label:esc(p.wait.label),dur:p.wait.dur});
 t+=p.gap;
 });
-if(c.drain>0){steps.push({atSec:t,type:'drain',label:'Drenagem final',dur:c.drain});t+=c.drain;}
-steps.push({atSec:t,type:'serve',label:'Servir'});
+/* v26: as etapas da imersão vêm depois da água — espera, ou ação com o cartão verde */
+if(c.imm&&c.etapas)c.etapas.forEach(e=>{
+const st={atSec:t,type:'wait',label:esc(e.label||etapaPadrao(e)),dur:e.dur};
+if(e.act){st.act=true;st.icon=e.icon;st.cue=esc(`${e.icon} ${(e.cue||'AGORA').toUpperCase()}`);}
+if(e.note)st.note=esc(e.note);
+steps.push(st);t+=e.dur;
+});
+if(c.drain>0){
+const dw=c.drainWait;
+steps.push({atSec:t,type:'drain',label:c.drainName?esc(c.drainName):'Drenagem final',dur:dw?c.drain-dw.dur:c.drain});
+if(dw)steps.push({atSec:t+c.drain-dw.dur,type:'wait',label:esc(dw.label),dur:dw.dur});
+t+=c.drain;
+}
+const sv={atSec:t,type:'serve',label:c.imm&&c.endName?esc(c.endName):'Servir'};
+if(c.imm&&(c.endIcon||c.endCue)){const ic=c.endIcon||'✓';sv.icon=ic;sv.cue=esc(`${ic} ${(c.endCue||'PRONTO').toUpperCase()}`);}
+steps.push(sv);
 return steps;
 }
 function customToRecipe(c){
@@ -3359,7 +4020,7 @@ const dr=c.dripper||'Coado';
 return{id:'custom_'+c.id,key:'custom_'+c.id,customId:c.id,isCustom:true,
 title:c.name,champion:c.name,country:'',flag:'📝',year:new Date(c.created||Date.now()).getFullYear(),
 dripper:dr,dripperShort:dr,ratio:sumMl(c.pours)/c.dose,designDose:c.dose,defaultDose:c.dose,
-desc:c.notes||'',updated:c.updated||0,steps:customSteps(c)};
+desc:c.notes||'',updated:c.updated||0,steps:customSteps(c),...(c.imm?{imm:true}:{})};   // v26: imm
 }
 function customCardHTML(r){
 const m=recipeMeta(r);
@@ -3377,6 +4038,7 @@ aria-label="Minha receita: ${esc(r.title)}. ${esc(r.dripper)}, proporção ${rat
 </button>`;
 }
 function pickCustom(id){
+redo=null;cameFromHistory=false;   // v22
 const c=loadCustoms().find(x=>x.id===id);
 if(!c){buildList();show('s-select');return;}
 ensureAudio();wakeLockOn();
@@ -3400,22 +4062,38 @@ function editCurrentCustom(){if(R&&R.isCustom)openBuilder(R.customId,'s-setup');
    ajustados e o aviso diz quais. Nada é gravado aqui: a cópia abre no
    construtor como receita nova e só passa a existir depois do Salvar. */
 function recipeToCustom(){
+if(R.steep)return recipeToCustomImm();   // v26
 const steps=R.steps,pIdx=[];
 steps.forEach((st,i)=>{if(st.type==='pour')pIdx.push(i);});
 const serve=steps[steps.length-1].atSec,lastP=pIdx[pIdx.length-1];
 const dI=steps.findIndex((st,i)=>i>lastP&&st.type==='drain');
 const drainStart=dI>=0?steps[dI].atSec:null;
 const adj={gap:0,ml:0,drain:false};
+/* v20: o nome (quando não é o automático), a nota e a espera de cada intervalo
+   vêm junto; `usado` marca o que o construtor representou — o resto vai para as notas */
+const usado=new Set();
 const pours=pIdx.map((si,j)=>{
 const next=j<pIdx.length-1?steps[pIdx[j+1]].atSec:(drainStart!=null?drainStart:serve);
 const g=next-steps[si].atSec,ml=pourDispAt(si);
 const gc=clampTo('gap',g),mc=clampTo('ml',ml);
 if(gc!==g)adj.gap++;
 if(mc!==ml)adj.ml++;
-return{ml:mc,temp:clampTo('temp',steps[si].temp),gap:gc};
+const st=steps[si],p={ml:mc,temp:clampTo('temp',st.temp),gap:gc};
+const lbl=String(st.label||'');
+if(lbl&&lbl!==pourLabel(j,pIdx.length))p.name=lbl.slice(0,PNAME_MAX);
+if(st.note)p.note=String(st.note).slice(0,PNOTE_MAX);
+const fim=j<pIdx.length-1?pIdx[j+1]:(dI>=0?dI:steps.length-1);
+const w=steps.slice(si+1,fim).find(x=>x.type==='wait');
+if(w){p.wait={dur:Math.min(gc-1,Math.max(1,next-w.atSec)),label:String(w.label).slice(0,WAIT_MAX)};usado.add(w);}
+return p;
 });
-let drain=0;
-if(drainStart!=null){const d=serve-drainStart;drain=clampTo('drain',d);if(drain!==d)adj.drain=true;}
+let drain=0,drainName='',drainWait=null;
+if(drainStart!=null){const d=serve-drainStart;drain=clampTo('drain',d);if(drain!==d)adj.drain=true;
+const ds=steps[dI];usado.add(ds);
+if(ds.label&&ds.label!=='Drenagem final')drainName=String(ds.label).slice(0,WAIT_MAX);
+const w=steps.slice(dI+1,steps.length-1).find(x=>x.type==='wait');
+if(w&&drain>=2){drainWait={dur:Math.min(drain-1,Math.max(1,serve-w.atSec)),label:String(w.label).slice(0,WAIT_MAX)};usado.add(w);}
+}
 /* base = a temperatura mais frequente; empate fica com a do 1º despejo */
 const cnt={};pours.forEach(p=>{cnt[p.temp]=(cnt[p.temp]||0)+1;});
 let base=pours[0].temp;
@@ -3423,11 +4101,14 @@ Object.keys(cnt).forEach(t=>{if(cnt[t]>cnt[base])base=+t;});
 const vary=pours.some(p=>p.temp!==base);
 const kas=String(R.key||'').startsWith('kasuya_');
 const src=R.isExtra?`${R.title} · ${R.champion}`:kas?`Kasuya 4:6 ${R.variantName} · WBrC 2016`:`${R.champion} · WBrC ${R.year}`;
-/* o que o construtor não representa, por ordem de importância: gelo, ações, notas */
+/* o que o construtor não representa vai para as notas: o gelo, uma espera a mais
+   num intervalo e o nome do passo final («Servir sobre gelo fresco») */
 const lines=[];
 if(R.iceFrac)lines.push(`gelo na jarra: ${rnd(totalW()*R.iceFrac)} g (o construtor não conta o gelo)`);
-steps.forEach(st=>{if(st.type==='wait'||st.type==='drain')lines.push(`${fmtShort(st.atSec)} ${st.label}`);});
-steps.forEach(st=>{if(st.type==='pour'&&st.note)lines.push(`${fmtShort(st.atSec)} ${st.note}`);});
+steps.forEach(st=>{if((st.type==='wait'||st.type==='drain')&&!usado.has(st))lines.push(`${fmtShort(st.atSec)} ${st.label}`);});
+const sv=steps[steps.length-1];
+if(sv.type==='serve'&&sv.label&&sv.label!=='Servir')lines.push(`${fmtShort(sv.atSec)} ${sv.label}`);
+const sobra=steps.some(st=>(st.type==='wait'||st.type==='drain')&&!usado.has(st));
 let notes=`Cópia de ${src}.`+(lines.length?' '+lines.join(' · '):'');
 if(notes.length>NOTES_MAX)notes=notes.slice(0,NOTES_MAX-1).trimEnd()+'…';
 const d=clampTo('dose',dose);
@@ -3437,17 +4118,76 @@ const baseName=(R.isExtra?R.title:kas?`Kasuya 4:6 · ${R.variantName}`:`${R.cham
 let name=baseName,k=2;
 while(list.some(c=>c.name===name))name=`${baseName} (${k++})`;
 const c={name,dripper:(kas?'Hario V60':(R.dripperShort||R.dripper)).slice(0,DRIPPER_MAX).trim(),
-dose:d,temp:base,vary,notes,drain,pours:pours.map(p=>({ml:p.ml,temp:vary?p.temp:base,gap:p.gap}))};
+dose:d,temp:base,vary,notes,drain,pours:pours.map(p=>{
+const q={ml:p.ml,temp:vary?p.temp:base,gap:p.gap};
+if(p.name)q.name=p.name;
+if(p.note)q.note=p.note;
+if(p.wait)q.wait=p.wait;
+return q;})};
+if(drainName)c.drainName=drainName;
+if(drainWait)c.drainWait=drainWait;
 const a=[];
 if(d!==dose)a.push(`dose de ${fmtDose(dose)} → ${fmtDose(d)}, mesma água`);
 if(adj.gap)a.push(`${adj.gap} intervalo${adj.gap>1?'s':''} fora de 10–300 s`);
 if(adj.ml)a.push(`${adj.ml} despejo${adj.ml>1?'s':''} fora de 5–600 ml`);
 if(adj.drain)a.push('drenagem acima de 300 s');
 const info=`Baseada em ${src}, em ${fmtDose(dose)} · ${ratioLabel(R.ratio)}, com os tempos da tela.`
-+(steps.some(st=>st.type==='wait')?' As esperas viraram intervalos; os nomes estão nas notas.':'')
++(sobra?' As etapas que o construtor não representa estão nas notas, com o horário.':'')
 +(R.iceFrac?' O gelo não entra: a quantidade está nas notas.':'')
 /* sem o gelo, uma proporção baixa no setup pode cair abaixo de 1:10 (só água quente) */
 +(R.iceFrac&&builderIssue(sumMl(c.pours)/d)?` Sem o gelo, a proporção fica em ${ratioLabel(sumMl(c.pours)/d)}, abaixo do mínimo do timer: ajuste a água ou a dose antes de salvar.`:'')
++(a.length?` Ajustado aos limites do construtor: ${a.join('; ')}.`:'')
++' Nada é salvo até você tocar em Salvar.';
+return{c,info};
+}
+/* v26 · cópia de uma imersão do app (a AeroPress): os despejos do começo, depois uma etapa por
+   passo, e o fim — o timer da cópia tem os mesmos passos, nos mesmos instantes, com os mesmos
+   nomes, notas, ícones e chamadas. O tempo é o da tela; o seletor de tempo não vem junto. */
+function recipeToCustomImm(){
+const steps=R.steps,n=steps.length,adj={gap:0,ml:0,dur:0};
+let k=0;while(k<n-1&&steps[k].type==='pour')k++;
+const semIcone=(cue,ic)=>{let s=String(cue||'').trim();if(ic&&s.startsWith(ic))s=s.slice(ic.length).trim();return s;};
+const pours=steps.slice(0,k).map((st,j)=>{
+const g=steps[j+1].atSec-st.atSec,ml=pourDispAt(j),gc=clampTo('gap',g),mc=clampTo('ml',ml);
+if(gc!==g)adj.gap++;
+if(mc!==ml)adj.ml++;
+const p={ml:mc,temp:clampTo('temp',st.temp),gap:gc};
+const lbl=String(st.label||'');
+if(lbl&&lbl!==pourLabel(j,k))p.name=lbl.slice(0,PNAME_MAX);
+if(st.note)p.note=String(st.note).slice(0,PNOTE_MAX);
+return p;
+});
+const etapas=steps.slice(k,n-1).map((st,j)=>{
+const d=steps[k+j+1].atSec-st.atSec,dc=clampTo('edur',d);
+if(dc!==d)adj.dur++;
+const act=!!st.act,icon=act?(ACT_ICONS.includes(st.icon)?st.icon:'🥄'):'';
+const e={dur:dc,label:String(st.label||'').slice(0,WAIT_MAX)||etapaPadrao({act,icon})};
+if(act){e.act=true;e.icon=icon;const cu=semIcone(st.cue,st.icon).slice(0,CUE_MAX);if(cu&&cu!=='AGORA')e.cue=cu;}
+if(st.note)e.note=String(st.note).slice(0,ENOTE_MAX);
+return e;
+});
+const base=pours[0].temp,vary=pours.some(p=>p.temp!==base);
+const src=`${R.title} · ${R.champion}`;
+const d=clampTo('dose',dose);
+const list=loadCustoms(),baseName=String(R.title).slice(0,NAME_MAX-5).trim();
+let name=baseName,q=2;
+while(list.some(c=>c.name===name))name=`${baseName} (${q++})`;
+const c={name,dripper:String(R.dripperShort||R.dripper).slice(0,DRIPPER_MAX).trim(),dose:d,temp:base,vary,
+notes:`Cópia de ${src}.`,drain:0,pours:pours.map(p=>{const o={ml:p.ml,temp:vary?p.temp:base,gap:p.gap};
+if(p.name)o.name=p.name;
+if(p.note)o.note=p.note;
+return o;}),imm:true,etapas};
+const sv=steps[n-1];
+if(sv.label&&sv.label!=='Servir')c.endName=String(sv.label).slice(0,NAME_MAX);
+if(END_ICONS.includes(sv.icon)&&sv.icon!=='✓')c.endIcon=sv.icon;
+const ecu=semIcone(sv.cue,sv.icon).slice(0,CUE_MAX);if(ecu&&ecu!=='PRONTO')c.endCue=ecu;
+const a=[];
+if(d!==dose)a.push(`dose de ${fmtDose(dose)} → ${fmtDose(d)}, mesma água`);
+if(adj.gap)a.push(`${adj.gap} intervalo${adj.gap>1?'s':''} fora de 10–300 s`);
+if(adj.ml)a.push(`${adj.ml} despejo${adj.ml>1?'s':''} fora de 5–600 ml`);
+if(adj.dur)a.push(`${adj.dur} etapa${adj.dur>1?'s':''} fora de 5 s–10:00`);
+const sel=R.steep&&R.steep.min!=null?` O seletor de ${fmtShort(R.steep.min)} a ${fmtShort(R.steep.max)} não vem junto: para mudar o tempo, mude a duração das etapas.`:'';
+const info=`Baseada em ${src}, em ${fmtDose(dose)} · ${ratioLabel(R.ratio)}, com os tempos da tela (${fmtShort(sv.atSec)}). É imersão: sem alerta de 4:00, e os tempos não mudam com a dose.${sel}`
 +(a.length?` Ajustado aos limites do construtor: ${a.join('; ')}.`:'')
 +' Nada é salvo até você tocar em Salvar.';
 return{c,info};
@@ -3468,9 +4208,32 @@ pours:[{ml:60,gap:45},{ml:80,gap:40},{ml:80,gap:40},{ml:80,gap:30}]};
 
 /* retrato normalizado, no formato do armazenamento (sem id/datas) */
 function builderOut(){
-return{name:B.name.trim(),dripper:B.dripper.trim(),dose:B.dose,temp:B.temp,vary:B.vary,
+const o={name:B.name.trim(),dripper:B.dripper.trim(),dose:B.dose,temp:B.temp,vary:B.vary,
 notes:B.notes.trim(),drain:B.drain,
-pours:B.pours.map(p=>({ml:p.ml,temp:B.vary?p.temp:B.temp,gap:p.gap}))};
+pours:B.pours.map(p=>{
+const q={ml:p.ml,temp:B.vary?p.temp:B.temp,gap:p.gap};
+const nm=(p.name||'').trim(),nt=(p.note||'').trim();
+if(nm)q.name=nm;
+if(nt)q.note=nt;
+if(p.wait)q.wait={dur:p.wait.dur,label:(p.wait.label||'').trim()||'Aguardar'};
+return q;})};
+/* chaves novas só quando preenchidas: o retrato de uma receita antiga não muda */
+const dn=(B.drainName||'').trim();
+if(dn)o.drainName=dn;
+if(B.drainWait&&B.drain>=2)o.drainWait={dur:B.drainWait.dur,label:(B.drainWait.label||'').trim()||'Aguardar'};
+/* v26: a imersão e o que vem com ela só existem ligados — uma receita de coado sai idêntica */
+if(B.imm){
+o.imm=true;
+if(B.etapas.length)o.etapas=B.etapas.map(e=>{const q={dur:e.dur,label:(e.label||'').trim()||etapaPadrao(e)};
+if(e.act){q.act=true;q.icon=e.icon;const cu=(e.cue||'').trim();if(cu)q.cue=cu;}
+const nt=(e.note||'').trim();if(nt)q.note=nt;
+return q;});
+const en=(B.endName||'').trim(),ec=(B.endCue||'').trim();
+if(en)o.endName=en;
+if(B.endIcon&&B.endIcon!=='✓')o.endIcon=B.endIcon;
+if(ec)o.endCue=ec;
+}
+return o;
 }
 const builderDirty=()=>!!B&&JSON.stringify(builderOut())!==B.initial;
 function autoName(list){
@@ -3495,8 +4258,16 @@ const src=c||(prefill&&prefill.src)||BUILDER_NEW;
 B={id:c?c.id:null,created:c?c.created:0,returnTo:returnTo||'s-select',copyInfo:prefill?prefill.info:'',
 name:c?c.name:(prefill?prefill.src.name:''),dripper:src.dripper,dose:src.dose,temp:src.temp,vary:!!src.vary,
 notes:src.notes||'',drain:src.drain,
-/* own = o despejo tem temperatura própria (não acompanha a base) */
-pours:src.pours.map(p=>{const t=p.temp!=null?p.temp:src.temp;return{ml:p.ml,temp:t,gap:p.gap,own:!!src.vary&&t!==src.temp};}),
+/* v20: «Aguardar» é o nome vazio de uma pausa — volta ao campo como placeholder */
+drainName:src.drainName||'',drainMore:!!src.drainName,drainWait:src.drainWait?{dur:src.drainWait.dur,label:src.drainWait.label==='Aguardar'?'':src.drainWait.label||''}:null,
+/* own = o despejo tem temperatura própria (não acompanha a base); more = nome e nota abertos */
+pours:src.pours.map(p=>{const t=p.temp!=null?p.temp:src.temp;return{ml:p.ml,temp:t,gap:p.gap,own:!!src.vary&&t!==src.temp,
+name:p.name||'',note:p.note||'',more:!!(p.name||p.note),wait:p.wait?{dur:p.wait.dur,label:p.wait.label==='Aguardar'?'':p.wait.label||''}:null};}),
+/* v26: imersão — o nome padrão de uma etapa volta ao campo como dica (como o «Aguardar» da pausa) */
+imm:!!src.imm,etapas:(src.imm&&Array.isArray(src.etapas)?src.etapas:[]).map(e=>({dur:e.dur,act:!!e.act,icon:e.act?e.icon:'',
+label:e.label===etapaPadrao(e)?'':e.label||'',cue:e.cue||'',note:e.note||''})),
+endName:src.imm&&src.endName||'',endIcon:src.imm&&src.endIcon&&src.endIcon!=='✓'?src.endIcon:'',endCue:src.imm&&src.endCue||'',
+endMore:!!(src.imm&&(src.endName||src.endIcon||src.endCue)),eundo:null,eundoTimer:null,
 undo:null,undoTimer:null,
 placeholder:autoName(c?list.filter(x=>x.id!==c.id):list)};
 B.initial=JSON.stringify(builderOut());
@@ -3518,7 +4289,9 @@ $('bld-notes').value=B.notes;
 $('bld-del').hidden=!B.id;
 const cp=$('bld-copy');if(cp){cp.hidden=!B.copyInfo;$('bld-copy-text').textContent=B.copyInfo||'';}
 $('bld-drain-f').innerHTML=fldHTML('Duração','drain',0);
+renderDrainX();
 renderBase();
+renderImmSw();renderEtapas();renderEnd();   // v26
 renderPours();              // termina em renderBuilderLive()
 }
 function renderBase(){
@@ -3534,24 +4307,40 @@ function fldGet(k,i){
 if(k==='dose')return B.dose;
 if(k==='temp')return B.temp;
 if(k==='drain')return B.drain;
+if(k==='ddur')return B.drainWait.dur;
+if(k==='edur')return B.etapas[i].dur;   // v26
 const p=B.pours[i];
-return k==='ml'?p.ml:k==='ptemp'?p.temp:p.gap;
+return k==='ml'?p.ml:k==='ptemp'?p.temp:k==='wdur'?p.wait.dur:p.gap;
 }
-const fldExists=(k,i)=>k==='dose'||k==='temp'||k==='drain'||!!B.pours[i];
+const fldExists=(k,i)=>k==='dose'||k==='temp'||k==='drain'||(k==='ddur'?!!(B&&B.drainWait):k==='wdur'?!!(B.pours[i]&&B.pours[i].wait):k==='edur'?!!(B.etapas&&B.etapas[i]):!!B.pours[i]);
+/* limites que dependem de outro campo (v20): a pausa cabe no intervalo (1 s até o
+   intervalo − 1) e o intervalo não fica menor que a pausa + 1 — sem ajuste silencioso */
+function bnd(k,i){
+const b=BL[BK[k]];
+if(!B)return b;
+if(k==='gap'){const w=B.pours[i]&&B.pours[i].wait;return w?{min:Math.max(b.min,w.dur+1),max:b.max,step:b.step}:b;}
+if(k==='drain')return B.drainWait?{min:Math.max(b.min,B.drainWait.dur+1),max:b.max,step:b.step}:b;
+if(k==='wdur'){const p=B.pours[i];return{min:1,max:Math.max(1,(p?p.gap:2)-1),step:b.step};}
+if(k==='ddur')return{min:1,max:Math.max(1,B.drain-1),step:b.step};
+return b;
+}
 function gapLabel(i){
-return i<B.pours.length-1?'Até o próximo':B.drain>0?'Até a drenagem':'Até servir';
+return i<B.pours.length-1?'Até o próximo':B.imm&&B.etapas.length?'Até a 1ª etapa':B.drain>0?'Até a drenagem':'Até servir';
 }
 function fieldName(k,i){
 const pl=()=>pourLabel(i,B.pours.length);
 if(k==='dose')return'dose';
 if(k==='temp')return B.vary?'temperatura base':'temperatura';
 if(k==='drain')return'duração da drenagem final';
+if(k==='ddur')return'duração da pausa na drenagem';
+if(k==='edur')return'duração da etapa '+(i+1);   // v26
+if(k==='wdur')return'duração da pausa depois do '+pl();
 if(k==='ml')return'água do '+pl();
 if(k==='ptemp')return'temperatura do '+pl();
-return'tempo do '+pl()+(i<B.pours.length-1?' até o próximo despejo':B.drain>0?' até a drenagem':' até servir');
+return'tempo do '+pl()+(i<B.pours.length-1?' até o próximo despejo':B.imm&&B.etapas.length?' até a 1ª etapa':B.drain>0?' até a drenagem':' até servir');
 }
 function stpHTML(k,i){
-const v=fldGet(k,i),b=BL[BK[k]],nm=fieldName(k,i);
+const v=fldGet(k,i),b=bnd(k,i),nm=fieldName(k,i);
 return `<div class="stp" data-k="${k}" data-i="${i}">
 <button type="button" class="stp-b" data-d="-1" aria-label="Diminuir ${nm}"${v<=b.min?' aria-disabled="true"':''}>−</button>
 <span class="stp-box"><input class="stp-in" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${v}" aria-label="${nm[0].toUpperCase()+nm.slice(1)}, em ${UNIT_SPOKEN[k]}"></span>
@@ -3572,19 +4361,20 @@ const undo=()=>`<div class="bld-undo" id="bld-undo" role="status"><span>${esc(B.
 let h='';
 B.pours.forEach((p,i)=>{
 if(B.undo&&B.undo.i===i)h+=undo();
-const lbl=pourLabel(i,n);
+const lbl=pourLabel(i,n),shown=(p.name||'').trim()?esc(p.name.trim()):lbl;
 h+=`<div class="bld-pour" data-pi="${i}" role="group" aria-labelledby="bp-l${i}" tabindex="-1">
 <div class="bp-head">
 <span class="pour-time" id="bp-t${i}">0:00</span>
-<span class="bp-name"><span class="bp-l" id="bp-l${i}">${lbl}</span><span class="bp-acc" id="bp-acc${i}"></span></span>
-<button type="button" class="bp-rm" data-rm="${i}" aria-label="Remover ${lbl}"${n<=1?' aria-disabled="true"':''}>✕</button>
+<span class="bp-name"><span class="bp-l" id="bp-l${i}">${shown}</span><span class="bp-acc" id="bp-acc${i}"></span></span>
+<button type="button" class="bp-rm" data-rm="${i}" aria-label="Remover ${shown}"${n<=1?' aria-disabled="true"':''}>✕</button>
 </div>
 <div class="bld-fields">
 ${fldHTML('Água','ml',i)}
 ${B.vary?fldHTML('Temperatura','ptemp',i):''}
 ${fldHTML(gapLabel(i),'gap',i,'bp-gl'+i)}
 </div>
-</div>`;
+${p.more?bpMoreHTML(i,lbl):''}${bpLinksHTML(i)}
+</div>${p.wait?bwHTML(i):''}`;
 });
 if(B.undo&&B.undo.i>=n)h+=undo();
 el.innerHTML=h;
@@ -3599,14 +4389,34 @@ if(!B)return;
 const $=id=>document.getElementById(id);
 const steps=customSteps(builderOut()),n=B.pours.length;
 const total=sumMl(B.pours),ratio=total/B.dose,T=steps[steps.length-1].atSec;
-let acc=0;
+let acc=0,t0=0;
 B.pours.forEach((p,i)=>{
 acc+=p.ml;
-const t=$('bp-t'+i);if(t)t.textContent=fmtShort(steps[i].atSec);
+const t=$('bp-t'+i);if(t)t.textContent=fmtShort(t0);
 const a=$('bp-acc'+i);if(a)a.textContent=`até ${acc} ml`;
 const gl=$('bp-gl'+i);if(gl)gl.textContent=gapLabel(i);
+if(p.wait){
+const wt=$('bw-t'+i);if(wt)wt.textContent=fmtShort(t0+p.gap-p.wait.dur);
+const wa=$('bw-acc'+i);if(wa)wa.textContent=i<n-1?'até o próximo despejo':B.imm&&B.etapas.length?'até a 1ª etapa':B.drain>0?'até a drenagem':'até servir';
+}
+t0+=p.gap;
 });
-$('bd-t').textContent=fmtShort(B.pours.reduce((a,p)=>a+p.gap,0));
+/* v26: as etapas, depois da água; a drenagem e o fim vêm depois delas */
+if(B.imm){
+B.etapas.forEach((e,i)=>{
+const t=$('be-t'+i);if(t)t.textContent=fmtShort(t0);
+const a=$('be-acc'+i);if(a)a.textContent=`${e.act?'ação':'espera'} · até ${fmtShort(t0+e.dur)}`;
+t0+=e.dur;
+});
+const ec=$('bld-ecount');if(ec)ec.textContent=`${B.etapas.length} etapa${B.etapas.length===1?'':'s'}`;
+const ea=$('bld-eadd');
+if(ea){const full=B.etapas.length>=MAX_ETAPAS;ea.setAttribute('aria-disabled',full?'true':'false');ea.textContent=full?`Máximo de ${MAX_ETAPAS} etapas`:'+ Adicionar etapa';}
+}
+$('bd-t').textContent=fmtShort(t0);
+const bdl=$('bd-l');if(bdl)bdl.textContent='⬇ '+((B.drainName||'').trim()||'Drenagem final');
+if(B.drainWait){const dt=$('bdw-t');if(dt)dt.textContent=fmtShort(t0+B.drain-B.drainWait.dur);}
+/* «＋ Pausa» da drenagem só existe com drenagem de 2 s ou mais */
+if((!B.drainWait&&B.drain>=2)!==!!document.querySelector('#bld-drain-x [data-add="dwait"]'))renderDrainX();
 $('bsv-t').textContent=fmtShort(T);
 /* resumo */
 $('bs-water').innerHTML=`${total}<small>ml</small>`;
@@ -3614,17 +4424,18 @@ const issue=builderIssue(ratio);
 $('bs-ratio').textContent=ratioLabel(ratio);
 $('bs-ratio-cell').setAttribute('data-bad',issue?'1':'0');
 $('bs-ratio-sr').textContent=issue?', fora da faixa do timer':'';
-const lv=planLevel(T);
+const lv=B.imm?'ok':planLevel(T);   // v26: a imersão não tem a régua de 4:00
 $('bs-time-cell').setAttribute('data-tstate',lv);
 $('bs-time').textContent=fmtShort(T);
 $('bs-time-sr').textContent=lv==='risk'?', acima de 4:00':lv==='over'?', acima de 3:30':'';
 $('bs-pours').textContent=n;
 $('bld-count').textContent=`${n} despejo${n>1?'s':''}`;
 /* régua: a mesma peça do setup, rotulada com o ml de cada despejo */
-const tl=timelineHTML(steps,i=>B.pours[i]?B.pours[i].ml:'');
+let pk=0;const tlLab=steps.map(s=>s.type==='pour'&&B.pours[pk]?B.pours[pk++].ml:'');
+const tl=timelineHTML(steps,i=>tlLab[i]);
 $('bld-timeline').innerHTML=tl.bar;$('bld-axis').innerHTML=tl.axis;
 /* mensagem: o bloqueio (proporção) vence o aviso (4:00) */
-const txt=issue||(lv==='risk'?`⚠ O plano passa de 4:00 (${fmtShort(T)}). Dá para salvar, mas o timer vai sinalizar risco de amargor.`:'');
+const txt=issue||(lv==='risk'?`⚠ O plano passa de 4:00 (${fmtShort(T)}). Dá para salvar, mas o timer vai avisar aos 4:00: tempo assim costuma ser sinal de moagem fina demais.`:'');
 const msg=$('bld-msg');
 if(msg.textContent!==txt)msg.textContent=txt;
 msg.hidden=!txt;
@@ -3639,7 +4450,7 @@ const act=document.activeElement;
 document.querySelectorAll('#s-builder .stp').forEach(s=>{
 const k=s.dataset.k,i=+s.dataset.i;
 if(!fldExists(k,i))return;
-const v=fldGet(k,i),b=BL[BK[k]],inp=s.querySelector('.stp-in');
+const v=fldGet(k,i),b=bnd(k,i),inp=s.querySelector('.stp-in');
 if(inp&&inp!==act&&inp.value!==String(v))inp.value=v;
 const bt=s.querySelectorAll('.stp-b');
 /* nomes acessíveis acompanham o rótulo visível (ex.: último intervalo) */
@@ -3669,18 +4480,21 @@ else if(k==='temp'){
 B.temp=v;
 B.pours.forEach(p=>{if(!B.vary){p.temp=v;p.own=false;}else if(!p.own)p.temp=v;});
 }
+else if(k==='ddur')B.drainWait.dur=v;
+else if(k==='edur')B.etapas[i].dur=v;   // v26
 else if(k==='drain')B.drain=v;   // rótulo "até servir" ↔ "até a drenagem": renderBuilderLive
 else{
 const p=B.pours[i];
 if(k==='ml')p.ml=v;
 else if(k==='ptemp'){p.temp=v;p.own=v!==B.temp;}   // igualar à base = voltar a acompanhá-la
 else if(k==='gap')p.gap=v;
+else if(k==='wdur')p.wait.dur=v;
 }
 renderBuilderLive();
 }
 function stepField(k,i,d){
 if(!B||!fldExists(k,i))return;
-const b=BL[BK[k]],v=fldGet(k,i);
+const b=bnd(k,i),v=fldGet(k,i);
 /* ± encaixa na grade do passo: 62 ml → + → 65, − → 60 */
 let nv=d>0?Math.floor(v/b.step)*b.step+b.step:Math.ceil(v/b.step)*b.step-b.step;
 nv=Math.min(b.max,Math.max(b.min,nv));
@@ -3698,7 +4512,7 @@ const k=s.dataset.k,i=+s.dataset.i;
 clearTimeout(stpTimer);
 stpTimer=setTimeout(()=>{
 if(!B||!inp.isConnected||!fldExists(k,i))return;   // campo recriado: k/i já não valem
-const b=BL[BK[k]],v=stpParse(inp.value);
+const b=bnd(k,i),v=stpParse(inp.value);
 if(isFinite(v)&&v>=b.min&&v<=b.max&&v!==fldGet(k,i))fldSet(k,i,v);
 },350);
 }
@@ -3714,7 +4528,7 @@ clearTimeout(stpTimer);
 if(!fldExists(k,i))return;
 let v=stpParse(inp.value);
 if(!isFinite(v))v=fldGet(k,i);
-v=clampTo(BK[k],v);
+{const b=bnd(k,i);v=Math.min(b.max,Math.max(b.min,Math.round(v)));}
 if(v!==fldGet(k,i))fldSet(k,i,v);
 inp.value=v;
 }
@@ -3742,7 +4556,7 @@ function removePour(i){
 if(!B||!B.pours[i])return;
 if(B.pours.length<=1){vib(8);return;}
 commitFocusedStepper();
-const lbl=pourLabel(i,B.pours.length);
+const lbl=(B.pours[i].name||'').trim()||pourLabel(i,B.pours.length);
 clearUndo();
 const p=B.pours.splice(i,1)[0];
 B.undo={p,i,lbl};
@@ -3762,6 +4576,7 @@ function clearUndo(){
 if(!B)return;
 clearTimeout(B.undoTimer);B.undoTimer=null;B.undo=null;
 const u=document.getElementById('bld-undo');if(u)u.remove();
+clearEUndo();   // v26: o desfazer das etapas também
 }
 /* expira sem recriar a lista: quem estiver digitando num despejo não perde o foco */
 function expireUndo(){
@@ -3798,7 +4613,7 @@ created:B.created||now,updated:now};
 /* A memória da receita (dose, proporção, avaliação) só é apagada quando muda o
    que se PREPARA. Trocar nome, dripper ou notas não invalida o que o barista
    ajustou na última extração. */
-const brewSig=x=>JSON.stringify([x.dose,x.temp,x.vary,x.drain,x.pours]);
+const brewSig=x=>JSON.stringify([x.dose,x.temp,x.vary,x.drain,x.pours.map(p=>[p.ml,p.temp,p.gap]),...(x.imm?[(x.etapas||[]).map(e=>e.dur)]:[])]);   // v26: na imersão, as etapas
 const forget=B.id&&brewSig(o)!==brewSig(JSON.parse(B.initial))?'custom_'+B.id:null;
 /* relê o que foi gravado: aba anônima e cota cheia falham em silêncio */
 const ok=saveCustom(rec,forget)&&loadCustoms().some(c=>c.id===rec.id&&c.updated===rec.updated);
@@ -3845,6 +4660,7 @@ document.getElementById('confirm-title').textContent=o.title;
 document.getElementById('confirm-text').textContent=o.text;
 document.getElementById('confirm-ok').textContent=o.ok||'Confirmar';
 document.getElementById('confirm-cancel').textContent=o.cancel||'Cancelar';
+document.getElementById('confirm-ok').classList.toggle('calm',!!o.calm);   // v23
 confirmCb=o.onOk||null;confirmFrom=document.activeElement;
 m.classList.add('show');m.setAttribute('aria-hidden','false');
 /* foco no botão seguro: Enter acidental não apaga nada */
@@ -3906,10 +4722,625 @@ t._fresh=false;selAll(t);
 sc.addEventListener('beforeinput',e=>{const t=e.target;t._fresh=false;clearTimeout(t._selT);});
 })();
 
+/* ═══════════════════════════════════════════
+   CONSTRUTOR SEM PERDAS (v20) — nome e nota por despejo, pausa com nome por
+   intervalo, nome e pausa na drenagem
+   ═══════════════════════════════════════════ */
+const ordDespejo=i=>`${i+1}º despejo`;
+function bpMoreHTML(i,lbl){
+const p=B.pours[i];
+return `<div class="bp-more">
+<label class="fld-l" for="bp-nm${i}">Nome do despejo <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="bp-nm${i}" type="text" maxlength="${PNAME_MAX}" autocomplete="off" enterkeyhint="done" data-tx="name" data-i="${i}" placeholder="${lbl}" value="${esc(p.name)}">
+<label class="fld-l" for="bp-nt${i}">Nota <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="bp-nt${i}" type="text" maxlength="${PNOTE_MAX}" autocomplete="off" enterkeyhint="done" data-tx="note" data-i="${i}" placeholder="Técnica deste despejo" value="${esc(p.note)}">
+</div>`;
+}
+function bpLinksHTML(i){
+const p=B.pours[i],o=ordDespejo(i),a=[];
+if(!p.more)a.push(`<button type="button" class="bp-link" data-add="more" data-i="${i}" aria-label="Adicionar nome e nota ao ${o}">＋ Nome e nota</button>`);
+if(!p.wait)a.push(`<button type="button" class="bp-link" data-add="wait" data-i="${i}" aria-label="Adicionar pausa depois do ${o}">＋ Pausa</button>`);
+return a.length?`<div class="bp-links">${a.join('')}</div>`:'';
+}
+function pauseHTML(id,idT,idL,idAcc,acc,rm,rmLbl,k,i,idNm,tx,label){
+return `<div class="bld-pour is-pause"${id} role="group" aria-labelledby="${idL}">
+<div class="bp-head">
+<span class="pour-time pause" id="${idT}">0:00</span>
+<span class="bp-name"><span class="bp-l" id="${idL}">⏱ Pausa</span><span class="bp-acc"${idAcc?` id="${idAcc}"`:''}>${acc}</span></span>
+<button type="button" class="bp-rm" data-rmw="${rm}" aria-label="${rmLbl}">✕</button>
+</div>
+<div class="bld-fields">${fldHTML('Duração',k,i)}</div>
+<label class="fld-l" for="${idNm}">Nome da pausa</label>
+<input class="bld-in" id="${idNm}" type="text" maxlength="${WAIT_MAX}" autocomplete="off" enterkeyhint="done" data-tx="${tx}" data-i="${i}" placeholder="Aguardar" value="${esc(label)}">
+</div>`;
+}
+const bwHTML=i=>pauseHTML(` data-wi="${i}"`,'bw-t'+i,'bw-l'+i,'bw-acc'+i,'',i,`Remover a pausa depois do ${ordDespejo(i)}`,'wdur',i,'bw-nm'+i,'wlabel',B.pours[i].wait.label);
+function renderDrainX(){
+const x=document.getElementById('bld-drain-x'),w=document.getElementById('bld-drain-w');
+if(!x||!w||!B)return;
+const a=[];
+if(!B.drainMore)a.push('<button type="button" class="bp-link" data-add="dmore" aria-label="Adicionar nome à drenagem">＋ Nome</button>');
+if(!B.drainWait&&B.drain>=2)a.push('<button type="button" class="bp-link" data-add="dwait" aria-label="Adicionar pausa na drenagem">＋ Pausa</button>');
+x.innerHTML=(B.drainMore?`<div class="bp-more">
+<label class="fld-l" for="bd-nm">Nome <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="bd-nm" type="text" maxlength="${WAIT_MAX}" autocomplete="off" enterkeyhint="done" data-tx="dname" placeholder="Drenagem final" value="${esc(B.drainName)}">
+</div>`:'')+(a.length?`<div class="bp-links">${a.join('')}</div>`:'');
+w.innerHTML=B.drainWait?pauseHTML('','bdw-t','bdw-l','','até servir','d','Remover a pausa da drenagem','ddur',0,'bdw-nm','dwlabel',B.drainWait.label):'';
+}
+/* pausa nova: um terço do intervalo, em passos de 5 s (45 s → 15 s) */
+const defWait=span=>Math.min(span-1,Math.max(1,Math.round(span/3/5)*5));
+function focusSel(sel){const e=document.querySelector(sel);if(e)e.focus({preventScroll:false});}
+function addDetail(kind,i){
+if(!B)return;
+commitFocusedStepper();
+if(kind==='more'){const p=B.pours[i];if(!p)return;p.more=true;renderPours();focusSel('#bp-nm'+i);}
+else if(kind==='wait'){const p=B.pours[i];if(!p||p.wait||p.gap<2)return;p.wait={dur:defWait(p.gap),label:''};renderPours();
+focusSel(`#s-builder .stp[data-k="wdur"][data-i="${i}"] .stp-in`);}
+else if(kind==='dmore'){B.drainMore=true;renderDrainX();focusSel('#bd-nm');}
+else if(kind==='emore'){if(!B.imm)return;B.endMore=true;renderEnd();focusSel('#bend-nm');}   // v26
+else if(kind==='dwait'){if(B.drainWait||B.drain<2)return;B.drainWait={dur:defWait(B.drain),label:''};renderDrainX();renderBuilderLive();
+focusSel('#s-builder .stp[data-k="ddur"] .stp-in');}
+vib(15);
+}
+function removeWait(k){
+if(!B)return;
+commitFocusedStepper();
+if(k==='d'){if(!B.drainWait)return;B.drainWait=null;renderDrainX();renderBuilderLive();focusSel('#bld-drain-x [data-add="dwait"]');}
+else{const i=+k,p=B.pours[i];if(!p||!p.wait)return;p.wait=null;renderPours();focusSel(`#bld-pours [data-add="wait"][data-i="${i}"]`);}
+vib(15);
+}
+/* texto: vai direto para o estado; o título acompanha ao vivo (como texto) */
+function bldDetail(f,i,v){
+if(!B)return;
+const p=B.pours[i];
+if(f==='name'&&p){p.name=v;const l=document.getElementById('bp-l'+i);if(l)l.textContent=v.trim()||pourLabel(i,B.pours.length);}
+else if(f==='note'&&p)p.note=v;
+else if(f==='wlabel'&&p&&p.wait)p.wait.label=v;
+else if(f==='dname'){B.drainName=v;const l=document.getElementById('bd-l');if(l)l.textContent='⬇ '+(v.trim()||'Drenagem final');}
+else if(f==='dwlabel'&&B.drainWait)B.drainWait.label=v;
+/* v26: textos das etapas e do fim; o título da linha acompanha ao vivo */
+else if(f==='elabel'&&B.etapas[i]){const e=B.etapas[i];e.label=v;const l=document.getElementById('be-l'+i);if(l)l.textContent=`${e.act?e.icon:'⏱'} ${v.trim()||etapaPadrao(e)}`;}
+else if(f==='ecue'&&B.etapas[i])B.etapas[i].cue=v;
+else if(f==='enote'&&B.etapas[i])B.etapas[i].note=v;
+else if(f==='endname'){B.endName=v;const l=document.getElementById('bsv-l');if(l)l.textContent=`${B.endIcon||'✓'} ${v.trim()||'Servir'}`;}
+else if(f==='endcue')B.endCue=v;
+}
+(function(){
+const sc=document.getElementById('s-builder');
+sc.addEventListener('click',e=>{
+const a=e.target.closest('.bp-link');
+if(a){addDetail(a.dataset.add,+a.dataset.i);return;}
+const r=e.target.closest('[data-rmw]');
+if(r)removeWait(r.dataset.rmw);
+});
+sc.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.tx)bldDetail(t.dataset.tx,+t.dataset.i,t.value);});
+})();
+
+/* ═══════════════════════════════════════════
+   CONSTRUTOR DE IMERSÃO (v26) — a chave «Imersão», as etapas depois da água (espera ou ação)
+   e o nome do fim. Desligada, nada disso existe: a receita de coado sai idêntica.
+   ═══════════════════════════════════════════ */
+function renderImmSw(){
+const s=document.getElementById('bld-imm');if(!s||!B)return;
+s.setAttribute('aria-checked',String(!!B.imm));
+document.getElementById('bld-imm-d').textContent=B.imm
+?'Sem alerta de 4:00, e os tempos não mudam com a dose. Depois da água vêm as etapas: esperas e ações.'
+:'Coado: o timer avisa depois de 4:00, e os tempos acompanham a dose.';
+}
+function etapaHTML(i){
+const e=B.etapas[i],pd=etapaPadrao(e),k0=e.act?e.icon:'wait';
+const tipos=[['wait','⏱ Espera','Espera'],...ACT_ICONS.map(k=>[k,k,'Ação: '+ACT_NOME[k]])];
+return `<div class="bld-pour is-etapa${e.act?' is-act':''}" data-ei="${i}" role="group" aria-labelledby="be-l${i}" tabindex="-1">
+<div class="bp-head">
+<span class="pour-time etapa" id="be-t${i}">0:00</span>
+<span class="bp-name"><span class="bp-l" id="be-l${i}">${e.act?e.icon:'⏱'} ${esc((e.label||'').trim()||pd)}</span><span class="bp-acc" id="be-acc${i}">${e.act?'ação':'espera'}</span></span>
+<button type="button" class="bp-rm" data-rme="${i}" aria-label="Remover a etapa ${i+1}">✕</button>
+</div>
+<div class="bld-fields">${fldHTML('Duração','edur',i)}</div>
+<div class="be-kind" role="group" aria-label="Tipo da etapa ${i+1}">${tipos.map(([k,t,a])=>`<button type="button" class="be-k${k===k0?' on':''}" data-ek="${k}" data-i="${i}" aria-pressed="${k===k0}" aria-label="${a}">${t}</button>`).join('')}</div>
+<label class="fld-l" for="be-nm${i}">Nome</label>
+<input class="bld-in" id="be-nm${i}" type="text" maxlength="${WAIT_MAX}" autocomplete="off" enterkeyhint="done" data-tx="elabel" data-i="${i}" placeholder="${pd}" value="${esc(e.label)}">
+${e.act?`<label class="fld-l" for="be-cue${i}">Chamada <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="be-cue${i}" type="text" maxlength="${CUE_MAX}" autocomplete="off" enterkeyhint="done" data-tx="ecue" data-i="${i}" placeholder="AGORA" value="${esc(e.cue)}">
+`:''}<label class="fld-l" for="be-nt${i}">Nota <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="be-nt${i}" type="text" maxlength="${ENOTE_MAX}" autocomplete="off" enterkeyhint="done" data-tx="enote" data-i="${i}" placeholder="Como fazer" value="${esc(e.note)}">
+</div>`;
+}
+function renderEtapas(){
+const el=document.getElementById('bld-etapas');if(!el||!B)return;
+if(!B.imm){el.innerHTML='';return;}
+const n=B.etapas.length;
+const undo=()=>`<div class="bld-undo" id="bld-eundo" role="status"><span>${esc(B.eundo.lbl)} removida</span>`+
+`<button type="button" class="bld-undo-btn" id="bld-eundo-btn" onclick="undoEtapa()">↶ Desfazer</button></div>`;
+let h='<h4 class="pours-title be-title"><span>Etapas</span><span class="pt-n" id="bld-ecount"></span></h4>';
+B.etapas.forEach((e,i)=>{if(B.eundo&&B.eundo.i===i)h+=undo();h+=etapaHTML(i);});
+if(B.eundo&&B.eundo.i>=n)h+=undo();
+h+='<button class="bld-add" id="bld-eadd" type="button" onclick="addEtapa()">+ Adicionar etapa</button>';
+el.innerHTML=h;
+}
+function renderEnd(){
+const el=document.getElementById('bld-end'),l=document.getElementById('bsv-l');
+if(!el||!B)return;
+if(!B.imm){el.innerHTML='';if(l)l.textContent='✓ Servir';return;}
+const ic=B.endIcon||'✓';
+if(l)l.textContent=`${ic} ${(B.endName||'').trim()||'Servir'}`;
+if(!B.endMore){el.innerHTML='<div class="bp-links"><button type="button" class="bp-link" data-add="emore" aria-label="Adicionar nome ao fim">＋ Nome do fim</button></div>';return;}
+el.innerHTML=`<div class="bp-more">
+<label class="fld-l" for="bend-nm">Nome do fim <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="bend-nm" type="text" maxlength="${NAME_MAX}" autocomplete="off" enterkeyhint="done" data-tx="endname" placeholder="Servir" value="${esc(B.endName)}">
+<div class="be-kind" role="group" aria-label="Ícone do fim">${END_ICONS.map(k=>`<button type="button" class="be-k${k===ic?' on':''}" data-endk="${k}" aria-pressed="${k===ic}" aria-label="${END_NOME[k]}">${k}</button>`).join('')}</div>
+<label class="fld-l" for="bend-cue">Chamada <span class="fld-u">(opcional)</span></label>
+<input class="bld-in" id="bend-cue" type="text" maxlength="${CUE_MAX}" autocomplete="off" enterkeyhint="done" data-tx="endcue" placeholder="PRONTO" value="${esc(B.endCue)}">
+</div>`;
+}
+function renderImmAll(){renderImmSw();renderEtapas();renderEnd();renderBuilderLive();}
+/* ligar cria «Infusão» (3:00) se não houver etapa; desligar com algo a perder pergunta antes */
+function toggleImm(){
+if(!B)return;
+commitFocusedStepper();
+if(!B.imm){
+B.imm=true;
+if(!B.etapas.length)B.etapas.push({dur:180,act:false,icon:'',label:'',cue:'',note:''});
+renderImmAll();vib(15);return;
+}
+const n=B.etapas.length,fim=!!((B.endName||'').trim()||B.endIcon||(B.endCue||'').trim());
+const off=()=>{if(!B)return;B.imm=false;B.etapas=[];B.endName='';B.endIcon='';B.endCue='';B.endMore=false;clearEUndo();
+renderImmAll();vib(15);const s=document.getElementById('bld-imm');if(s)s.focus({preventScroll:true});};
+if(!n&&!fim){off();return;}
+const itens=[];
+if(n)itens.push(n===1?'1 etapa':`${n} etapas`);
+if(fim)itens.push('o nome do fim');
+askConfirm({icon:'⏳',title:'Desligar a imersão?',text:`Sa${itens.length>1||n>1?'em':'i'} da receita: ${itens.join(' e ')}.`,
+ok:'Desligar',cancel:'Manter',onOk:off});
+}
+/* adicionar copia o tipo e a duração da última: é o palpite mais provável */
+function addEtapa(){
+if(!B||!B.imm)return;
+if(B.etapas.length>=MAX_ETAPAS){vib(8);return;}
+commitFocusedStepper();clearEUndo();
+const l=B.etapas[B.etapas.length-1];
+B.etapas.push(l?{dur:l.dur,act:l.act,icon:l.icon,label:'',cue:'',note:''}:{dur:180,act:false,icon:'',label:'',cue:'',note:''});
+renderEtapas();renderBuilderLive();vib(15);
+const el=document.querySelector(`#bld-etapas [data-ei="${B.etapas.length-1}"]`);
+if(el){el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.focus({preventScroll:true});}
+}
+function removeEtapa(i){
+if(!B||!B.etapas[i])return;
+commitFocusedStepper();clearEUndo();
+const e=B.etapas.splice(i,1)[0];
+B.eundo={e,i,lbl:(e.label||'').trim()||etapaPadrao(e)};
+B.eundoTimer=setTimeout(expireEUndo,6000);
+renderEtapas();renderBuilderLive();vib(15);
+const u=document.getElementById('bld-eundo-btn');if(u)u.focus({preventScroll:true});
+}
+function undoEtapa(){
+if(!B||!B.eundo)return;
+const u=B.eundo;clearEUndo();
+B.etapas.splice(Math.min(u.i,B.etapas.length),0,u.e);
+renderEtapas();renderBuilderLive();vib(15);
+const el=document.querySelector(`#bld-etapas [data-ei="${u.i}"]`);if(el)el.focus({preventScroll:true});
+}
+function clearEUndo(){
+if(!B)return;
+clearTimeout(B.eundoTimer);B.eundoTimer=null;B.eundo=null;
+const u=document.getElementById('bld-eundo');if(u)u.remove();
+}
+function expireEUndo(){
+if(!B)return;
+const u=document.getElementById('bld-eundo'),had=!!u&&u.contains(document.activeElement);
+B.eundo=null;B.eundoTimer=null;
+if(u)u.remove();
+if(had){const a=document.getElementById('bld-eadd');if(a)a.focus({preventScroll:true});}
+}
+/* o tipo: espera ou ação com o ícone dela; o nome padrão acompanha, o digitado fica */
+function setEtapaKind(i,k){
+const e=B&&B.etapas[i];if(!e)return;
+if(k!=='wait'&&!ACT_ICONS.includes(k))return;
+commitFocusedStepper();
+if((e.act?e.icon:'wait')===k){vib(8);return;}
+if((e.label||'').trim()===etapaPadrao(e))e.label='';
+if(k==='wait'){e.act=false;e.icon='';e.cue='';}else{e.act=true;e.icon=k;}
+renderEtapas();renderBuilderLive();vib(15);
+focusSel(`#bld-etapas [data-ei="${i}"] [data-ek="${k}"]`);
+}
+function setEndIcon(k){
+if(!B||!B.imm||!END_ICONS.includes(k))return;
+B.endIcon=k==='✓'?'':k;
+renderEnd();renderBuilderLive();vib(15);
+focusSel(`#bld-end [data-endk="${k}"]`);
+}
+(function(){
+const sc=document.getElementById('s-builder');
+sc.addEventListener('click',e=>{
+const r=e.target.closest('[data-rme]');
+if(r){removeEtapa(+r.dataset.rme);return;}
+const k=e.target.closest('[data-ek]');
+if(k){setEtapaKind(+k.dataset.i,k.dataset.ek);return;}
+const f=e.target.closest('[data-endk]');
+if(f)setEndIcon(f.dataset.endk);
+});
+})();
+
+/* ═══════════════════════════════════════════
+   HISTÓRICO — mostra o que saveBrew() já grava em wbrc_v1.log. Só lê.
+   ═══════════════════════════════════════════ */
+/* O registro vem do localStorage: é entrada externa e é revalidado na leitura.
+   Linha sem chave, sem tempo ou sem data não tem como aparecer e é ignorada;
+   campo ausente ou estranho some do cartão, mas a linha fica.
+   Devolve as linhas válidas, da mais recente para a mais antiga. */
+const histNum=v=>(typeof v==='number'&&isFinite(v)&&v>0)?v:null;
+/* versões antigas gravavam a proporção como texto ("16.7" ou "1:16,7") */
+const histRatio=v=>histNum(typeof v==='string'?parseFloat(v.replace(/^\s*1\s*:/,'').replace(',','.')):v);
+function histRows(){
+const log=loadStore().log;
+if(!Array.isArray(log))return[];
+const nota=v=>(v===0||v===1||v===2)?v:null;
+const rows=[];
+log.forEach((e,i)=>{
+if(!e||typeof e!=='object'||Array.isArray(e))return;
+if(typeof e.key!=='string'||!e.key)return;
+if(typeof e.ms!=='number'||!isFinite(e.ms)||e.ms<0)return;
+if(typeof e.ts!=='number'||!isFinite(e.ts)||e.ts<=0)return;
+const acid=nota(e.acid),strength=nota(e.strength),rated=acid!=null&&strength!=null;
+rows.push({i,key:e.key,ms:e.ms,sec:Math.floor(e.ms/1000),ts:e.ts,target:histNum(e.target),
+dose:histNum(e.dose),water:histNum(e.water),ratio:histRatio(e.ratio),auto:e.auto===true,
+acid:rated?acid:null,strength:rated?strength:null,
+name0:typeof e.champion==='string'?e.champion.trim().slice(0,NAME_MAX):'',
+grind:noteTxt(e.grind,GRIND_MAX),coffee:noteTxt(e.coffee,COFFEE_MAX),imm:e.imm===true});   // v26: imm
+});
+return rows.sort((a,b)=>b.ts-a.ts||b.i-a.i);
+}
+/* Botão da lista: só existe para quem tem o que ver. */
+function refreshHistEntry(){
+const b=document.getElementById('hist-btn');if(!b)return;
+const n=histRows().length;
+b.hidden=n===0;
+document.getElementById('hist-btn-n').textContent=n;
+b.setAttribute('aria-label',n===1?'Histórico: 1 preparo gravado':`Histórico: ${n} preparos gravados`);
+}
+
+/* Quem é a receita de uma linha. Nome, ícone e dripper saem do app de hoje: uma
+   receita do usuário renomeada aparece com o nome atual. Se a receita não existe
+   mais, vale o nome que foi gravado junto com o preparo. */
+function histInfo(key,name0,customs,imm0){   // v26: imm0 = o que a linha gravou
+const x=EXTRAS.find(e=>(e.key||e.id)===key);
+if(x)return{ic:x.flag,name:x.title,dripper:x.dripperShort||x.dripper,steep:!!x.steep,imm:!!x.imm,jarTemp:x.jarTemp||0,cup:!!x.cup,iceFrac:x.iceFrac||0};   // v25: cup
+const v=KASUYA.find(k=>'kasuya_'+k.variantName===key);
+if(v)return{ic:medals[1],name:`Kasuya 4:6 · ${v.variantName}`,dripper:'Hario V60',steep:false,iceFrac:0};
+const r=RECIPES.find(q=>q.id===key&&!q.isVariantGroup);
+if(r)return{ic:medals[r.place],name:`${r.champion} · ${r.year}`,dripper:r.dripperShort||r.dripper,steep:!!r.steep,iceFrac:r.iceFrac||0};
+const c=customs.find(q=>'custom_'+q.id===key);
+if(c)return{ic:'📝',name:c.name,dripper:c.dripper||'Coado',steep:false,imm:!!c.imm,iceFrac:0};
+return{ic:'📝',name:name0||'Receita apagada',dripper:null,steep:false,imm:!!imm0,iceFrac:0,gone:true};
+}
+const p2=n=>String(n).padStart(2,'0');
+/* Dia do aparelho: HOJE, ONTEM, 12/11 e, em outro ano, 30/12/2025. */
+function histDayLabel(ts,now){
+const d=new Date(ts),a=new Date(now),b=new Date(ts);
+a.setHours(0,0,0,0);b.setHours(0,0,0,0);
+const dif=Math.round((a-b)/864e5);
+if(dif===0)return'HOJE';
+if(dif===1)return'ONTEM';
+return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`+(d.getFullYear()!==new Date(now).getFullYear()?`/${d.getFullYear()}`:'');
+}
+function histCardHTML(r,f){
+const st=r.target!=null?timeStateFor(r.sec,r.target,f.steep||f.cup||f.imm):null;   // v25 · v26
+const diz={risk:'sinal de moagem fina demais',over:'passou do alvo',draining:f.steep?'após o tempo de corte':f.cup?'depois do fim da prova':f.imm?'depois do fim do plano':'escoando após o alvo',ok:'dentro do alvo'};
+const d=new Date(r.ts);
+const meta=[f.gone?'receita apagada':`☕ ${esc(f.dripper)}`];
+if(r.dose!=null)meta.push(fmtDose(r.dose));
+/* no Flash Brew a água da linha é só a quente; o gelo sai da mesma conta do setup */
+if(r.water!=null)meta.push(`${rnd(r.water)} ml`+(f.iceFrac&&r.dose!=null&&r.ratio!=null?` + ${rnd(r.dose*r.ratio*f.iceFrac)} g ${f.jarTemp?'de água na jarra':'gelo'}`:''));   // v31
+if(r.ratio!=null)meta.push(ratioLabel(r.ratio));
+const rated=r.acid!=null;
+return `<article class="hist-card">
+<div class="hc-top"><span class="hc-ic" aria-hidden="true">${esc(f.ic)}</span><span class="hc-name">${esc(f.name)}</span><span class="hc-hour">${p2(d.getHours())}:${p2(d.getMinutes())}</span></div>
+<div class="hc-time"><span class="hc-real">${fmtShort(r.sec)}</span>${st?`<span class="fin-cmp" data-tstate="${st}">${cmpText(r.sec,r.target)}<span class="sr-only">, ${diz[st]}</span></span>`:''}</div>
+<div class="hc-meta">${meta.join(' · ')}</div>${(r.grind||r.coffee)?`<div class="hc-note">${[r.grind?'Moagem '+esc(r.grind):'',r.coffee?esc(r.coffee):''].filter(Boolean).join(' · ')}</div>`:''}
+${r.auto?'<div class="hc-auto">encerrou sozinho · tempo não confirmado</div>':''}
+<div class="hc-tip${rated?'':' none'}">${rated?coachingTipFor(r.acid,r.strength,f.cup?'cup':(f.steep||f.imm)).split(' · ').map(t=>`<span class="hc-part">${esc(t)}</span>`).join('<span class="sr-only"> · </span>'):'sem avaliação'}</div>
+${f.gone?'':`<div class="hc-act"><button type="button" class="hc-redo" onclick="redoBrew(${r.i})" aria-label="Preparar de novo: ${esc(f.name)}, ${p2(d.getHours())}:${p2(d.getMinutes())}${r.dose!=null?', '+fmtDose(r.dose):''}"><span aria-hidden="true">↻</span> Preparar de novo</button></div>`}
+</article>`;
+}
+/* Média de uma receita: os 5 preparos confirmados mais recentes, nos segundos que a
+   tela mostra. O encerrado sozinho não entra — o tempo dele é o corte de segurança,
+   não o do café — e, quando algum fica de fora, o resumo diz. Com menos de dois
+   tempos confirmados não há média. `rows` vem do mais recente para o mais antigo.
+   Devolve HTML: só números e texto fixo, nada do armazenamento. */
+function histAvgText(rows){
+const secs=[];let fora=0;
+for(const r of rows){
+if(secs.length===5)break;
+if(r.auto)fora++;else secs.push(r.sec);
+}
+if(secs.length<2)return'';
+const avg=Math.round(secs.reduce((a,b)=>a+b,0)/secs.length);
+return ` · média dos últimos ${secs.length}: <b>${fmtShort(avg)}</b>`+(fora?` (sem ${fora} encerrado${fora>1?'s':''} sozinho${fora>1?'s':''})`:'');
+}
+/* Filtro: chave da receita escolhida (null = todas). Os chips guardam só o índice —
+   a chave vem do armazenamento e não entra no HTML. */
+let histFilter=null,histKeys=[];
+function renderHistory(){
+const all=histRows(),customs=loadCustoms(),cache={},now=Date.now();
+const info=r=>cache[r.key]||(cache[r.key]=histInfo(r.key,r.name0,customs,r.imm));
+histKeys=[...new Set(all.map(r=>r.key))];
+if(histFilter!=null&&!histKeys.includes(histFilter))histFilter=null;
+const rows=histFilter==null?all:all.filter(r=>r.key===histFilter);
+const pl=(n,um,varios)=>`${n} ${n===1?um:varios}`;
+document.getElementById('hist-bar').hidden=!all.length;
+if(!all.length){
+document.getElementById('hist-chips').innerHTML='';
+document.getElementById('hist-sum').textContent='';
+document.getElementById('hist-body').innerHTML=`<div class="empty-state" role="status">
+<div class="es-ic" aria-hidden="true">🕘</div>
+<div class="es-t">Nenhum preparo gravado</div>
+<div class="es-s">Conclua um preparo e ele aparece aqui.</div></div>${dataLinkHTML('s-history')}`;   // v23
+return;
+}
+document.getElementById('hist-chips').innerHTML=
+`<button type="button" class="chip${histFilter==null?' on':''}" aria-pressed="${histFilter==null}" onclick="setHistFilter(-1)">Todas</button>`
++histKeys.map((k,i)=>`<button type="button" class="chip${histFilter===k?' on':''}" aria-pressed="${histFilter===k}" onclick="setHistFilter(${i})">${esc(info(all.find(r=>r.key===k)).name)}</button>`).join('');
+document.getElementById('hist-sum').innerHTML=pl(rows.length,'preparo','preparos')+(histFilter==null?' · '+pl(histKeys.length,'receita','receitas'):histAvgText(rows));
+const days=[];
+rows.forEach(r=>{
+const label=histDayLabel(r.ts,now),last=days[days.length-1];
+if(last&&last.label===label)last.rows.push(r);else days.push({label,rows:[r]});
+});
+document.getElementById('hist-body').innerHTML=days.map((g,i)=>`<section class="hist-day" aria-labelledby="hd-${i}">
+<h3 class="year-header" id="hd-${i}"><span>📅 ${g.label}</span><span class="yh-n">${pl(g.rows.length,'preparo','preparos')}</span></h3>
+${g.rows.map(r=>histCardHTML(r,info(r))).join('')}
+</section>`).join('')
++dataLinkHTML('s-history')   // v23
++`<button class="bld-del" id="hist-del" type="button" onclick="askClearHistory()"><span aria-hidden="true">🗑</span> Apagar todo o histórico</button>`;
+}
+function openHistory(){
+histFilter=null;renderHistory();
+show('s-history');
+document.getElementById('hist-body').scrollTop=0;
+}
+function setHistFilter(i){
+histFilter=i<0?null:(histKeys[i]||null);
+renderHistory();
+document.getElementById('hist-body').scrollTop=0;vib(15);
+}
+/* Apagar: só a lista de preparos, com qualquer filtro. As receitas do usuário, a
+   memória de cada receita ("↻ Da última vez") e a preferência de tempo ficam. */
+function askClearHistory(){
+const n=histRows().length;
+askConfirm({icon:'🗑',title:'Apagar o histórico?',
+text:(n===1?'O preparo gravado será apagado':`Os ${n} preparos gravados serão apagados`)
++' deste aparelho. Suas receitas e a dose lembrada de cada uma ficam. Não dá para desfazer.',
+ok:'Apagar',onOk:clearHistory});
+}
+function clearHistory(){
+const s=loadStore();
+s.log=[];
+saveStore(s);
+histFilter=null;renderHistory();
+/* o botão que tinha o foco deixou de existir: o ← é o que resta na tela */
+try{document.querySelector('#s-history .back-btn').focus({preventScroll:true});}catch(e){}
+}
+
+/* ═══ v23 · SEUS DADOS E CÓPIA DE SEGURANÇA ═══
+   Tudo o que o app guarda mora numa única chave do navegador (STORE_KEY). A tela «💾 Seus dados»
+   conta o que há, diz se o navegador protege esses dados e faz três coisas:
+   · «Guardar uma cópia»: um .json com o armazenamento inteiro, como está (até o que esta versão
+     não entende), dentro de {app, formato, criado, dados};
+   · «Planilha dos preparos»: os preparos em CSV (; e vírgula decimal, com BOM), do mais antigo
+     para o mais novo, para o Excel ou o Planilhas Google. Não serve para restaurar;
+   · «Restaurar de uma cópia»: junta ao que está aqui só o que falta, e nada deste aparelho é
+     apagado ou mudado. Receita sua entra pelo id; preparo, pela receita e hora; dose lembrada,
+     pela receita; preferência, só quando não há uma aqui. O histórico continua com até 300
+     preparos: se não couber tudo, entram os mais novos da cópia, e a pergunta diz quantos ficam
+     de fora.
+   No toque, o arquivo vai pela folha de compartilhar (e-mail, conversa, nuvem) quando o navegador
+   aceita aquele arquivo; senão, baixa. O arquivo escolhido é entrada externa: é revalidado como o
+   armazenamento, e texto dele nunca vira HTML (as mensagens só têm números). */
+const COPY_APP='WBrC Timer',COPY_FMT=1,COPY_MAX_BYTES=2*1024*1024,LOG_MAX=300;
+const BAD_KEYS=['__proto__','constructor','prototype'];
+const isPlain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const plural=(n,um,varios)=>`${n} ${n===1?um:varios}`;
+let dataFrom='s-select';
+function dataLinkHTML(from){
+return `<button type="button" class="data-link"${from==='s-history'?' id="hist-data"':''} onclick="openData('${from==='s-history'?'s-history':'s-select'}')"><span aria-hidden="true">💾</span> Seus dados · cópia de segurança</button>`;
+}
+function openData(from){
+dataFrom=from==='s-history'?'s-history':'s-select';
+['dt-st-prot','dt-st-save','dt-st-load'].forEach(id=>say(id,''));
+renderData();
+show('s-data');
+document.getElementById('data-body').scrollTop=0;
+}
+function say(id,t,err){const e=document.getElementById(id);if(!e)return;e.textContent=t;e.classList.toggle('err',!!err);}
+const memCount=r=>isPlain(r)?Object.keys(r).filter(k=>!BAD_KEYS.includes(k)&&isPlain(r[k])).length:0;
+/* As partes de uma contagem, na ordem da tela: receitas suas, preparos, dose lembrada, preferências. */
+function countParts(c){
+const p=[];
+if(c.custom)p.push(plural(c.custom,'receita sua','receitas suas'));
+if(c.log)p.push(plural(c.log,'preparo','preparos'));
+if(c.mem)p.push(`a dose lembrada de ${plural(c.mem,'receita','receitas')}`);
+if(c.pref)p.push('as preferências');
+return p;
+}
+function renderData(){
+const p=countParts({custom:loadCustoms().length,log:histRows().length,mem:memCount(loadStore().recipes)});
+document.getElementById('dt-count').textContent=p.length?p.join(' · '):'Nada guardado ainda.';
+document.getElementById('dt-save').disabled=!p.length;
+document.getElementById('dt-csv').disabled=!histRows().length;
+renderProtection();
+}
+/* Proteção: com ela, o navegador não apaga os dados do site para liberar espaço. Quem decide é o
+   navegador (o Chrome e o Safari decidem sozinhos, o Firefox pergunta); o app só pergunta quando a
+   pessoa pede, nunca sozinho. */
+const PROT_ON='🔒 Protegidos: o navegador não apaga estes dados para liberar espaço.';
+const PROT_OFF='Sem proteção: se faltar espaço no aparelho, o navegador pode apagar estes dados.';
+function renderProtection(){
+const p=document.getElementById('dt-prot'),b=document.getElementById('dt-persist'),S=navigator.storage;
+p.hidden=true;b.hidden=true;
+if(!S||typeof S.persisted!=='function')return;
+let q;try{q=S.persisted();}catch(e){return;}
+Promise.resolve(q).then(on=>showProtection(on===true)).catch(()=>{});
+}
+function showProtection(on){
+const p=document.getElementById('dt-prot'),b=document.getElementById('dt-persist'),S=navigator.storage;
+const tinhaFoco=document.activeElement===b;
+p.textContent=on?PROT_ON:PROT_OFF;p.classList.toggle('on',on);p.hidden=false;
+b.hidden=on||!S||typeof S.persist!=='function';
+if(tinhaFoco&&b.hidden){try{document.querySelector('#s-data .back-btn').focus({preventScroll:true});}catch(e){}}
+}
+function askPersist(){
+const S=navigator.storage;if(!S||typeof S.persist!=='function')return;
+const nao=()=>say('dt-st-prot','O navegador não deu a proteção agora. Instalado na tela inicial, o app costuma recebê-la. A cópia vale de qualquer jeito.');
+let q;try{q=S.persist();}catch(e){nao();return;}
+Promise.resolve(q).then(on=>{
+if(on===true){showProtection(true);say('dt-st-prot','✓ Pronto: o navegador não vai apagar estes dados para liberar espaço.');}
+else nao();
+}).catch(nao);
+}
+/* ── guardar ── */
+function stampName(kind,ext){
+const d=new Date(Date.now());
+return `wbrc-timer-${kind}-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.${ext}`;
+}
+function exportCopy(){
+const text=JSON.stringify({app:COPY_APP,formato:COPY_FMT,criado:new Date(Date.now()).toISOString(),dados:loadStore()},null,1);
+deliverFile(stampName('copia','json'),'application/json',text,
+{ok:'✓ Cópia enviada.',baixou:'✓ Cópia baixada: ',cancel:'Envio cancelado: a cópia não foi guardada.'});
+}
+function exportCSV(){
+deliverFile(stampName('preparos','csv'),'text/csv',brewsCSV(),
+{ok:'✓ Planilha enviada.',baixou:'✓ Planilha baixada: ',cancel:'Envio cancelado: a planilha não foi guardada.'});
+}
+/* No toque, a folha de compartilhar (o navegador diz se aceita o arquivo: o Chrome do Android não
+   aceita .json, e aí baixa). Cancelar a folha não baixa por cima; outra falha, baixa. */
+function deliverFile(name,type,text,msg){
+let f=null,pode=false;
+try{f=new File([text],name,{type});}catch(e){}
+try{pode=!!(f&&matchMedia('(pointer: coarse)').matches&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}));}catch(e){}
+if(!pode){downloadFile(name,type,text,msg);return;}
+let q;try{q=navigator.share({files:[f],title:'WBrC Timer'});}catch(e){downloadFile(name,type,text,msg);return;}
+Promise.resolve(q).then(()=>say('dt-st-save',msg.ok),e=>{if(e&&e.name==='AbortError')say('dt-st-save',msg.cancel);else downloadFile(name,type,text,msg);});
+}
+function downloadFile(name,type,text,msg){
+try{
+const url=URL.createObjectURL(new Blob([text],{type}));
+const a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+say('dt-st-save',msg.baixou+name);
+}catch(e){say('dt-st-save','✗ Não deu para criar o arquivo neste navegador.',true);}
+}
+/* A planilha: as linhas que o histórico mostra, com os mesmos números. Texto que começa com = + - @
+   vira texto (apóstrofo), para o Excel não tomar por fórmula. */
+const CSV_HEAD='data;hora;receita;dripper;dose (g);água (ml);proporção (1:x);tempo (s);alvo (s);encerrou sozinho;acidez;força;moagem;café';
+const ACID_TXT=['azedo','equilíbrio','amargo'],STRENGTH_TXT=['forte','médio','leve'];
+function csvCell(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+const csvNum=v=>v==null?'':String(Math.round(v*10)/10).replace('.',',');
+function brewsCSV(){
+const customs=loadCustoms(),cache={};
+const info=r=>cache[r.key]||(cache[r.key]=histInfo(r.key,r.name0,customs,r.imm));
+const out=[CSV_HEAD];
+histRows().reverse().forEach(r=>{
+const d=new Date(r.ts),f=info(r);
+out.push([`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`,`${p2(d.getHours())}:${p2(d.getMinutes())}`,
+csvCell(f.name),csvCell(f.dripper||''),csvNum(r.dose),r.water==null?'':String(Math.round(r.water)),csvNum(r.ratio),
+String(r.sec),r.target==null?'':String(r.target),r.auto?'sim':'não',
+r.acid!=null?ACID_TXT[r.acid]:'',r.strength!=null?STRENGTH_TXT[r.strength]:'',csvCell(r.grind),csvCell(r.coffee)].join(';'));
+});
+return '\uFEFF'+out.join('\r\n')+'\r\n';
+}
+/* ── restaurar ── */
+function pickCopy(){const i=document.getElementById('dt-file');i.value='';i.click();}
+function onCopyFile(){
+const i=document.getElementById('dt-file'),f=i.files&&i.files[0];
+i.value='';   // escolher o mesmo arquivo de novo também conta
+if(!f)return;
+say('dt-st-load','');
+if(f.size>COPY_MAX_BYTES){say('dt-st-load','✗ Este arquivo é grande demais para ser uma cópia do WBrC Timer.',true);return;}
+const rd=new FileReader();
+rd.onload=()=>readCopy(String(rd.result||''));
+rd.onerror=()=>say('dt-st-load','✗ Não deu para ler o arquivo.',true);
+rd.readAsText(f);
+}
+function parseCopy(t){
+let o;try{o=JSON.parse(t);}catch(e){return null;}
+if(!isPlain(o))return null;
+if(o.app===COPY_APP){
+if(!isPlain(o.dados))return null;
+const d=new Date(typeof o.criado==='string'?o.criado:NaN);
+return{dados:o.dados,when:isNaN(d)?null:`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} às ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+}
+/* o armazenamento puro, sem o envelope, também serve */
+if(Array.isArray(o.log)||Array.isArray(o.custom)||isPlain(o.recipes))return{dados:o,when:null};
+return null;
+}
+/* O mesmo critério do histórico: sem receita, sem tempo ou sem data, a linha não tem como aparecer. */
+const copyEntryOk=e=>isPlain(e)&&typeof e.key==='string'&&!!e.key&&typeof e.ts==='number'&&isFinite(e.ts)&&e.ts>0
+&&typeof e.ms==='number'&&isFinite(e.ms)&&e.ms>=0;
+/* Junta em `s` (um objeto recém-lido do armazenamento) só o que falta. Devolve o resultado e as
+   contagens; quem grava é applyCopy. */
+function mergeCopy(s,inc){
+const a={custom:0,log:0,mem:0,pref:0,fora:0};
+const cs=rawCustoms(s),ids=new Set(cs.filter(c=>c&&typeof c.id==='string').map(c=>c.id));
+(Array.isArray(inc.custom)?inc.custom:[]).forEach(c=>{if(sanitizeCustom(c)&&!ids.has(c.id)){ids.add(c.id);cs.push(c);a.custom++;}});
+if(a.custom)s.custom=cs;
+const log=Array.isArray(s.log)?s.log.slice():[],lk=e=>e.key+'\n'+e.ts;
+const seen=new Set(log.filter(copyEntryOk).map(lk)),cand=[];
+(Array.isArray(inc.log)?inc.log:[]).forEach(e=>{if(copyEntryOk(e)&&!seen.has(lk(e))){seen.add(lk(e));cand.push(e);}});
+const taken=cand.sort((x,y)=>y.ts-x.ts).slice(0,Math.max(0,LOG_MAX-log.length));
+a.log=taken.length;a.fora=cand.length-taken.length;
+if(taken.length){
+const tsOf=e=>copyEntryOk(e)?e.ts:-Infinity;
+s.log=log.concat(taken).map((e,i)=>({e,i})).sort((x,y)=>(tsOf(x.e)-tsOf(y.e))||(x.i-y.i)).map(x=>x.e);
+}
+const rs=isPlain(s.recipes)?s.recipes:null,ri=isPlain(inc.recipes)?inc.recipes:{},novas=[];
+Object.keys(ri).forEach(k=>{if(!BAD_KEYS.includes(k)&&isPlain(ri[k])&&!(rs&&hasOwn(rs,k)))novas.push(k);});
+if(novas.length){const r=rs||{};novas.forEach(k=>{r[k]=ri[k];});s.recipes=r;a.mem=novas.length;}
+if(typeof inc.timeScale==='boolean'&&!hasOwn(s,'timeScale')){s.timeScale=inc.timeScale;a.pref++;}
+const cafe=noteTxt(inc.lastCoffee,COFFEE_MAX);
+if(cafe&&!noteTxt(s.lastCoffee,COFFEE_MAX)){s.lastCoffee=cafe;a.pref++;}
+/* o que esta versão não conhece entra como veio, quando não há nada com o mesmo nome aqui */
+Object.keys(inc).forEach(k=>{if(!BAD_KEYS.includes(k)&&!['custom','log','recipes','timeScale','lastCoffee'].includes(k)&&!hasOwn(s,k))s[k]=inc[k];});
+const p=countParts(a);
+a.n=a.custom+a.log+a.mem+a.pref;
+a.txt=p.length<2?p.join(''):p.slice(0,-1).join(', ')+' e '+p[p.length-1];
+a.sing=p.length===1&&(a.custom===1||a.log===1||a.mem>0);
+a.out=s;
+return a;
+}
+function readCopy(t){
+const c=parseCopy(t);
+if(!c){
+say('dt-st-load',/^\uFEFF?data;hora;/.test(t)?'✗ Este arquivo é a planilha dos preparos. Para restaurar, escolha o arquivo .json da cópia.'
+:'✗ Este arquivo não é uma cópia do WBrC Timer.',true);
+return;
+}
+const m=mergeCopy(loadStore(),c.dados);
+if(!m.n){say('dt-st-load',m.fora?`Nada desta cópia cabe aqui: o histórico já tem ${LOG_MAX} preparos, o máximo.`:'Esta cópia não traz nada que falte aqui.');return;}
+askConfirm({icon:'📥',title:'Restaurar a cópia?',ok:'Restaurar',calm:true,
+text:`${c.when?'Da cópia de '+c.when:'Desta cópia'} ${m.sing?'entra':'entram'} ${m.txt}.`
++(m.fora?` ${plural(m.fora,'preparo mais antigo fica','preparos mais antigos ficam')} de fora: o histórico guarda até ${LOG_MAX}.`:'')
++' O que já está neste aparelho fica como está.',
+onOk:()=>applyCopy(c.dados)});
+}
+/* Refaz a junção na hora de gravar (o armazenamento pode ter mudado com a pergunta aberta). */
+function applyCopy(dados){
+const m=mergeCopy(loadStore(),dados);
+const foco=()=>{try{document.getElementById('dt-load').focus({preventScroll:true});}catch(e){}};
+if(!m.n){say('dt-st-load','Esta cópia não traz nada que falte aqui.');foco();return;}
+if(!trySaveStore(m.out)){say('dt-st-load','✗ Não deu para gravar: o armazenamento do navegador está cheio ou bloqueado. Nada mudou.',true);foco();return;}
+loadTimeScale();buildList();refreshHistEntry();renderData();
+say('dt-st-load',`✓ Cópia restaurada: ${m.sing?'entrou':'entraram'} ${m.txt}.`);
+foco();
+}
+document.getElementById('dt-file').addEventListener('change',onCopyFile);
+
 /* ═══ INIT ═══ */
 loadTimeScale();
 buildChips();
 buildList();
+refreshHistEntry();
 
 /* ═══════════════════════════════════════════
    PWA — instalação (logo na tela inicial, tela cheia) + service worker offline
