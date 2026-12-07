@@ -66,14 +66,14 @@ display:flex;align-items:center;justify-content:center;padding:32px;
 z-index:120;opacity:0;pointer-events:none;}
 .modal-overlay.show{opacity:1;pointer-events:all}
 .modal-card{background:var(--surface);border:2px solid var(--border);
-border-radius:20px;padding:28px 24px;max-width:340px;width:100%;text-align:center;
+border-radius:18px;padding:28px 24px;max-width:340px;width:100%;text-align:center;
 box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.92);transition:transform .2s}
 .modal-overlay.show .modal-card{transform:scale(1)}
-.modal-icon{font-size:40px;margin-bottom:12px}
-.modal-title{font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px}
-.modal-text{font-size:13px;color:var(--text-dim);line-height:1.5;margin-bottom:24px}
+.modal-icon{font-size:36px;margin-bottom:12px}
+.modal-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px}
+.modal-text{font-size:14px;color:var(--text-dim);line-height:1.5;margin-bottom:24px}
 .modal-actions{display:flex;gap:12px}
-.modal-btn{flex:1;height:52px;border-radius:12px;font-size:15px;font-weight:800;
+.modal-btn{flex:1;height:52px;border-radius:12px;font-size:16px;font-weight:800;
 cursor:pointer;font-family:inherit;border:2px solid transparent}
 .modal-btn-cancel{background:transparent;border-color:var(--border);color:var(--text)}
 .modal-btn-cancel:active{background:var(--border)}
@@ -88,7 +88,7 @@ border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
 /* selo da torrefação: escudo vetorial (redesenho medido do logo) sobre café, contorno cobre */
 .s1-brand{display:inline-flex;align-items:center;gap:9px;
 background:var(--brand-cafe);border:1px solid var(--terra);
-border-radius:20px;text-decoration:none;
+border-radius:18px;text-decoration:none;
 margin-bottom:14px;box-shadow:0 2px 14px rgba(186,116,77,.25)}
 .s1-escudo{width:17px;height:auto;flex:0 0 auto;display:block}
 .s1-brand-text{font-size:12px;font-weight:800;color:var(--brand-pessego);letter-spacing:.3px}
@@ -98,11 +98,11 @@ margin-bottom:14px;box-shadow:0 2px 14px rgba(186,116,77,.25)}
 background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none' stroke='%23fad9b8' stroke-width='1.6'%3E%3Ccircle cx='130' cy='130' r='12'/%3E%3Ccircle cx='130' cy='130' r='24'/%3E%3Ccircle cx='130' cy='130' r='36'/%3E%3Ccircle cx='130' cy='130' r='48'/%3E%3Ccircle cx='130' cy='130' r='60'/%3E%3Ccircle cx='130' cy='130' r='72'/%3E%3Ccircle cx='130' cy='130' r='84'/%3E%3Ccircle cx='130' cy='130' r='96'/%3E%3Ccircle cx='130' cy='130' r='108'/%3E%3Ccircle cx='130' cy='130' r='120'/%3E%3Cpath d='M0 130 H260'/%3E%3C/svg%3E") center/contain no-repeat}
 .s1-top > *{position:relative;z-index:1}
 .s1-title{font-weight:900;color:var(--text);
-font-size:27px;letter-spacing:-.9px;margin-bottom:3px;
+font-size:28px;letter-spacing:-.9px;margin-bottom:3px;
 background:linear-gradient(120deg,var(--text) 20%,var(--cream) 90%);
 -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .s1-sub{font-weight:500;
-font-size:12.5px;color:var(--text-muted)}
+font-size:12px;color:var(--text-muted)}
 .s1-list{flex:1;overflow-y:auto;
 padding:14px 20px calc(28px + env(safe-area-inset-bottom))}
 .s1-list::-webkit-scrollbar{display:none}
@@ -116,7 +116,7 @@ font-size:14px;letter-spacing:1px;color:var(--text-muted);margin-bottom:10px;pad
 
 /* ══ RECIPE CARD ══ */
 .recipe-card{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;border:2px solid var(--border);cursor:pointer;position:relative;
-border-radius:14px;padding:13px 15px;margin-bottom:9px;
+border-radius:12px;padding:13px 15px;margin-bottom:9px;
 background:linear-gradient(155deg,var(--surface-2) 0%,var(--surface) 62%);
 box-shadow:var(--sh-sm);
 transition:transform .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease)}
@@ -127,7 +127,7 @@ transition:transform .16s var(--ease),border-color .16s var(--ease),box-shadow .
 .rc-top{display:flex;align-items:center;
 margin-bottom:0;gap:11px}
 .rc-place{line-height:1;flex-shrink:0;
-font-size:23px}
+font-size:22px}
 .rc-flag{flex-shrink:0;
 font-size:22px;opacity:.9}
 .rc-info{display:block;flex:1;min-width:0}
@@ -135,22 +135,22 @@ font-size:22px;opacity:.9}
    reticências (em 320 px, 13 campeões perdiam o sobrenome — «Alessandro …») */
 .rc-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
 font-weight:800;color:var(--text);overflow:hidden;overflow-wrap:anywhere;
-font-size:15.5px;letter-spacing:-.35px}
+font-size:16px;letter-spacing:-.35px}
 .rc-method{display:block;font-weight:600;
-font-size:11px;color:var(--text-muted);margin-top:2px}
-.rc-ratio{font-family:'JetBrains Mono',monospace;font-weight:700;color:#fff;border-radius:10px;
+font-size:12px;color:var(--text-muted);margin-top:2px}
+.rc-ratio{font-family:'JetBrains Mono',monospace;font-weight:700;color:#fff;border-radius:12px;
 flex-shrink:0;align-self:flex-start;margin-top:2px;white-space:nowrap;
-font-size:10px;padding:3px 9px;background:var(--teal-deep);
+font-size:12px;padding:3px 9px;background:var(--teal-deep);
 box-shadow:inset 0 0 0 1px rgba(91,184,189,.55)}
 .rc-variant-hint{display:block;font-weight:700;color:var(--green);
 padding-left:34px;margin-top:9px;padding-top:9px;
-border-top:1px solid rgba(255,255,255,.05);font-size:11px}
+border-top:1px solid rgba(255,255,255,.05);font-size:12px}
 
 /* ══ VARIANTS SCREEN ══ */
 .var-list{flex:1;overflow-y:auto;padding:12px 20px 24px}
 .var-list::-webkit-scrollbar{display:none}
 .var-card{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;border:2px solid var(--border);margin-bottom:10px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;
-border-radius:14px;padding:15px;
+border-radius:12px;padding:15px;
 background:linear-gradient(155deg,var(--surface-2) 0%,var(--surface) 62%);box-shadow:var(--sh-sm)}
 .var-card:active{border-color:var(--green);background:#0c2328}
 .var-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -169,7 +169,7 @@ backdrop-filter:blur(10px);padding:max(18px,env(safe-area-inset-top)) 20px 16px}
 .back-btn{background:var(--surface);
 border:2px solid var(--border);color:var(--text);display:flex;align-items:center;justify-content:center;
 cursor:pointer;flex-shrink:0;font-family:inherit;
-width:46px;height:46px;border-radius:13px;font-size:21px;
+width:46px;height:46px;border-radius:12px;font-size:22px;
 transition:background .15s var(--ease),transform .15s var(--ease)}
 .back-btn:active{background:var(--border);
 transform:scale(.94)}
@@ -191,13 +191,13 @@ gap:14px}
 .dose-btn{background:var(--bg);
 border:3px solid var(--green);border-radius:50%;color:var(--green);font-weight:700;display:flex;align-items:center;
 justify-content:center;cursor:pointer;font-family:inherit;
-width:60px;height:60px;flex-shrink:0;font-size:29px;border-width:2.5px;
+width:60px;height:60px;flex-shrink:0;font-size:28px;border-width:2.5px;
 transition:background .14s var(--ease),color .14s var(--ease),transform .14s var(--ease)}
 .dose-btn:active{background:var(--green);color:var(--bg);
 transform:scale(.9)}
 .dose-value{font-family:'JetBrains Mono',monospace;
 font-weight:700;color:var(--text);line-height:1;text-align:center;
-font-size:66px;min-width:112px}
+font-size:72px;min-width:112px}
 .dose-unit{font-weight:700;color:var(--text-dim);
 text-align:center;text-transform:uppercase;letter-spacing:1px;
 font-size:14px;margin-top:6px}
@@ -217,16 +217,16 @@ display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14
 grid-template-columns:48px 1fr 42px 64px;gap:9px;align-items:center;padding:11px 0}
 .pour-row:last-child{border-bottom:none}
 .pour-name{font-weight:700;color:var(--text);
-font-size:13.5px;letter-spacing:-.2px}
+font-size:14px;letter-spacing:-.2px}
 .pour-temp{font-family:'JetBrains Mono',monospace;
 font-weight:700;color:var(--blue);text-align:center;
-font-size:12.5px}
+font-size:12px}
 .pour-amt{font-family:'JetBrains Mono',monospace;
 font-weight:700;color:var(--text);text-align:right;
 font-size:14px}
 .start-btn{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:20px;right:20px;border:none;color:#000;font-weight:900;letter-spacing:.5px;cursor:pointer;
 font-family:inherit;
-height:66px;border-radius:17px;font-size:18px;
+height:66px;border-radius:18px;font-size:18px;
 background:linear-gradient(135deg,var(--green),#86d0d3);
 box-shadow:0 10px 34px rgba(91,184,189,.38);
 transition:transform .14s var(--ease),box-shadow .14s var(--ease)}
@@ -238,7 +238,7 @@ padding:16px 18px;
 background:linear-gradient(180deg,rgba(15,39,44,.7),rgba(10,28,32,0))}
 .timer-clock{font-family:'JetBrains Mono',monospace;
 font-weight:700;color:var(--text);
-font-size:30px;letter-spacing:1.5px;flex-shrink:0;font-variant-numeric:tabular-nums}
+font-size:28px;letter-spacing:1.5px;flex-shrink:0;font-variant-numeric:tabular-nums}
 .progress-dots{display:flex;align-items:center;
 /* dots → barra segmentada (escala para 11+ etapas) */
 flex:1;gap:3px;min-width:0;margin:0 4px}
@@ -247,7 +247,7 @@ flex:1;gap:3px;min-width:0;margin:0 4px}
 
 .reset-btn{background:var(--surface);border:2px solid var(--border);color:var(--text-dim);
 font-weight:800;text-transform:uppercase;cursor:pointer;font-family:inherit;
-padding:8px 13px;font-size:11px;border-radius:9px;flex-shrink:0}
+padding:8px 13px;font-size:12px;border-radius:12px;flex-shrink:0}
 .reset-btn:active{background:var(--red);color:#fff;border-color:var(--red)}
 .s3-main{flex:1;display:flex;flex-direction:column;overflow:hidden}
 .next-bar{background:var(--surface);
@@ -261,15 +261,15 @@ animation:pulse-border .4s ease-in-out infinite}
 .next-content{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .next-label{font-weight:800;color:var(--text-muted);
 text-transform:uppercase;letter-spacing:1px;flex-shrink:0;
-font-size:9.5px}
+font-size:12px}
 .next-action{font-weight:700;color:var(--text);flex:1;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-font-size:13px}
+font-size:14px}
 .next-bar.urgent .next-action{color:var(--yellow)}
 .next-bar.critical .next-action{color:var(--red)}
 .next-countdown{font-family:'JetBrains Mono',monospace;
 font-weight:700;color:var(--text-dim);flex-shrink:0;
-font-size:21px;font-variant-numeric:tabular-nums}
+font-size:22px;font-variant-numeric:tabular-nums}
 .next-bar.urgent .next-countdown{color:var(--yellow)}
 .next-bar.critical .next-countdown{color:var(--red)}
 .step-area{flex:1;display:flex;flex-direction:column;align-items:center;
@@ -278,22 +278,22 @@ padding:20px 18px}
 
 /* ══ STEP CARDS ══ */
 .step-pour{width:100%;border:3px solid var(--green);
-border-radius:20px;padding:32px 24px;text-align:center;
+border-radius:18px;padding:32px 24px;text-align:center;
 background:linear-gradient(160deg,#154049 0%,var(--green-bg) 70%)}
 .step-type{font-weight:900;text-transform:uppercase;
-font-size:13px;letter-spacing:2.2px;margin-bottom:10px}
+font-size:14px;letter-spacing:2.2px;margin-bottom:10px}
 .step-pour .step-type{color:var(--green)}
 .step-name{font-weight:900;color:var(--text);letter-spacing:-.5px;line-height:1.2;
-font-size:26px;margin-bottom:22px}
+font-size:28px;margin-bottom:22px}
 .step-progress{background:var(--border);overflow:hidden;
-height:9px;border-radius:5px;margin-bottom:14px}
-.step-progress-fill{height:100%;border-radius:4px;
+height:9px;border-radius:6px;margin-bottom:14px}
+.step-progress-fill{height:100%;border-radius:6px;
 background:linear-gradient(90deg,var(--teal-deep),var(--green));
 transition:width .45s var(--ease)}
 /* Acumulado GRANDE (melhoria #3) */
 .step-accum-big{margin-top:8px;
 border:2px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,.4);
-padding:14px 18px;border-radius:13px;background:rgba(0,0,0,.34)}
+padding:14px 18px;border-radius:12px;background:rgba(0,0,0,.34)}
 .accum-label{font-weight:800;color:var(--text-muted);
 text-transform:uppercase;
 font-size:12px;letter-spacing:3.4px;margin-bottom:2px}
@@ -305,7 +305,7 @@ font-variant-numeric:tabular-nums}
 font-weight:700;color:var(--text-muted);margin-top:4px}
 
 .step-wait{width:100%;background:var(--blue-bg);border:3px solid var(--blue);
-border-radius:20px;padding:32px 24px;text-align:center}
+border-radius:18px;padding:32px 24px;text-align:center}
 .step-wait .step-type{color:var(--blue)}
 /* r05: o anel é o conteúdo do passo. O CSS o desenha pela largura da tela
    (--ring) e o número acompanha o anel, a 23% do diâmetro, sempre dentro do
@@ -328,14 +328,14 @@ justify-content:center;font-family:'JetBrains Mono',monospace;font-size:calc(var
 font-weight:700;color:var(--blue);
 font-variant-numeric:tabular-nums}
 .step-drain{width:100%;background:var(--surface);border:3px solid var(--border);
-border-radius:20px;padding:32px 24px;text-align:center}
+border-radius:18px;padding:32px 24px;text-align:center}
 .step-drain .step-type{color:var(--text-dim)}
 /* r05: anel e número no tom do texto; o cinza apagado fazia do anel o item
    menos visível do passo. Neutros: âmbar e vermelho são do tempo, verde é ação. */
 .step-drain .ring-fill,.step-drain .ring-bg{stroke:var(--text)}
 .step-drain .ring-time{color:var(--text)}
 .step-serve{width:100%;background:var(--green-bg);border:3px solid var(--green);
-border-radius:20px;padding:32px 24px;text-align:center}
+border-radius:18px;padding:32px 24px;text-align:center}
 .step-serve .step-type{color:var(--green)}
 .serve-icon{font-size:72px;margin-bottom:20px;animation:float 2s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -348,21 +348,21 @@ z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
 .countdown-num{font-family:'JetBrains Mono',monospace;font-size:160px;
 font-weight:700;color:var(--green);line-height:1;animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(1.3);opacity:0}to{transform:scale(1);opacity:1}}
-.countdown-msg{font-size:20px;font-weight:700;color:var(--text-dim);margin-top:20px}
-.countdown-go{font-size:64px;font-weight:900;color:var(--green);animation:pop .25s ease-out}
+.countdown-msg{font-size:22px;font-weight:700;color:var(--text-dim);margin-top:20px}
+.countdown-go{font-size:72px;font-weight:900;color:var(--green);animation:pop .25s ease-out}
 .finish-overlay{position:fixed;inset:0;background:var(--bg);
 display:flex;flex-direction:column;align-items:center;justify-content:center;
 padding:24px;z-index:100;opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto}
 .finish-overlay::-webkit-scrollbar{display:none}
 .finish-overlay.show{opacity:1;pointer-events:all}
-.finish-icon{font-size:52px;margin-bottom:8px;animation:float 2s ease-in-out infinite}
+.finish-icon{font-size:56px;margin-bottom:8px;animation:float 2s ease-in-out infinite}
 .finish-title{font-weight:900;color:var(--text);margin-bottom:4px;letter-spacing:-1px;
-font-size:32px}
-.finish-time{font-family:'JetBrains Mono',monospace;font-size:30px;
+font-size:36px}
+.finish-time{font-family:'JetBrains Mono',monospace;font-size:28px;
 font-weight:700;color:var(--green);margin-bottom:12px}
 .finish-sub{font-size:14px;color:var(--text-dim);text-align:center;line-height:1.6;margin-bottom:18px}
 .finish-btn{width:100%;max-width:320px;height:64px;
-border:none;border-radius:16px;color:#000;font-size:18px;font-weight:900;
+border:none;border-radius:18px;color:#000;font-size:18px;font-weight:900;
 cursor:pointer;font-family:inherit;
 background:linear-gradient(135deg,var(--green),#86d0d3);
 box-shadow:0 10px 32px rgba(91,184,189,.35)}
@@ -372,12 +372,12 @@ text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
 .finish-rate-label span{font-weight:600;color:var(--text-muted);text-transform:none;letter-spacing:0}
 .rate-grid{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px;
 width:100%;max-width:300px;margin-bottom:14px}
-.rate-colh{font-size:9px;font-weight:800;color:var(--text-muted);text-transform:uppercase;
+.rate-colh{font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;
 letter-spacing:.3px;text-align:center;align-self:end;padding-bottom:4px;line-height:1.1}
-.rate-rowh{font-size:9px;font-weight:800;color:var(--text-muted);text-transform:uppercase;
+.rate-rowh{font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;
 letter-spacing:.3px;align-self:center;text-align:right;padding-right:6px;line-height:1.1}
 .rate-cell{aspect-ratio:1;min-height:46px;background:var(--surface);border:2px solid var(--border);
-border-radius:10px;cursor:pointer;font-family:inherit;transition:transform .1s,border-color .15s,background .15s}
+border-radius:12px;cursor:pointer;font-family:inherit;transition:transform .1s,border-color .15s,background .15s}
 .rate-cell:active{transform:scale(.93)}
 .rate-cell.ideal{border-color:var(--teal-deep);background:#0f3036}
 .rate-cell.sel{border-color:var(--green);background:var(--green);box-shadow:0 0 0 3px rgba(91,184,189,.25)}
@@ -391,32 +391,32 @@ text-align:center;max-height:0;opacity:0;overflow:hidden;transition:max-height .
 .setup-memory{display:none;background:var(--green-bg);border:2px solid var(--green);
 border-radius:12px;padding:12px 14px;margin-bottom:16px;flex-direction:column;gap:3px}
 .setup-memory.show{display:flex}
-.setup-memory .sm-label{font-size:10px;font-weight:800;color:var(--green);
+.setup-memory .sm-label{font-size:12px;font-weight:800;color:var(--green);
 text-transform:uppercase;letter-spacing:1px}
-.setup-memory .sm-tip{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+.setup-memory .sm-tip{font-size:14px;font-weight:600;color:var(--text);line-height:1.4}
 /* v29 · o aviso do silencioso (só no iPhone e no iPad, até o primeiro preparo): o desenho da nota da
    receita, com o azul-gelo do Flash Brew no lugar do terra */
 .silent-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:var(--surface);
-border:2px solid var(--border);border-left:4px solid var(--ice);border-radius:13px;padding:12px 14px;margin-bottom:16px}
+border:2px solid var(--border);border-left:4px solid var(--ice);border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .silent-note[hidden]{display:none}
-.sn-ic{font-size:20px;line-height:1;flex-shrink:0}
+.sn-ic{font-size:22px;line-height:1;flex-shrink:0}
 .sn-body{flex:1 1 12em;min-width:0;display:flex;flex-direction:column;gap:3px}
-.sn-l{font-size:10px;font-weight:800;color:var(--ice);text-transform:uppercase;letter-spacing:1px}
-.sn-t{font-size:13px;font-weight:500;color:var(--text);line-height:1.45}
+.sn-l{font-size:12px;font-weight:800;color:var(--ice);text-transform:uppercase;letter-spacing:1px}
+.sn-t{font-size:14px;font-weight:500;color:var(--text);line-height:1.45}
 .sn-ok{min-height:44px;min-width:44px;padding:0 16px;margin-left:auto;border-radius:12px;cursor:pointer;
-background:transparent;border:1.5px solid var(--ice);color:var(--ice);font-family:inherit;font-size:13px;font-weight:800}
+background:transparent;border:1.5px solid var(--ice);color:var(--ice);font-family:inherit;font-size:14px;font-weight:800}
 .sn-ok:active{background:var(--ice);color:var(--bg)}
 /* nota por despejo (variantes Kasuya) */
 .pour-note{display:block;font-weight:600;color:var(--text-muted);
-font-size:10.5px;margin-top:2px}
+font-size:12px;margin-top:2px}
 /* ══ BOTÃO INSTALAR (PWA) ══ */
 .install-btn{display:inline-flex;align-items:center;gap:7px;margin-top:14px;
 background:var(--green-bg);color:var(--green);border:2px solid var(--green);
-border-radius:12px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:800;
+border-radius:12px;padding:9px 16px;font-family:inherit;font-size:14px;font-weight:800;
 letter-spacing:.3px;cursor:pointer}
 .install-btn:active{background:var(--green);color:var(--bg)}
 .install-btn[hidden]{display:none}
-.install-btn .ib-ic{font-size:15px;line-height:1}
+.install-btn .ib-ic{font-size:16px;line-height:1}
 .flash{position:fixed;inset:0;background:var(--green);opacity:0;pointer-events:none;
 z-index:99;transition:opacity .05s}
 .flash.show{opacity:.15}
@@ -436,8 +436,8 @@ z-index:99;transition:opacity .05s}
 /* ══ HEADER refinado ══ */
 .head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .head-count{flex-shrink:0;text-align:right;font-family:'JetBrains Mono',monospace;
-font-size:11px;font-weight:700;color:var(--text-muted);line-height:1.4;padding-top:4px}
-.head-count b{display:block;font-size:20px;color:var(--green);font-weight:700}
+font-size:12px;font-weight:700;color:var(--text-muted);line-height:1.4;padding-top:4px}
+.head-count b{display:block;font-size:22px;color:var(--green);font-weight:700}
 
 /* ══ BUSCA ══ */
 .search-wrap{position:relative;margin-top:14px}
@@ -448,7 +448,7 @@ border:2px solid var(--border);border-radius:12px;color:var(--text);
 font-family:inherit;font-size:14px;font-weight:600;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
 .search-input::placeholder{color:var(--text-muted);font-weight:500}
 .search-input:focus{outline:none;border-color:var(--green);box-shadow:var(--glow-green)}
-.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--text-muted);cursor:pointer;font-family:inherit;border-radius:8px;line-height:1}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--text-muted);cursor:pointer;font-family:inherit;border-radius:12px;line-height:1}
 .search-clear:active{background:var(--border);color:var(--text)}
 .search-clear[hidden]{display:none}
 
@@ -456,7 +456,7 @@ font-family:inherit;font-size:14px;font-weight:600;transition:border-color .18s 
 .chips{display:flex;gap:7px;overflow-x:auto;margin-top:11px;padding-bottom:2px;
 scrollbar-width:none;-ms-overflow-style:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;border-radius:20px;background:var(--surface);
+.chip{flex-shrink:0;border-radius:18px;background:var(--surface);
 border:1.5px solid var(--border);color:var(--text-dim);font-family:inherit;
 font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
 transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease)}
@@ -467,7 +467,7 @@ transition:background .16s var(--ease),color .16s var(--ease),border-color .16s 
 
 /* ══ LISTA ══ */
 .year-group{margin-bottom:22px}
-.year-header .yh-n{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;
+.year-header .yh-n{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;
 letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);opacity:.75}
 
 /* ══ CARD DE RECEITA ══ */
@@ -476,7 +476,7 @@ background:linear-gradient(155deg,#163840 0%,#0f272c 62%);box-shadow:var(--sh-md
 /* linha de metadados */
 .rc-meta{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:9px;
 padding-left:34px;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap}
-.rc-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;
+.rc-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
 color:var(--text-muted);background:rgba(255,255,255,.035);
 border-radius:6px;padding:3px 7px;white-space:nowrap}
 .rc-tag b{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text-dim)}
@@ -485,24 +485,24 @@ border-radius:6px;padding:3px 7px;white-space:nowrap}
 .extras-group{margin-bottom:26px}
 .extras-header{display:flex;align-items:center;gap:9px;margin-bottom:11px;padding-bottom:8px;
 border-bottom:1px solid var(--border)}
-.extras-header .eh-ic{font-size:15px}
-.extras-header .eh-t{font-size:13px;font-weight:800;letter-spacing:.8px;
+.extras-header .eh-ic{font-size:16px}
+.extras-header .eh-t{font-size:14px;font-weight:800;letter-spacing:.8px;
 text-transform:uppercase;color:var(--terra)}
 .extra-card{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;
-position:relative;cursor:pointer;border-radius:16px;padding:16px;margin-bottom:9px;
+position:relative;cursor:pointer;border-radius:18px;padding:16px;margin-bottom:9px;
 background:linear-gradient(150deg,#2e2418 0%,#15292c 55%,#10292e 100%);
 border:2px solid var(--terra);box-shadow:0 8px 30px rgba(186,116,77,.22);
 transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
 .extra-card:active{transform:scale(.982);box-shadow:0 4px 18px rgba(186,116,77,.3)}
 .ex-badge{position:absolute;top:-9px;right:14px;background:var(--terra);color:#1a0e06;
-font-size:9.5px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:20px;
+font-size:12px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:18px;
 box-shadow:0 3px 12px rgba(186,116,77,.55)}
 .ex-top{display:flex;align-items:center;gap:11px;margin-bottom:9px}
-.ex-flag{font-size:26px;flex-shrink:0}
+.ex-flag{font-size:28px;flex-shrink:0}
 .ex-head{flex:1;min-width:0}
-.ex-title{display:block;font-size:17px;font-weight:900;color:var(--text);letter-spacing:-.4px;line-height:1.2}
-.ex-author{display:block;font-size:11.5px;font-weight:600;color:var(--cream);opacity:.8;margin-top:2px}
-.ex-tagline{display:block;font-size:12.5px;font-weight:500;color:var(--text-dim);
+.ex-title{display:block;font-size:18px;font-weight:900;color:var(--text);letter-spacing:-.4px;line-height:1.2}
+.ex-author{display:block;font-size:12px;font-weight:600;color:var(--cream);opacity:.8;margin-top:2px}
+.ex-tagline{display:block;font-size:12px;font-weight:500;color:var(--text-dim);
 line-height:1.5;margin-bottom:11px}
 .ex-meta{display:flex;gap:7px;flex-wrap:wrap}
 .ex-meta .rc-tag{background:rgba(0,0,0,.28);color:var(--text-dim)}
@@ -523,13 +523,13 @@ box-shadow:0 8px 30px rgba(142,197,236,.2)}
 
 /* ══ LINHA DO GELO (Flash Brew) ══ */
 .ice-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;
-padding:12px 14px;border-radius:13px;background:var(--ice-bg);border:2px solid var(--ice)}
+padding:12px 14px;border-radius:12px;background:var(--ice-bg);border:2px solid var(--ice)}
 .ice-row[hidden]{display:none}
-.ice-ic{font-size:20px;flex-shrink:0}
-.ice-main{font-size:13.5px;font-weight:700;color:var(--text)}
-.ice-main b{font-family:'JetBrains Mono',monospace;font-size:19px;color:var(--ice);margin:0 2px}
-.ice-note{flex-basis:100%;font-size:11px;font-weight:600;color:var(--text-muted);padding-left:29px}
-.stat-sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
+.ice-ic{font-size:22px;flex-shrink:0}
+.ice-main{font-size:14px;font-weight:700;color:var(--text)}
+.ice-main b{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ice);margin:0 2px}
+.ice-note{flex-basis:100%;font-size:12px;font-weight:600;color:var(--text-muted);padding-left:29px}
+.stat-sub{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
 color:var(--text-muted);margin-top:5px}
 .stat-sub[hidden]{display:none}
 /* linha de preparo na tabela de despejos */
@@ -538,9 +538,9 @@ color:var(--text-muted);margin-top:5px}
 
 /* ══ ESTADO VAZIO ══ */
 .empty-state{text-align:center;padding:52px 24px;color:var(--text-muted)}
-.empty-state .es-ic{font-size:42px;opacity:.5;margin-bottom:12px}
-.empty-state .es-t{font-size:15px;font-weight:700;color:var(--text-dim);margin-bottom:5px}
-.empty-state .es-s{font-size:13px;line-height:1.5}
+.empty-state .es-ic{font-size:36px;opacity:.5;margin-bottom:12px}
+.empty-state .es-t{font-size:16px;font-weight:700;color:var(--text-dim);margin-bottom:5px}
+.empty-state .es-s{font-size:14px;line-height:1.5}
 
 /* ══ VARIANTES ══ */
 .var-card:active{transform:scale(.982);box-shadow:var(--sh-md)}
@@ -551,76 +551,76 @@ color:var(--text-muted);margin-top:5px}
 overflow-x:auto;justify-content:flex-start;padding:2px;
 scrollbar-width:none;-ms-overflow-style:none}
 .dose-presets::-webkit-scrollbar{display:none}
-.dose-preset{flex:1 0 auto;border-radius:20px;background:var(--bg);
+.dose-preset{flex:1 0 auto;border-radius:18px;background:var(--bg);
 border:1.5px solid var(--border);color:var(--text-dim);font-family:'JetBrains Mono',monospace;
 font-size:12px;font-weight:700;cursor:pointer;transition:all .15s var(--ease)}
 .dose-preset:active{transform:scale(.94)}
 .dose-preset.on{background:var(--green-bg);border-color:var(--green);color:var(--green)}
 /* resumo água + tempo */
 .setup-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.stat-box{background:var(--bg);border:1.5px solid var(--border);border-radius:13px;
+.stat-box{background:var(--bg);border:1.5px solid var(--border);border-radius:12px;
 padding:13px 10px;text-align:center}
 
-.stat-label{font-size:9.5px;font-weight:800;color:var(--text-muted);
+.stat-label{font-size:12px;font-weight:800;color:var(--text-muted);
 text-transform:uppercase;letter-spacing:1.1px;margin-bottom:5px}
-.stat-val{font-family:'JetBrains Mono',monospace;font-size:29px;font-weight:700;
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;
 color:var(--text);line-height:1}
 
-.stat-unit{font-size:11px;font-weight:700;color:var(--text-muted);margin-left:2px}
+.stat-unit{font-size:12px;font-weight:700;color:var(--text-muted);margin-left:2px}
 
 /* ══ NOTA DA RECEITA ══ */
 .recipe-note{background:var(--surface);border:2px solid var(--border);
-border-left:4px solid var(--terra);border-radius:13px;padding:14px 16px;margin-bottom:18px}
-.rn-label{display:block;font-size:9.5px;font-weight:800;color:var(--terra);
+border-left:4px solid var(--terra);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.rn-label{display:block;font-size:12px;font-weight:800;color:var(--terra);
 text-transform:uppercase;letter-spacing:1.1px;margin-bottom:6px}
-.rn-text{display:block;font-size:13px;font-weight:500;color:var(--text-dim);line-height:1.55}
+.rn-text{display:block;font-size:14px;font-weight:500;color:var(--text-dim);line-height:1.55}
 
 /* ══ TIMELINE DE DESPEJOS ══ */
-.pours-title .pt-n{font-family:'JetBrains Mono',monospace;font-size:11px;
+.pours-title .pt-n{font-family:'JetBrains Mono',monospace;font-size:12px;
 color:var(--text-muted);text-transform:none;letter-spacing:0}
-.timeline{display:flex;gap:2px;height:34px;border-radius:9px;overflow:hidden;
+.timeline{display:flex;gap:2px;height:34px;border-radius:12px;overflow:hidden;
 background:var(--bg);margin-bottom:6px;border:1px solid var(--border)}
 .tl-seg{position:relative;display:flex;align-items:center;justify-content:center;
-font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:#04181b;
+font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#04181b;
 background:var(--green);min-width:3px;overflow:hidden;
 transition:opacity .2s var(--ease)}
 .tl-seg:nth-child(even){background:#4aa9ae}
 .tl-seg.tl-drain{background:var(--border);color:var(--text-muted)}
 .tl-axis{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;
-font-size:9.5px;font-weight:700;color:var(--text-muted);margin-bottom:16px}
+font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:16px}
 
 /* ══ TABELA DE DESPEJOS ══ */
 .pour-time{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
 color:var(--green);background:var(--green-bg);border-radius:6px;
 padding:3px 0;text-align:center}
 .pour-time.drain{background:rgba(255,255,255,.04)}
-.pour-acc{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;
+.pour-acc{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;
 font-weight:600;color:var(--text-muted);margin-top:2px}
 
 /* ══ TELA DE PREPARO ══ */
-.pdot{flex:1;width:auto;height:5px;min-width:3px;border-radius:3px;
+.pdot{flex:1;width:auto;height:5px;min-width:3px;border-radius:6px;
 background:var(--border);transition:background .28s var(--ease),transform .28s var(--ease)}
 .pdot.active{width:auto;height:5px;background:var(--green);transform:scaleY(2.4);
 box-shadow:0 0 10px rgba(91,184,189,.6)}
 .pdot.done{background:var(--teal-deep)}
 
 
-.step-pour,.step-wait,.step-drain,.step-serve{border-radius:22px;padding:26px 20px;
+.step-pour,.step-wait,.step-drain,.step-serve{border-radius:18px;padding:26px 20px;
 box-shadow:var(--sh-lg);animation:stepIn .3s var(--ease) both}
 @keyframes stepIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.step-sub{font-size:12.5px;font-weight:600;color:var(--text-muted);
+.step-sub{font-size:12px;font-weight:600;color:var(--text-muted);
 margin:-16px 0 20px;line-height:1.45}
 
 /* ══ TELAS ESTREITAS (≤380px) ══ */
 @media (max-width:380px){
-.dose-btn{width:54px;height:54px;font-size:26px}
+.dose-btn{width:54px;height:54px;font-size:28px}
 .dose-value{font-size:56px;min-width:92px}
-.dose-unit{font-size:13px}
-.s2-title{font-size:15px}
-.s1-title{font-size:24px}
-.stat-val{font-size:26px}
+.dose-unit{font-size:14px}
+.s2-title{font-size:16px}
+.s1-title{font-size:22px}
+.stat-val{font-size:28px}
 .pour-row{grid-template-columns:44px 1fr 40px 60px;gap:7px}
-.pour-name{font-size:13px}
+.pour-name{font-size:14px}
 }
 
 /* ══ TELAS LARGAS / TABLET ══ */
@@ -670,11 +670,11 @@ padding-left:max(20px,calc(50% - 310px));padding-right:max(20px,calc(50% - 310px
 padding:12px 18px calc(14px + env(safe-area-inset-bottom));
 border-top:1px solid var(--border);background:linear-gradient(0deg,rgba(15,39,44,.6),transparent)}
 .brew-btn{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:9px;
-border-radius:14px;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.2px;
+border-radius:12px;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.2px;
 cursor:pointer;border:2px solid var(--border);background:var(--surface);color:var(--text);
 transition:background .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease),color .15s var(--ease)}
 .brew-btn:active{transform:scale(.97)}
-.brew-btn .bb-ic{font-size:17px;line-height:1}
+.brew-btn .bb-ic{font-size:18px;line-height:1}
 
 
 .bb-reset{flex:0 0 34%;color:var(--text-dim)}
@@ -699,8 +699,8 @@ box-shadow:0 6px 24px rgba(91,184,189,.35)}
 .brew-actions{position:relative;z-index:2}
 .paused-badge{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
 z-index:3;display:flex;align-items:center;gap:7px;
-padding:9px 18px;border-radius:22px;background:var(--yellow);color:#1a1200;
-font-size:13px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;
+padding:9px 18px;border-radius:18px;background:var(--yellow);color:#1a1200;
+font-size:14px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;
 box-shadow:0 6px 24px rgba(240,180,41,.4);animation:pulseBadge 1.6s ease-in-out infinite}
 .paused-badge[hidden]{display:none}
 @keyframes pulseBadge{0%,100%{opacity:1}50%{opacity:.62}}
@@ -719,20 +719,20 @@ box-shadow:0 6px 24px rgba(240,180,41,.4);animation:pulseBadge 1.6s ease-in-out 
 .ratio-label{font-size:12px;font-weight:700;color:var(--text-dim);
 text-transform:uppercase;letter-spacing:1px}
 .ratio-reset{min-height:34px;padding:0 12px;border-radius:18px;cursor:pointer;font-family:inherit;
-font-size:11px;font-weight:700;color:var(--terra-text);background:transparent;border:1.5px solid var(--terra-text)}
+font-size:12px;font-weight:700;color:var(--terra-text);background:transparent;border:1.5px solid var(--terra-text)}
 .ratio-reset b{font-family:'JetBrains Mono',monospace;font-weight:700}
 .ratio-reset:active{background:var(--terra-text);color:#1a0e06}
 .ratio-reset[hidden]{display:none}
 .ratio-control{display:flex;align-items:center;justify-content:center;gap:16px}
-.ratio-btn{width:48px;height:48px;flex-shrink:0;border-radius:14px;cursor:pointer;font-family:inherit;
+.ratio-btn{width:48px;height:48px;flex-shrink:0;border-radius:12px;cursor:pointer;font-family:inherit;
 background:var(--bg);border:2px solid var(--green);color:var(--green);
-font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;
+font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;
 transition:background .14s var(--ease),color .14s var(--ease),transform .14s var(--ease)}
 .ratio-btn:active{background:var(--green);color:var(--bg);transform:scale(.92)}
-.ratio-val{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;
+.ratio-val{font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;
 color:var(--text);min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
 .ratio-val.custom{color:var(--terra-text)}
-.ratio-hint{margin-top:9px;text-align:center;font-size:10.5px;font-weight:600;color:var(--text-muted)}
+.ratio-hint{margin-top:9px;text-align:center;font-size:12px;font-weight:600;color:var(--text-muted)}
 
 /* ══════════════════════════════════════════════════════════
    MEDIA QUERIES DE ALTURA — ficam no FIM de propósito: precisam vencer
@@ -744,18 +744,18 @@ color:var(--text);min-width:118px;text-align:center;font-variant-numeric:tabular
    transbordava a área útil em iPhone SE e em paisagem. */
 @media (max-height:700px){
 .s3-top{padding:11px 16px}
-.timer-clock{font-size:25px}
+.timer-clock{font-size:28px}
 .next-bar{padding:9px 16px}
-.next-countdown{font-size:19px}
+.next-countdown{font-size:18px}
 .step-area{padding:12px 16px}
 .step-pour,.step-wait,.step-drain,.step-serve{padding:18px 16px;border-radius:18px}
-.step-type{font-size:11px;letter-spacing:1.8px;margin-bottom:7px}
-.step-name{font-size:21px;margin-bottom:14px}
-.step-sub{font-size:11.5px;margin:-10px 0 13px}
+.step-type{font-size:12px;letter-spacing:1.8px;margin-bottom:7px}
+.step-name{font-size:22px;margin-bottom:14px}
+.step-sub{font-size:12px;margin:-10px 0 13px}
 .step-progress{height:7px;margin-bottom:11px}
-.accum-label{font-size:10px;letter-spacing:2.4px}
+.accum-label{font-size:12px;letter-spacing:2.4px}
 .countdown-ring{margin-bottom:14px}
-.serve-icon{font-size:50px;margin-bottom:14px}
+.serve-icon{font-size:56px;margin-bottom:14px}
 .brew-actions{padding:9px 16px calc(10px + env(safe-area-inset-bottom))}
 .brew-btn{min-height:48px;font-size:14px}
 .paused-badge{bottom:6px;padding:7px 15px;font-size:12px}
@@ -766,18 +766,18 @@ color:var(--text);min-width:118px;text-align:center;font-variant-numeric:tabular
    acontece — e a 390px de altura o card não cabia de jeito nenhum. */
 @media (orientation:landscape) and (max-height:520px){
 .s3-top{padding:7px 14px}
-.timer-clock{font-size:21px}
+.timer-clock{font-size:22px}
 .next-bar{padding:6px 14px}
-.next-label{font-size:9px}
-.next-action{font-size:11.5px}
+.next-label{font-size:12px}
+.next-action{font-size:12px}
 .next-countdown{font-size:16px}
 .step-area{padding:6px 14px}
-.step-pour,.step-wait,.step-drain,.step-serve{padding:11px 16px;border-width:2px;border-radius:14px}
-.step-type{font-size:9.5px;letter-spacing:1.4px;margin-bottom:3px}
-.step-name{font-size:17px;margin-bottom:7px}
-.step-sub{font-size:10.5px;margin:-5px 0 7px}
+.step-pour,.step-wait,.step-drain,.step-serve{padding:11px 16px;border-width:2px;border-radius:12px}
+.step-type{font-size:12px;letter-spacing:1.4px;margin-bottom:3px}
+.step-name{font-size:18px;margin-bottom:7px}
+.step-sub{font-size:12px;margin:-5px 0 7px}
 .step-progress{height:6px;margin-bottom:8px}
-.accum-label{font-size:9px;letter-spacing:2px;margin-bottom:0}
+.accum-label{font-size:12px;letter-spacing:2px;margin-bottom:0}
 /* r05: espera e drenagem em duas colunas, como o card de despejo — o que fazer
    à esquerda, o anel à direita, medido pela altura. Em uma coluna o card não
    cabia em 568×320. As linhas 1fr centram o texto na altura do anel. */
@@ -787,12 +787,12 @@ grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;align-items:center}
 .step-wait>.step-name,.step-drain>.step-name{grid-column:1;grid-row:3}
 .step-wait>.step-sub{grid-column:1;grid-row:4}
 .countdown-ring{--ring:clamp(96px,48vh,200px);grid-column:2;grid-row:1/-1;margin:0}
-.serve-icon{font-size:34px;margin-bottom:8px}
+.serve-icon{font-size:36px;margin-bottom:8px}
 .brew-actions{padding:7px 14px calc(8px + env(safe-area-inset-bottom))}
-.brew-btn{min-height:44px;font-size:13px}
+.brew-btn{min-height:44px;font-size:14px}
 /* em paisagem o badge sai do rodapé: ali ele cobria o volume acumulado */
 .paused-badge{top:6px;bottom:auto;left:auto;right:12px;transform:none;
-padding:5px 12px;font-size:11px;letter-spacing:1px}
+padding:5px 12px;font-size:12px;letter-spacing:1px}
 }
 
 
@@ -804,7 +804,7 @@ border-top:1px solid var(--border)}
    filho centrado — o interruptor não precisa parecer maior para ser tocável */
 .tscale-sw{flex-shrink:0;width:52px;min-height:44px;display:flex;align-items:center;
 justify-content:center;background:none;border:none;padding:0;cursor:pointer;font-family:inherit}
-.ts-track{display:block;position:relative;width:52px;height:31px;border-radius:16px;
+.ts-track{display:block;position:relative;width:52px;height:31px;border-radius:18px;
 background:var(--bg);border:2px solid var(--border);
 transition:background .18s var(--ease),border-color .18s var(--ease)}
 .ts-knob{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;
@@ -812,17 +812,17 @@ background:var(--text-muted);transition:transform .18s var(--ease),background .1
 .tscale-sw[aria-checked="true"] .ts-track{background:var(--green-bg);border-color:var(--green)}
 .tscale-sw[aria-checked="true"] .ts-knob{transform:translateX(21px);background:var(--green)}
 .ts-body{display:flex;flex-direction:column;gap:3px;min-width:0}
-.ts-label{font-size:13px;font-weight:700;color:var(--text)}
-.ts-detail{font-size:11.5px;font-weight:600;color:var(--text-dim);line-height:1.45}
+.ts-label{font-size:14px;font-weight:700;color:var(--text)}
+.ts-detail{font-size:12px;font-weight:600;color:var(--text-dim);line-height:1.45}
 .ts-detail b{font-family:'JetBrains Mono',monospace;color:var(--green)}
 
 /* ══ AVISO DE CARGA (dose alta para o dripper) ══ */
 .brew-warn{display:flex;align-items:flex-start;gap:11px;margin-bottom:18px;
-padding:13px 15px;border-radius:13px;background:var(--yellow-bg);
+padding:13px 15px;border-radius:12px;background:var(--yellow-bg);
 border:2px solid var(--yellow);border-left-width:4px}
 .brew-warn[hidden]{display:none}
-.bw-ic{font-size:17px;line-height:1.3;flex-shrink:0;color:var(--yellow)}
-.bw-text{font-size:12.5px;font-weight:600;color:var(--text-dim);line-height:1.5}
+.bw-ic{font-size:18px;line-height:1.3;flex-shrink:0;color:var(--yellow)}
+.bw-text{font-size:12px;font-weight:600;color:var(--text-dim);line-height:1.5}
 .bw-text b{color:var(--yellow);font-weight:800}
 
 /* ═══════════════════════════════════════════════════════════
@@ -836,7 +836,7 @@ border:2px solid var(--yellow);border-left-width:4px}
 .clock-block{display:flex;flex-direction:column;gap:2px;flex-shrink:0;min-width:0;
 transition:opacity .2s var(--ease)}
 .timer-clock{transition:color .3s var(--ease),text-shadow .3s var(--ease)}
-.timer-meta{font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-dim);
+.timer-meta{font-size:12px;font-weight:700;letter-spacing:.2px;color:var(--text-dim);
 white-space:nowrap;font-variant-numeric:tabular-nums;transition:color .3s var(--ease)}
 
 /* ── estado OK: mantém a aparência atual ── */
@@ -864,7 +864,7 @@ text-shadow:0 0 22px rgba(223,111,84,.45);animation:riskPulse 2s ease-in-out inf
 
 /* ── barra de água em dois tons ── */
 .step-progress{position:relative}
-.step-progress-add{position:absolute;inset:0;height:100%;border-radius:5px;
+.step-progress-add{position:absolute;inset:0;height:100%;border-radius:6px;
 background:var(--teal-deep);opacity:.55;transition:width .45s var(--ease)}
 .step-progress-fill{position:relative;z-index:1}
 
@@ -873,7 +873,7 @@ background:var(--teal-deep);opacity:.55;transition:width .45s var(--ease)}
 padding:10px 18px;background:var(--yellow-bg);border-bottom:2px solid var(--yellow);
 font-size:12px;font-weight:700;color:var(--yellow);line-height:1.4}
 .gap-notice[hidden]{display:none}
-.gap-notice::after{content:'✕';margin-left:auto;opacity:.6;font-size:13px;flex-shrink:0}
+.gap-notice::after{content:'✕';margin-left:auto;opacity:.6;font-size:14px;flex-shrink:0}
 
 /* preset que marca a dose de projeto da receita */
 .dose-preset.is-design{border-style:dashed}
@@ -886,23 +886,23 @@ font-size:12px;font-weight:700;color:var(--yellow);line-height:1.4}
 
 .bb-done{border-color:var(--green)!important;color:#04181b!important;
 background:var(--green)!important;box-shadow:0 6px 24px rgba(91,184,189,.35)}
-.fin-cmp{display:inline-block;margin-top:9px;padding:4px 12px;border-radius:14px;
-font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
+.fin-cmp{display:inline-block;margin-top:9px;padding:4px 12px;border-radius:12px;
+font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
 background:rgba(255,255,255,.06);color:var(--text-dim)}
 .fin-cmp[data-tstate="draining"]{background:rgba(250,217,184,.1);color:var(--cream)}
 .fin-cmp[data-tstate="over"]{background:var(--yellow-bg);color:var(--yellow)}
 .fin-cmp[data-tstate="risk"]{background:var(--red-bg);color:var(--red)}
-.fin-auto{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:var(--yellow)}
+.fin-auto{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:var(--yellow)}
 
 #time-box[data-tstate="over"]{border-color:var(--yellow);background:var(--yellow-bg)}
 #time-box[data-tstate="over"] .stat-val{color:var(--yellow)}
 #time-box[data-tstate="risk"]{border-color:var(--red);background:var(--red-bg)}
 #time-box[data-tstate="risk"] .stat-val{color:var(--red)}
 
-@media (max-height:700px){.timer-meta{font-size:10px}}
+@media (max-height:700px){.timer-meta{font-size:12px}}
 @media (orientation:landscape) and (max-height:520px){
-.timer-meta{font-size:9.5px}
-.gap-notice{padding:6px 14px;font-size:11px}
+.timer-meta{font-size:12px}
+.gap-notice{padding:6px 14px;font-size:12px}
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -950,8 +950,8 @@ line-height:1.35;margin-bottom:3px}
 .brew-warn.lv-risk .bw-act{color:var(--red)}
 /* --text-dim, não --text-muted: sobre o fundo vermelho do aviso o muted
    rende 4,38:1, abaixo do mínimo AA para texto de 11,5px */
-.bw-why{display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);line-height:1.5}
-@media (max-width:380px){.bw-act{font-size:13px}.bw-why{font-size:11px}}
+.bw-why{display:block;font-size:12px;font-weight:600;color:var(--text-dim);line-height:1.5}
+@media (max-width:380px){.bw-act{font-size:14px}.bw-why{font-size:12px}}
 
 /* ═══════════════════════════════════════════════════════════
    v6 · CONSTRUTOR DE RECEITAS ("Minhas receitas")
@@ -987,7 +987,7 @@ line-height:1.35;margin-bottom:3px}
 .extras-header.is-mine .eh-t{color:var(--text-dim)}
 .recipe-card.mine{border-left:4px solid var(--teal-deep)}
 .create-card{display:flex;align-items:center;gap:13px;width:100%;min-height:64px;text-align:left;
-padding:12px 15px;margin-bottom:9px;border-radius:14px;cursor:pointer;font-family:inherit;color:inherit;
+padding:12px 15px;margin-bottom:9px;border-radius:12px;cursor:pointer;font-family:inherit;color:inherit;
 background:transparent;border:2px dashed rgba(91,184,189,.55);
 transition:transform .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease)}
 .create-card:active{transform:scale(.982);background:var(--green-bg);border-color:var(--green)}
@@ -995,11 +995,11 @@ transition:transform .16s var(--ease),background .16s var(--ease),border-color .
 justify-content:center;background:var(--green-bg);border:2px solid var(--green);color:var(--green);
 font-size:22px;font-weight:700;line-height:1}
 .cc-body{display:flex;flex-direction:column;gap:2px;min-width:0}
-.cc-t{font-size:15px;font-weight:800;color:var(--green);letter-spacing:-.2px}
-.cc-s{font-size:11.5px;font-weight:600;color:var(--text-dim);line-height:1.4}
+.cc-t{font-size:16px;font-weight:800;color:var(--green);letter-spacing:-.2px}
+.cc-s{font-size:12px;font-weight:600;color:var(--text-dim);line-height:1.4}
 
 /* ── setup: editar a receita do usuário ── */
-.nav-edit{font-size:19px}
+.nav-edit{font-size:18px}
 .nav-edit[hidden]{display:none}
 /* Nome sem espaços ("Etiopia_Guji_Natural_V60…") empurrava o ✎ para fora da
    tela — e ele é o único caminho para editar ou excluir. Título encolhe e quebra
@@ -1012,14 +1012,14 @@ font-size:22px;font-weight:700;line-height:1}
 #s-builder .s2-body{padding-top:16px}
 .bld-sum{flex-shrink:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
 padding:10px 20px 11px;border-bottom:1px solid var(--border)}
-.bs-cell{position:relative;background:var(--bg);border:1.5px solid var(--border);border-radius:11px;
+.bs-cell{position:relative;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;
 padding:7px 3px 8px;text-align:center;min-width:0;
 transition:border-color .2s var(--ease),background .2s var(--ease)}
-.bs-l{display:block;font-size:9px;font-weight:800;color:var(--text-dim);text-transform:uppercase;
+.bs-l{display:block;font-size:12px;font-weight:800;color:var(--text-dim);text-transform:uppercase;
 letter-spacing:.8px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bs-v{display:block;font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;
+.bs-v{display:block;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;
 color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.15}
-.bs-v small{font-size:10px;font-weight:700;color:var(--text-dim);margin-left:2px}
+.bs-v small{font-size:12px;font-weight:700;color:var(--text-dim);margin-left:2px}
 /* tempo do plano: mesma régua e mesmas cores do #time-box do setup */
 #bs-time-cell[data-tstate="over"]{border-color:var(--yellow);background:var(--yellow-bg)}
 #bs-time-cell[data-tstate="over"] .bs-v{color:var(--yellow)}
@@ -1033,11 +1033,11 @@ color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;line-heig
 #bs-time-cell[data-tstate="over"]::after,#bs-time-cell[data-tstate="risk"]::after,
 #bs-ratio-cell[data-bad="1"]::after{content:'!';position:absolute;top:-7px;right:-5px;
 width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-font-family:'Inter',sans-serif;font-size:11px;font-weight:900;line-height:1;
+font-family:'Inter',sans-serif;font-size:12px;font-weight:900;line-height:1;
 box-shadow:0 0 0 2px var(--bg)}
 #bs-time-cell[data-tstate="over"]::after{background:var(--yellow);color:#1a1200}
 #bs-time-cell[data-tstate="risk"]::after,#bs-ratio-cell[data-bad="1"]::after{background:var(--red);color:#1a0e06}
-.bld-msg{flex-shrink:0;padding:9px 20px;font-size:12.5px;font-weight:700;line-height:1.45;
+.bld-msg{flex-shrink:0;padding:9px 20px;font-size:12px;font-weight:700;line-height:1.45;
 color:var(--red);background:var(--red-bg);border-bottom:2px solid var(--red)}
 .bld-msg[hidden]{display:none}
 .bld-msg.pulse{animation:bldPulse .45s var(--ease) 2}
@@ -1047,7 +1047,7 @@ color:var(--red);background:var(--red-bg);border-bottom:2px solid var(--red)}
 .bld-card{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:2px solid var(--border);
 border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--sh-sm)}
 .bld-card .pours-title{margin-bottom:12px}
-.fld-l{display:block;font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;
+.fld-l{display:block;font-size:12px;font-weight:800;color:var(--text-dim);text-transform:uppercase;
 letter-spacing:.9px;margin:0 0 6px}
 /* unidade e "(opcional)": caixa própria — "ml", "°C" e "s" não viram maiúsculas */
 .fld-l .fld-u{font-weight:700;text-transform:none;letter-spacing:0;white-space:nowrap}
@@ -1103,9 +1103,9 @@ font-variant-numeric:tabular-nums}
 .bp-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .bp-l{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.2px;
 white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-acc{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:var(--text-dim)}
-.bp-rm{flex:0 0 44px;width:44px;height:44px;margin-right:-10px;border:none;border-radius:11px;
-background:transparent;color:var(--text-dim);font-family:inherit;font-size:17px;cursor:pointer;
+.bp-acc{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--text-dim)}
+.bp-rm{flex:0 0 44px;width:44px;height:44px;margin-right:-10px;border:none;border-radius:12px;
+background:transparent;color:var(--text-dim);font-family:inherit;font-size:18px;cursor:pointer;
 display:flex;align-items:center;justify-content:center}
 .bp-rm:active{background:var(--red);color:#1a0e06}
 .bp-rm[aria-disabled="true"]{opacity:.3;cursor:default}
@@ -1114,21 +1114,21 @@ display:flex;align-items:center;justify-content:center}
 .bld-serve{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 0 0;
 border-top:1px solid var(--border)}
 .bld-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;
-margin:4px 0 14px;border-radius:13px;border:2px dashed rgba(91,184,189,.55);background:transparent;
+margin:4px 0 14px;border-radius:12px;border:2px dashed rgba(91,184,189,.55);background:transparent;
 color:var(--green);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;
 transition:background .15s var(--ease)}
 .bld-add:active{background:var(--green-bg)}
 .bld-add[aria-disabled="true"]{border-color:var(--border);color:var(--text-dim);cursor:default}
 .bld-add[aria-disabled="true"]:active{background:transparent}
 .bld-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;
-padding:6px 6px 6px 14px;border-radius:14px;border:1.5px dashed var(--border);
-font-size:13px;font-weight:700;color:var(--text-dim)}
-.bld-undo-btn{flex-shrink:0;min-height:44px;padding:0 14px;border-radius:11px;cursor:pointer;
-font-family:inherit;font-size:13px;font-weight:800;color:var(--green);background:transparent;
+padding:6px 6px 6px 14px;border-radius:12px;border:1.5px dashed var(--border);
+font-size:14px;font-weight:700;color:var(--text-dim)}
+.bld-undo-btn{flex-shrink:0;min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;
+font-family:inherit;font-size:14px;font-weight:800;color:var(--green);background:transparent;
 border:1.5px solid var(--green)}
 .bld-undo-btn:active{background:var(--green);color:var(--bg)}
 .bld-del{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;
-border-radius:13px;border:2px solid var(--border);background:transparent;
+border-radius:12px;border:2px solid var(--border);background:transparent;
 color:var(--text-dim);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .bld-del:active{background:var(--red);border-color:var(--red);color:#1a0e06}
 .bld-del[hidden]{display:none}
@@ -1168,8 +1168,8 @@ border:2px solid var(--border)}
 .pour-head .step-name{margin-bottom:6px}
 .pour-head .step-sub{margin:0 0 4px}
 .temp-chip{display:flex;align-items:center;gap:.36em;width:-moz-fit-content;width:fit-content;max-width:100%;
-font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;
-padding:7px 13px;border-radius:999px;color:var(--text-dim);
+font-size:14px;font-weight:700;line-height:1;white-space:nowrap;
+padding:7px 13px;border-radius:18px;color:var(--text-dim);
 background:rgba(0,0,0,.34);border:1px solid rgba(247,239,230,.1)}
 .tc-val{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .temp-chip.changed{color:#14100c;background:var(--text);border-color:var(--text);
@@ -1186,10 +1186,10 @@ font-size:calc(var(--accum-fs)*var(--accum-k,1));line-height:.92;margin-top:4px}
 .accum-val{font-size:1em;letter-spacing:-.025em}
 .accum-unit{font-size:.3em;margin-left:.16em}
 .step-accum-big .step-progress{margin:13px 0 11px}
-.accum-add{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;
+.accum-add{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;
 color:var(--text-dim);font-variant-numeric:tabular-nums}
 .accum-add b{color:var(--text);font-weight:800}
-.step-pour .accum-total{color:var(--text-dim);font-size:13px;margin-top:4px}
+.step-pour .accum-total{color:var(--text-dim);font-size:14px;margin-top:4px}
 
 /* barra "A seguir": o alvo da balança nunca some por reticências — quem
    encolhe é o nome do despejo. A troca de temperatura ganha uma linha própria. */
@@ -1210,7 +1210,7 @@ column-gap:12px;row-gap:7px;align-items:center}
    (13px): quando a faixa tem menos de 20 vezes essa fonte (fonte do sistema de ~130 % em diante, ou o
    zoom), o rótulo e o relógio ficam em cima e o texto desce inteiro, quebrando onde precisar. Abaixo
    disso, a regra da r04 continua: o alvo da balança nunca some, e quem encolhe é o nome. */
-.next-bar{container-type:inline-size;font-size:13px}
+.next-bar{container-type:inline-size;font-size:14px}
 @container (max-width:20em){
 .next-content,.next-content.has-temp{display:flex;flex-wrap:wrap;row-gap:4px}
 .next-content .next-action{order:3;flex:1 1 100%;white-space:normal;overflow:visible}
@@ -1234,12 +1234,12 @@ column-gap:12px;row-gap:7px;align-items:center}
 @media (max-height:700px){
 .pour-head .step-name{margin-bottom:4px}
 .pour-head .step-sub{margin:0 0 3px}
-.temp-chip{font-size:12.5px;padding:6px 11px}
-.temp-chip.changed{font-size:13px}
+.temp-chip{font-size:12px;padding:6px 11px}
+.temp-chip.changed{font-size:14px}
 .pour-head .temp-chip{margin:6px auto 12px}
 .step-pour .step-accum-big{padding:11px 14px 10px}
 .step-accum-big .step-progress{margin:10px 0 9px}
-.accum-add{font-size:13.5px}
+.accum-add{font-size:14px}
 .step-pour .accum-total{font-size:12px;margin-top:3px}
 }
 /* paisagem baixa: duas colunas — o que fazer à esquerda, a balança à direita.
@@ -1249,15 +1249,15 @@ column-gap:12px;row-gap:7px;align-items:center}
 grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:center}
 .pour-head .step-name{margin-bottom:3px}
 .pour-head .step-sub{margin:0 0 2px}
-.temp-chip{font-size:11px;padding:5px 10px}
+.temp-chip{font-size:12px;padding:5px 10px}
 .temp-chip.changed{font-size:12px}
 .pour-head .temp-chip{margin:5px auto 0}
 .step-pour .step-accum-big{padding:7px 12px}
 .accum-row{margin-top:1px}
 .step-accum-big .step-progress{margin:7px 0 6px}
-.accum-add{font-size:11.5px}
-.step-pour .accum-total{font-size:10.5px;margin-top:1px}
-.temp-chip.changed.next-temp{font-size:11px;padding:4px 9px}
+.accum-add{font-size:12px}
+.step-pour .accum-total{font-size:12px;margin-top:1px}
+.temp-chip.changed.next-temp{font-size:12px;padding:4px 9px}
 }
 
 /* ═══ v7 · CÓPIA DE RECEITA ("Criar minha versão") ═══
@@ -1266,8 +1266,8 @@ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:
 .create-card[hidden]{display:none}
 .pours-section .create-card{margin:16px 0 0}
 @media (max-width:380px){
-.bs-l{font-size:8.5px;letter-spacing:.3px}
-.bs-v{font-size:15px}
+.bs-l{font-size:12px;letter-spacing:.3px}
+.bs-v{font-size:16px}
 .bld-card{padding:15px}
 }
 /* 320px: "PROPORÇÃO" só cabe inteira sem espaçamento entre letras */
@@ -1295,9 +1295,9 @@ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:
 .s1-top{position:relative}
 .hist-btn{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,calc(50% - 310px));
 display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-min-width:44px;height:44px;padding:0 6px;border-radius:13px;border:1.5px solid var(--border);
+min-width:44px;height:44px;padding:0 6px;border-radius:12px;border:1.5px solid var(--border);
 background:var(--surface);color:var(--text);font-family:'JetBrains Mono',monospace;
-font-size:11px;font-weight:700;line-height:1;cursor:pointer;
+font-size:12px;font-weight:700;line-height:1;cursor:pointer;
 transition:background .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
 .hist-btn:active{transform:scale(.94);border-color:var(--green)}
 .hist-btn[hidden]{display:none}
@@ -1306,27 +1306,27 @@ transition:background .15s var(--ease),border-color .15s var(--ease),transform .
    lista, que rola. */
 .hist-bar{flex-shrink:0;padding:10px max(20px,calc(50% - 310px)) 11px;border-bottom:1px solid var(--border)}
 .hist-bar .chips{margin-top:0}
-.hist-sum{margin-top:9px;min-height:18px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text-dim)}
+.hist-sum{margin-top:9px;min-height:18px;font-size:12px;font-weight:600;line-height:1.45;color:var(--text-dim)}
 #s-history .s2-body{padding-top:16px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .hist-day{margin-bottom:20px}
 /* a contagem do dia herdaria 75% de opacidade do cabeçalho de ano: 3,2:1 */
 .hist-day .yh-n{opacity:1;color:var(--text-dim)}
 #hist-del{margin-top:4px}
 /* Cartão: mesma pele do cartão de receita, mas não é botão — não reage ao toque. */
-.hist-card{border-radius:14px;padding:13px 15px;margin-bottom:9px;border:2px solid var(--border);
+.hist-card{border-radius:12px;padding:13px 15px;margin-bottom:9px;border:2px solid var(--border);
 background:linear-gradient(155deg,var(--surface-2) 0%,var(--surface) 62%);box-shadow:var(--sh-sm)}
 .hc-top{display:flex;align-items:baseline;gap:9px}
 .hc-ic{flex-shrink:0;font-size:16px;line-height:1.2}
-.hc-name{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:-.3px;color:var(--text);overflow-wrap:anywhere}
+.hc-name{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.3px;color:var(--text);overflow-wrap:anywhere}
 .hc-hour{flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--text-dim)}
 .hc-time{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:7px}
-.hc-real{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;line-height:1.1;
+.hc-real{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;line-height:1.1;
 color:var(--text);font-variant-numeric:tabular-nums}
 .hc-time .fin-cmp{margin-top:0}
 .hc-meta{margin-top:8px;font-size:12px;font-weight:600;line-height:1.45;color:var(--text-dim);overflow-wrap:anywhere}
-.hc-auto{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--text-dim)}
+.hc-auto{margin-top:4px;font-size:12px;font-weight:700;color:var(--text-dim)}
 .hc-tip{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);
-font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text)}
+font-size:12px;font-weight:600;line-height:1.45;color:var(--text)}
 .hc-tip.none{font-weight:500;color:var(--text-dim)}
 /* dica de duas partes (acidez · força): um conselho por linha */
 .hc-part{display:block}
@@ -1343,7 +1343,7 @@ font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text)}
    drenagem. Tudo fechado por padrão: só aparece o que foi preenchido. */
 .bp-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}
 .bp-link{min-height:44px;min-width:44px;padding:0 2px;background:none;border:none;color:var(--green);
-font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:left}
+font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:left}
 .bp-link:active{opacity:.7}
 .bp-more{display:grid;gap:6px;margin-top:10px}
 .bp-more .fld-l{margin:4px 0 0}
@@ -1361,7 +1361,7 @@ font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:lef
 .pour-time.etapa{color:var(--blue);background:var(--blue-bg)}
 .is-etapa.is-act .pour-time.etapa{color:var(--green);background:var(--green-bg)}
 .be-kind{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.be-k{min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;background:var(--bg);
+.be-k{min-height:44px;min-width:44px;padding:0 12px;border-radius:18px;background:var(--bg);
 border:1.5px solid var(--border);color:var(--text-dim);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .be-k.on{background:var(--green-bg);border-color:var(--green);color:var(--green)}
 .be-k:active{transform:scale(.94)}
@@ -1378,9 +1378,9 @@ border:1.5px solid var(--border);color:var(--text-dim);font-family:inherit;font-
 .finish-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;
 width:100%;max-width:300px;margin-bottom:18px}
 .fn-field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.fn-lab{font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
+.fn-lab{font-size:12px;font-weight:800;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
 .fn-in{width:100%;min-width:0;height:44px;background:var(--surface);border:2px solid var(--border);
-border-radius:10px;color:var(--text);font-family:inherit;font-size:16px;font-weight:600;padding:0 10px}
+border-radius:12px;color:var(--text);font-family:inherit;font-size:16px;font-weight:600;padding:0 10px}
 .fn-in::placeholder{color:var(--text-muted);font-weight:500}
 .fn-in:focus{outline:none;border-color:var(--green)}
 .hc-note{font-size:12px;font-weight:600;color:var(--text-dim);line-height:1.4;overflow-wrap:anywhere;margin-top:2px}
@@ -1389,28 +1389,28 @@ border-radius:10px;color:var(--text);font-family:inherit;font-size:16px;font-wei
 /* ══ v22 · PREPARAR DE NOVO ══ */
 .hc-act{display:flex;justify-content:flex-end;margin-top:10px}
 .hc-redo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;
-background:transparent;border:2px solid var(--border);border-radius:10px;color:var(--green);
+background:transparent;border:2px solid var(--border);border-radius:12px;color:var(--green);
 font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .hc-redo:active{transform:scale(.97)}
 .hc-redo:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 /* ══ v23 · SEUS DADOS E CÓPIA DE SEGURANÇA ══ */
 .data-foot{margin-top:22px}
 .data-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 14px;
-border-radius:13px;border:2px solid var(--border);background:transparent;color:var(--text-dim);
+border-radius:12px;border:2px solid var(--border);background:transparent;color:var(--text-dim);
 font-family:inherit;font-size:14px;font-weight:800;line-height:1.3;text-align:center;cursor:pointer}
 .data-link:active{background:var(--green-bg);border-color:var(--green);color:var(--green)}
 #hist-data{margin:4px 0 10px}
 #s-data .s2-body{padding-top:12px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-.dt-intro{margin:0 0 16px;font-size:13px;font-weight:500;line-height:1.5;color:var(--text-dim)}
+.dt-intro{margin:0 0 16px;font-size:14px;font-weight:500;line-height:1.5;color:var(--text-dim)}
 .dt-card{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:2px solid var(--border);
-border-radius:16px;padding:16px;margin-bottom:14px}
-.dt-lab{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim)}
-.dt-count{font-size:15px;font-weight:700;line-height:1.45;color:var(--text)}
-.dt-prot{margin-top:10px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text-dim)}
+border-radius:18px;padding:16px;margin-bottom:14px}
+.dt-lab{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim)}
+.dt-count{font-size:16px;font-weight:700;line-height:1.45;color:var(--text)}
+.dt-prot{margin-top:10px;font-size:12px;font-weight:600;line-height:1.45;color:var(--text-dim)}
 .dt-prot.on{color:var(--green)}
 .dt-prot[hidden]{display:none}
 .dt-btn,.dt-btn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 14px;
-border-radius:13px;border:2px solid var(--green);font-family:inherit;font-size:15px;font-weight:800;line-height:1.3;
+border-radius:12px;border:2px solid var(--green);font-family:inherit;font-size:16px;font-weight:800;line-height:1.3;
 text-align:center;cursor:pointer}
 .dt-btn{background:var(--green);color:var(--bg)}
 .dt-btn2{min-height:48px;background:transparent;color:var(--green);font-size:14px}
@@ -1421,7 +1421,7 @@ text-align:center;cursor:pointer}
 #dt-persist{margin-top:12px}
 .dt-hint+.dt-btn2{margin-top:14px}
 .dt-hint{margin:8px 0 0;font-size:12px;font-weight:500;line-height:1.45;color:var(--text-dim)}
-.dt-st{margin-top:10px;font-size:13px;font-weight:700;line-height:1.45;color:var(--text)}
+.dt-st{margin-top:10px;font-size:14px;font-weight:700;line-height:1.45;color:var(--text)}
 /* a mensagem vazia continua na árvore de acessibilidade (role=status), só sem espaço */
 .dt-st:empty{margin:0}
 .dt-st.err{color:var(--red)}
@@ -1453,7 +1453,7 @@ cursor:pointer;-webkit-tap-highlight-color:transparent}
 .eh-lab{display:flex;align-items:center;gap:9px;flex:1 1 auto}
 .eh-lab .eh-t{flex:1 1 auto}
 .eh-side{display:flex;align-items:center;gap:7px;margin-left:auto;flex-shrink:0}
-.eh-btn .eh-n{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+.eh-btn .eh-n{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
 color:var(--text-muted)}
 .eh-chev{flex-shrink:0;width:8px;height:8px;margin:0 5px 4px 3px;
 border-right:2px solid var(--terra-text);border-bottom:2px solid var(--terra-text);
@@ -1482,7 +1482,7 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 .rc-method,.ex-title,.ex-author{overflow-wrap:break-word}
 /* Ajuste · proporção: com a fonte grande, o número fica sozinho em cima e os botões descem
    (a régua é o tamanho do número: 34px, a fonte da .ratio-val) */
-.ratio-row:not(#steep-row){container-type:inline-size;font-size:34px}
+.ratio-row:not(#steep-row){container-type:inline-size;font-size:36px}
 @container (max-width:calc(3.6em + 104px)){
 .ratio-control{flex-wrap:wrap;row-gap:10px}
 .ratio-val{order:-1;flex-basis:100%}
@@ -1509,10 +1509,10 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 .fld-l{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
 /* Construtor · resumo: com a fonte grande, 2 × 2 (a régua é a fonte do valor, 17px) */
 .bld-sum{display:flex;flex-wrap:wrap}
-.bs-cell{font-size:17px;flex:1 1 clamp(calc(25% - 5.25px),calc((16em - 100%) * 999),calc(50% - 3.5px))}
+.bs-cell{font-size:18px;flex:1 1 clamp(calc(25% - 5.25px),calc((16em - 100%) * 999),calc(50% - 3.5px))}
 /* Preparo · anel: com a fonte grande o número cresce e o anel cresce junto (3,4 vezes o
    número, até a largura do cartão). No tamanho normal o anel continua com 180, 126 ou 96 px. */
-.countdown-ring{font-size:50px;height:auto;aspect-ratio:1;min-width:min(3.4em,100%)}
+.countdown-ring{font-size:56px;height:auto;aspect-ratio:1;min-width:min(3.4em,100%)}
 @media (max-height:700px){.countdown-ring{font-size:36px}}
 @media (orientation:landscape) and (max-height:520px){.countdown-ring{font-size:28px}}
 /* Preparo · cartão mais alto que a área (fonte grande, tela baixa): começa do topo e rola, em
@@ -1528,20 +1528,105 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 .bp-name{order:1;flex-basis:100%}
 .bp-rm{margin-left:auto}
 .progress-dots{flex-wrap:wrap;row-gap:3px}
-.s2-title{margin:0 6px;font-size:13.5px}
+.s2-title{margin:0 6px;font-size:14px}
 .dose-control{gap:8px}
 .dose-btn{width:46px;height:46px;font-size:22px}
-.dose-value{font-size:44px;min-width:0}
+.dose-value{font-size:36px;min-width:0}
 .setup-stats{grid-template-columns:minmax(0,1fr)}
 .rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rate-corner{display:none}
 .rate-rowh{grid-column:1/-1;text-align:left;padding:4px 0 0}
-.ratio-val{font-size:30px}
+.ratio-val{font-size:28px}
 .tscale-row{flex-direction:column;gap:6px}
 }
+
+/* ═══ ★ v27 · revisão de design (06/12) ═══════════════════════════════════════════════════════════════
+   Tipografia: escala de 7 tamanhos de texto (12 · 14 · 16 · 18 · 22 · 28 · 36) e 3 de número grande
+   (56 · 72 · 160), aplicada às declarações acima; nada abaixo de 12 px. Cantos: 6 · 12 · 18 e a pílula.
+   Mono (JetBrains) só para número que se lê ou se compara: tempo, massa, volume, proporção. */
+:root{--r-sm:6px;--r-md:12px;--r-lg:18px}
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.medalha{width:1.3em;height:1.3em;flex:none;vertical-align:-.28em}
+/* cabeçalho: o escudo é a marca do app; o Instagram foi para o fim da lista */
+.head-row{align-items:center;justify-content:flex-start;gap:12px}
+.s1-mark{flex:none;width:34px;display:block}
+.s1-mark svg{display:block;width:100%;height:auto}
+.head-txt{min-width:0;flex:1 1 auto}
+.s1-title{margin-bottom:2px}
+.s1-sub{text-wrap:balance}
+.s1-sub b{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.search-ic{display:flex;font-size:18px;opacity:.7;color:var(--text-dim)}
+.hist-btn .hb-ic{font-size:18px;display:flex}
+.s1-top:has(#hist-btn:not([hidden])) .head-row{padding-right:56px}
+/* o resumo do construtor: os rótulos em caixa normal, para "Proporção" caber a 12 px sem reticências */
+.bs-l{text-transform:none;letter-spacing:0}
+.insta-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:8px;padding:0 14px;
+  border-radius:var(--r-md);color:var(--text-dim);font-size:14px;font-weight:700;text-decoration:none}
+.insta-link .ico{font-size:18px}
+.insta-link:active{color:var(--green)}
+/* títulos de seção: um estilo só (Minhas receitas, Extras, cada ano, cada dia do histórico) */
+.extras-header .eh-ic{display:none}
+.extras-header .eh-t,.extras-header.is-mine .eh-t,.year-header,.year-header>span:first-child{
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.eh-btn .eh-n,.year-header .yh-n{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--text-muted);opacity:1}
+.eh-chev{border-color:var(--text-dim)}
+/* cartões: a marca (medalha ou ícone) em 24 px; os dados numa linha de texto alinhada ao nome */
+.rc-top{gap:12px}
+.rc-place,.ex-flag .marca{display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none}
+.rc-place .medalha,.rc-place .ico,.ex-flag .ico{width:24px;height:24px}
+.ex-flag .ico{color:var(--cream)}
+.rc-meta{column-gap:16px;row-gap:2px;padding-left:0;margin-left:36px}
+.rc-tag{display:inline-block;background:none;border-radius:0;padding:0;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--text-dim)}
+.rc-tag b{font-family:inherit;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.ex-meta .rc-tag{background:none}
+.hc-ic{display:flex;align-items:center}
+.hc-ic .medalha,.hc-ic .ico{width:18px;height:18px}
+/* o botão − valor +: um desenho só (dose e proporção no preparo; os campos do construtor) */
+.dose-btn,.ratio-btn{width:52px;height:52px;border-radius:var(--r-md);border:2px solid var(--green);font-size:28px;font-weight:600}
+@media (max-width:380px){.dose-btn,.ratio-btn{width:48px;height:48px;font-size:22px}}
+@media (max-width:319.98px){.dose-btn,.ratio-btn{width:44px;height:44px}}
+.dose-value{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:-.02em}
+/* 2 px entre botão e campo: a 360 px o número continua com os 44 px de alvo do construtor original */
+.stp{border:none;background:none;overflow:visible;gap:2px;height:48px}
+.stp:focus-within{box-shadow:none}
+.stp-b{flex:0 0 44px;width:44px;border:2px solid var(--green);border-radius:var(--r-md);background:var(--bg)}
+.stp-b[aria-disabled="true"]{border-color:var(--border)}
+.dose-btn .ico,.ratio-btn .ico,.stp-b .ico{width:22px;height:22px;stroke-width:2.4}
+.stp-box{box-shadow:none;border:1.5px solid var(--border);border-radius:var(--r-md);background:var(--bg)}
+.stp:focus-within .stp-box{border-color:var(--green);box-shadow:var(--glow-green)}
+/* timer: o que se lê de longe */
+.timer-meta{font-size:14px}
+/* "A seguir": na tela estreita o nome da etapa quebra em duas linhas em vez de virar reticências
+   (a barra já muda de altura entre etapas quando mostra a temperatura) */
+@media (max-width:380px){.next-action{white-space:normal;text-wrap:balance;overflow:visible}}
+.bp-rm .ico{font-size:18px}
+.step-type .ico,.next-action .ico,.na-ic .ico,.bp-l .ico,.be-k .ico{font-size:1.1em}
+.serve-icon{display:flex;justify-content:center}
+.serve-icon .ico{width:1em;height:1em;stroke-width:1.4}
+.bb-ic{display:inline-flex}
+.modal-icon{display:flex;justify-content:center}
+.modal-icon .ico{width:1em;height:1em;stroke-width:1.4;color:var(--green)}
+/* tela final: uma cor de destaque (a do estado do tempo); a avaliação no eixo da tela */
+.finish-icon{color:var(--green)}
+.finish-icon .ico{width:1em;height:1em;stroke-width:1.3}
+.fin-auto{color:var(--text-muted);font-weight:600}
+.rate-grid{grid-template-columns:52px repeat(3,minmax(0,1fr));padding-right:52px;max-width:356px;margin-left:auto;margin-right:auto}
+@media (max-width:319.98px){.rate-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding-right:0}}
+.rate-colh,.rate-rowh{font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--text-dim);hyphens:manual;overflow-wrap:normal}
+.rate-cell.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304181b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:24px}
+/* pílulas: chips, atalhos de dose, selos e proporções */
+.chip,.dose-preset,.ex-badge,.rc-ratio,.fin-cmp,.temp-chip,.paused-badge{border-radius:999px}
+.es-ic{display:flex;justify-content:center}
+.es-ic .ico{width:1em;height:1em;stroke-width:1.4}
+.ice-ic,.sn-ic{display:flex}
+.dt-btn .ico,.dt-btn2 .ico,.data-link .ico,.bld-del .ico{font-size:18px}
 </style>
 </head>
 <body>
+<!-- ★ v27 · design (06/12): os ícones da interface, de traço, na cor do texto -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-cronometro" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M18.5 6.5 20 5"/></symbol><symbol id="i-xicara" viewBox="0 0 24 24"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.5 1.5 1.5 1.5 3M12 3.5c0 1.5 1.5 1.5 1.5 3"/></symbol><symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.5 7 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 10.5 9 7.5 12 3.5z"/></symbol><symbol id="i-gelo" viewBox="0 0 24 24"><path d="M12 3 19.5 7.25v9.5L12 21l-7.5-4.25v-9.5z"/><path d="M4.5 7.25 12 11.5l7.5-4.25M12 11.5V21"/></symbol><symbol id="i-ampulheta" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 2.5 4.5 4 4.5 6.5s-4.5 4-4.5 6.5V21M16.5 3v2.5c0 2.5-4.5 4-4.5 6.5s4.5 4 4.5 6.5V21"/></symbol><symbol id="i-frasco" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-colher" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M12 2.6C14.7 2.6 15.9 5 15.7 7.3 15.5 9.7 13.7 11.5 12 12.4 10.3 11.5 8.5 9.7 8.3 7.3 8.1 5 9.3 2.6 12 2.6Z"/><path d="M12 12.4V21.4"/></g></symbol><symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol><symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.8"/><circle cx="6" cy="17" r="2.8"/><path d="M8.3 8.6 20 18M8.3 15.4 20 6"/></symbol><symbol id="i-provar" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M14 11.5 17.5 3.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol><symbol id="i-reiniciar" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5V9H9"/></symbol><symbol id="i-nota" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol><symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/></symbol><symbol id="i-disquete" viewBox="0 0 24 24"><path d="M5 3.5h11.5l3 3v14H5z"/><path d="M8 3.5v5h7v-5M8 20.5V14h8v6.5"/></symbol><symbol id="i-entrada" viewBox="0 0 24 24"><path d="M12 3.5v10M8 9.5l4 4 4-4"/><path d="M4 14.5v5h16v-5"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol><symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol><symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-sino-off" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 9-4.2M17.5 11v5.5l1.5 1.5H5"/><path d="M10 20.5h4M3.5 3.5l17 17"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.5"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></symbol><symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-menos" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M5.5 12h13M12 5.5v13"/></symbol></defs></svg>
 
 <div class="flash" id="flash"></div>
 
@@ -1551,7 +1636,7 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 </div>
 
 <div class="finish-overlay" id="finish" role="dialog" aria-modal="true" aria-labelledby="finish-title" aria-hidden="true">
-<div class="finish-icon" aria-hidden="true">☕</div>
+<div class="finish-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-xicara"/></svg></div>
 <div class="finish-title" id="finish-title">Pronto!</div>
 <div class="finish-time" id="finish-time">00:00</div>
 <div class="finish-sub" id="finish-sub"></div>
@@ -1569,7 +1654,7 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 <!-- MODAL CONFIRMAÇÃO (substitui confirm nativo) -->
 <div class="modal-overlay" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-text" aria-hidden="true">
 <div class="modal-card">
-<div class="modal-icon" aria-hidden="true">⟲</div>
+<div class="modal-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-reiniciar"/></svg></div>
 <div class="modal-title" id="reset-modal-title">Reiniciar preparo?</div>
 <div class="modal-text" id="reset-modal-text">O cronômetro voltará ao início e você retornará à tela de configuração.</div>
 <div class="modal-actions">
@@ -1607,25 +1692,21 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 <!-- SCREEN 1: SELECT -->
 <main id="s-select" class="screen active" aria-label="Seleção de receita">
 <header class="s1-top">
-<a href="https://www.instagram.com/original.coffee.roaster/" target="_blank" rel="noopener" class="s1-brand" aria-label="Instagram: @original.coffee.roaster (abre em nova aba)">
-<svg class="s1-escudo" viewBox="-75 -109 150 184" aria-hidden="true" focusable="false"><defs><clipPath id="brewEscudoPlaca"><path d="M-39 -73 H39 V0 A39 39 0 0 1 -39 0 Z"/></clipPath></defs><path d="M-74 -108 H74 V0 A74 74 0 0 1 -74 0 Z" fill="#ba744d"/><path d="M-65 -99 H65 V0 A65 65 0 0 1 -65 0 Z" fill="#5d3007"/><path d="M-48 -82 H48 V0 A48 48 0 0 1 -48 0 Z" fill="#ba744d"/><path d="M-39 -73 H39 V0 A39 39 0 0 1 -39 0 Z" fill="#da9c5e"/><g clip-path="url(#brewEscudoPlaca)"><path d="M0 -85.7 L190.56 200 L-190.56 200 Z" fill="#ba744d"/><path d="M0 -70 L180.09 200 L-180.09 200 Z" fill="#fad9b8"/></g><circle r="22" fill="#ba744d"/><circle r="13" fill="#5d3007"/></svg>
-<span class="s1-brand-text">@original.coffee.roaster</span>
-</a>
 <button class="hist-btn" id="hist-btn" type="button" hidden onclick="openHistory()" aria-label="Histórico de preparos">
-<span class="hb-ic" aria-hidden="true">🕘</span> <span class="hb-n" id="hist-btn-n">0</span>
+<span class="hb-ic" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg></span> <span class="hb-n" id="hist-btn-n">0</span>
 </button>
 <div class="head-row">
-<div>
+<span class="s1-mark" aria-hidden="true"><svg class="s1-escudo-mark" viewBox="-75 -109 150 184" aria-hidden="true" focusable="false"><defs><clipPath id="brewEscudoPlaca"><path d="M-39 -73 H39 V0 A39 39 0 0 1 -39 0 Z"/></clipPath></defs><path d="M-74 -108 H74 V0 A74 74 0 0 1 -74 0 Z" fill="#ba744d"/><path d="M-65 -99 H65 V0 A65 65 0 0 1 -65 0 Z" fill="#5d3007"/><path d="M-48 -82 H48 V0 A48 48 0 0 1 -48 0 Z" fill="#ba744d"/><path d="M-39 -73 H39 V0 A39 39 0 0 1 -39 0 Z" fill="#da9c5e"/><g clip-path="url(#brewEscudoPlaca)"><path d="M0 -85.7 L190.56 200 L-190.56 200 Z" fill="#ba744d"/><path d="M0 -70 L180.09 200 L-180.09 200 Z" fill="#fad9b8"/></g><circle r="22" fill="#ba744d"/><circle r="13" fill="#5d3007"/></svg></span>
+<div class="head-txt">
 <h1 class="s1-title">WBrC Timer</h1>
-<p class="s1-sub">Timer guiado · Campeões 2015–2026 + Extras</p>
+<p class="s1-sub"><b id="head-count-n">0</b> receitas · campeões 2015–2026 e extras</p>
 </div>
-<div class="head-count" aria-hidden="true"><b id="head-count-n">0</b>receitas</div>
 </div>
 <button class="install-btn" id="install-btn" type="button" hidden onclick="onInstallClick()" aria-label="Instalar o app na tela inicial">
 <span class="ib-ic" aria-hidden="true">⤓</span> Instalar app
 </button>
 <div class="search-wrap">
-<span class="search-ic" aria-hidden="true">🔎</span>
+<span class="search-ic" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-busca"/></svg></span>
 <label for="search-input" class="sr-only">Buscar receita por campeão, país ou dripper</label>
 <input id="search-input" class="search-input" type="search" inputmode="search" autocomplete="off"
 placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)">
@@ -1640,7 +1721,7 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 <section id="s-history" class="screen" aria-labelledby="hist-title">
 <nav class="s2-nav" aria-label="Navegação">
 <button class="back-btn" type="button" onclick="goBack()" aria-label="Voltar para a lista de receitas">←</button>
-<h2 class="s2-title" id="hist-title">🕘 Histórico</h2>
+<h2 class="s2-title" id="hist-title">Histórico</h2>
 <div style="width:48px" aria-hidden="true"></div>
 </nav>
 <div class="hist-bar" id="hist-bar">
@@ -1654,7 +1735,7 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 <section id="s-data" class="screen" aria-labelledby="data-title">
 <nav class="s2-nav" aria-label="Navegação">
 <button class="back-btn" type="button" onclick="goBack()" aria-label="Voltar">←</button>
-<h2 class="s2-title" id="data-title">💾 Seus dados</h2>
+<h2 class="s2-title" id="data-title">Seus dados</h2>
 <div style="width:48px" aria-hidden="true"></div>
 </nav>
 <div class="s2-body" id="data-body">
@@ -1668,15 +1749,15 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 </div>
 <div class="dt-card" role="group" aria-labelledby="dt-l2">
 <h3 class="dt-lab" id="dt-l2">Guardar</h3>
-<button class="dt-btn" id="dt-save" type="button" onclick="exportCopy()"><span aria-hidden="true">💾</span> Guardar uma cópia</button>
+<button class="dt-btn" id="dt-save" type="button" onclick="exportCopy()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-disquete"/></svg> Guardar uma cópia</button>
 <p class="dt-hint">Um arquivo com tudo: suas receitas, os preparos, a dose lembrada e as preferências. Guarde fora do aparelho: no e-mail, numa conversa ou na nuvem.</p>
-<button class="dt-btn2" id="dt-csv" type="button" onclick="exportCSV()"><span aria-hidden="true">📊</span> Planilha dos preparos</button>
+<button class="dt-btn2" id="dt-csv" type="button" onclick="exportCSV()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-planilha"/></svg> Planilha dos preparos</button>
 <p class="dt-hint">Para abrir no Excel ou no Planilhas Google. Não serve para restaurar.</p>
 <p class="dt-st" id="dt-st-save" role="status"></p>
 </div>
 <div class="dt-card" role="group" aria-labelledby="dt-l3">
 <h3 class="dt-lab" id="dt-l3">Restaurar</h3>
-<button class="dt-btn2" id="dt-load" type="button" onclick="pickCopy()"><span aria-hidden="true">📥</span> Restaurar de uma cópia</button>
+<button class="dt-btn2" id="dt-load" type="button" onclick="pickCopy()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-entrada"/></svg> Restaurar de uma cópia</button>
 <p class="dt-hint">Escolha o arquivo .json de uma cópia. Só entra o que falta aqui: nada deste aparelho é apagado ou mudado.</p>
 <input type="file" id="dt-file" class="dt-file" tabindex="-1" aria-hidden="true">
 <p class="dt-st" id="dt-st-load" role="status"></p>
@@ -1704,7 +1785,7 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 </nav>
 <div class="s2-body">
 <div class="silent-note" id="silent-note" role="note" aria-labelledby="silent-note-l" hidden>
-<span class="sn-ic" aria-hidden="true">🔕</span>
+<span class="sn-ic" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sino-off"/></svg></span>
 <span class="sn-body"><span class="sn-l" id="silent-note-l">Modo silencioso</span>
 <span class="sn-t">No iPhone e no iPad, o silencioso cala os bipes das trocas de etapa. Para ouvi-los, desligue o silencioso antes de começar.</span></span>
 <button class="sn-ok" type="button" onclick="dismissSilentNote()">Entendi</button>
@@ -1717,12 +1798,12 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 <div class="dose-section">
 <div class="dose-label" id="dose-label">Dose de Café</div>
 <div class="dose-control">
-<button class="dose-btn" onclick="changeDose(-1)" aria-label="Diminuir dose em 1 grama">−</button>
+<button class="dose-btn" onclick="changeDose(-1)" aria-label="Diminuir dose em 1 grama"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menos"/></svg></button>
 <div>
 <div class="dose-value" id="dose-val" role="status" aria-live="polite" aria-labelledby="dose-label">18</div>
 <div class="dose-unit">gramas</div>
 </div>
-<button class="dose-btn" onclick="changeDose(1)" aria-label="Aumentar dose em 1 grama">+</button>
+<button class="dose-btn" onclick="changeDose(1)" aria-label="Aumentar dose em 1 grama"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mais"/></svg></button>
 </div>
 <div class="dose-presets" id="dose-presets" role="group" aria-label="Doses rápidas"></div>
 <div class="ratio-row">
@@ -1731,9 +1812,9 @@ placeholder="Buscar campeão, país ou dripper…" oninput="onSearch(this.value)
 <button class="ratio-reset" id="ratio-reset" type="button" hidden onclick="resetRatio()">↺ voltar ao <b id="ratio-base">1:15</b></button>
 </div>
 <div class="ratio-control">
-<button class="ratio-btn" type="button" onclick="changeRatio(-.5)" aria-label="Diminuir proporção, mais concentrado">−</button>
+<button class="ratio-btn" type="button" onclick="changeRatio(-.5)" aria-label="Diminuir proporção, mais concentrado"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menos"/></svg></button>
 <span class="ratio-val" id="ratio-val" role="status" aria-live="polite" aria-labelledby="ratio-label">1:15</span>
-<button class="ratio-btn" type="button" onclick="changeRatio(.5)" aria-label="Aumentar proporção, mais diluído">+</button>
+<button class="ratio-btn" type="button" onclick="changeRatio(.5)" aria-label="Aumentar proporção, mais diluído"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mais"/></svg></button>
 </div>
 <div class="ratio-hint" id="ratio-hint">menor = mais concentrado · maior = mais diluído</div>
 </div>
@@ -1751,7 +1832,7 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 </span>
 </div>
 <div class="ice-row" id="ice-row" hidden>
-<span class="ice-ic" aria-hidden="true">🧊</span>
+<span class="ice-ic" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gelo"/></svg></span>
 <span class="ice-main">Gelo na jarra <b id="ice-val">100</b> g</span>
 <span class="ice-note">pese antes de começar · o café cai sobre ele</span>
 </div>
@@ -1840,7 +1921,7 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <div class="bld-pour is-drain" role="group" aria-labelledby="bd-l">
 <div class="bp-head">
 <span class="pour-time drain" id="bd-t">0:00</span>
-<span class="bp-name"><span class="bp-l" id="bd-l">⬇ Drenagem final</span><span class="bp-acc">0 s = sem etapa de drenagem</span></span>
+<span class="bp-name"><span class="bp-l" id="bd-l"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg> Drenagem final</span><span class="bp-acc">0 s = sem etapa de drenagem</span></span>
 </div>
 <div class="bld-fields" id="bld-drain-f"></div>
 <div id="bld-drain-x"></div>
@@ -1848,11 +1929,11 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <div id="bld-drain-w"></div>
 <div class="bld-serve">
 <span class="pour-time drain" id="bsv-t">0:00</span>
-<span class="bp-name"><span class="bp-l" id="bsv-l">✓ Servir</span><span class="bp-acc">fim do plano · tempo total</span></span>
+<span class="bp-name"><span class="bp-l" id="bsv-l"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Servir</span><span class="bp-acc">fim do plano · tempo total</span></span>
 </div>
 <div id="bld-end"></div>
 </div>
-<button class="bld-del" id="bld-del" type="button" hidden onclick="deleteBuilderRecipe()"><span aria-hidden="true">🗑</span> Excluir receita</button>
+<button class="bld-del" id="bld-del" type="button" hidden onclick="deleteBuilderRecipe()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lixeira"/></svg> Excluir receita</button>
 <div class="bld-spacer" aria-hidden="true"></div>
 </div>
 <button class="start-btn" id="bld-save" type="button" onclick="saveBuilder()">Salvar receita</button>
@@ -1879,20 +1960,38 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 </div>
 <div class="step-wrap">
 <div class="step-area" id="step-area" role="region" aria-live="assertive" aria-label="Etapa atual"></div>
-<div class="paused-badge" id="paused-badge" role="status" hidden>⏸ Pausado</div>
+<div class="paused-badge" id="paused-badge" role="status" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pausa"/></svg> Pausado</div>
 </div>
 <div class="brew-actions">
 <button class="brew-btn bb-pause" id="pause-btn" type="button" onclick="togglePause()" aria-label="Pausar o preparo">
-<span class="bb-ic" id="pause-ic" aria-hidden="true">⏸</span><span id="pause-txt">Pausar</span>
+<span class="bb-ic" id="pause-ic" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pausa"/></svg></span><span id="pause-txt">Pausar</span>
 </button>
 <button class="brew-btn bb-reset" type="button" onclick="confirmReset()" aria-label="Reiniciar preparo">
-<span class="bb-ic" aria-hidden="true">⟲</span><span>Reset</span>
+<span class="bb-ic" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-reiniciar"/></svg></span><span>Reiniciar</span>
 </button>
 </div>
 </div>
 </section>
 
 <script>
+
+/* ★ v27 · design (06/12) — ícones e marcas. Os emojis que estão nos DADOS (ícones das etapas de imersão,
+   dicas da avaliação, bandeiras) não mudam; a troca acontece só na hora de mostrar. */
+function ico(n,c){return `<svg class="ico${c?' '+c:''}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;}
+const EMO_ICO={'☕':'xicara','⏱':'cronometro','🥄':'colher','⬇':'baixo','✂':'tesoura','👅':'provar','✓':'check','⏳':'ampulheta','🧊':'gelo','💧':'gota','⚠':'alerta','🔒':'cadeado','🕘':'relogio','💾':'disquete','📥':'entrada','📊':'planilha','🗑':'lixeira','📅':'calendario','📝':'nota','✨':'brilho','🔕':'sino-off','⟲':'reiniciar','⏸':'pausa','▶':'play','🔬':'frasco'};
+const EMO_RE=/(☕|⏱|🥄|⬇|✂|👅|✓|⏳|🧊|💧|⚠|🔒|🕘|💾|📥|📊|🗑|📅|📝|✨|🔕|⟲|⏸|▶|🔬)️?/gu;
+/* para HTML: cada emoji conhecido vira o ícone; o resto do texto fica como estava (o escape é de quem chama) */
+function iconize(t){return String(t==null?'':t).replace(EMO_RE,(m,k)=>ico(EMO_ICO[k]));}
+/* para texto puro (textContent): tira os pictogramas e o espaço depois deles; ✓ ✗ ✕ e as setas ficam */
+function semEmoji(t){return String(t==null?'':t).replace(/(\p{Extended_Pictographic})️?\s?/gu,(m,k)=>/[✓✗✕]/.test(k)?m:'');}
+const MEDALHA_COR={1:'var(--gold)',2:'var(--silver)',3:'var(--bronze)'};
+function medalhaHTML(p){const c=MEDALHA_COR[p]||'var(--text-dim)';
+return `<svg class="medalha" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2.5l2.6 6.2M16 2.5l-2.6 6.2" stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="12" cy="14.6" r="6.6" fill="${c}"/><circle cx="12" cy="14.6" r="3.9" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.4"/></svg>`;}
+/* a marca de uma receita: medalha (1º 2º 3º), um pictograma da casa (vira ícone) ou a bandeira (fica) */
+function marcaHTML(ic){const k=String(ic||'').replace(/️/g,''),m={'🥇':1,'🥈':2,'🥉':3}[k];
+if(m)return medalhaHTML(m);if(EMO_ICO[k])return ico(EMO_ICO[k],'marca');return esc(k);}
+/* texto que o app reescreve (avisos, relógio do preparo): só escreve quando muda (o aria-live não repete) e o pictograma vira ícone */
+function textoIco(el,t){t=String(t==null?'':t);if(el.dataset.t===t)return;el.dataset.t=t;el.innerHTML=iconize(esc(t));}
 /* ═══════════════════════════════════════════
    RECIPES — frac-based, ratio as number
    ═══════════════════════════════════════════ */
@@ -2189,7 +2288,7 @@ ratio:15,designDose:20,steps:[
 {atSec:135,type:'pour',label:'4º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:180,type:'pour',label:'5º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:210,type:'serve',label:'Servir'}]},
-{variantName:"Doce",emoji:"🍯",desc:"Menos água no 1º pour = mais doçura",pourFormula:"50+70 | 60+60+60",
+{variantName:"Doce",emoji:"🍯",desc:"Menos água no 1º despejo = mais doçura",pourFormula:"50+70 | 60+60+60",
 ratio:15,designDose:20,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:50/300,temp:92,note:'40% · mais doçura'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:70/300,temp:92,note:'40% · mais doçura'},
@@ -2197,7 +2296,7 @@ ratio:15,designDose:20,steps:[
 {atSec:135,type:'pour',label:'4º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:180,type:'pour',label:'5º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:210,type:'serve',label:'Servir'}]},
-{variantName:"Ácido",emoji:"🍋",desc:"Mais água no 1º pour = mais acidez",pourFormula:"70+50 | 60+60+60",
+{variantName:"Ácido",emoji:"🍋",desc:"Mais água no 1º despejo = mais acidez",pourFormula:"70+50 | 60+60+60",
 ratio:15,designDose:20,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:70/300,temp:92,note:'40% · mais acidez'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:50/300,temp:92,note:'40% · mais acidez'},
@@ -2205,14 +2304,14 @@ ratio:15,designDose:20,steps:[
 {atSec:135,type:'pour',label:'4º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:180,type:'pour',label:'5º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:210,type:'serve',label:'Servir'}]},
-{variantName:"Leve",emoji:"☁️",desc:"Menos pours = corpo mais leve",pourFormula:"60+60 | 90+90",
+{variantName:"Leve",emoji:"☁️",desc:"Menos despejos = corpo mais leve",pourFormula:"60+60 | 90+90",
 ratio:15,designDose:20,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:60/300,temp:92,note:'40% · balanceado'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:60/300,temp:92,note:'40% · balanceado'},
 {atSec:90,type:'pour',label:'3º Despejo',frac:90/300,temp:92,note:'60% · corpo leve'},
 {atSec:135,type:'pour',label:'4º Despejo',frac:90/300,temp:92,note:'60% · corpo leve'},
 {atSec:210,type:'serve',label:'Servir'}]},
-{variantName:"Intenso",emoji:"💪",desc:"Mais pours = corpo mais intenso",pourFormula:"60+60 | 45+45+45+45",
+{variantName:"Intenso",emoji:"💪",desc:"Mais despejos = corpo mais intenso",pourFormula:"60+60 | 45+45+45+45",
 ratio:15,designDose:20,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:60/300,temp:92,note:'40% · balanceado'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:60/300,temp:92,note:'40% · balanceado'},
@@ -2553,7 +2652,7 @@ return`☕ Três preparos seguidos de «${cafe}» saíram azedos, mesmo mudando 
 function refreshRoastHint(){
 const el=document.getElementById('finish-torra');if(!el)return;
 const sel=document.querySelector('#finish-rate .rate-cell.sel');
-const h=sel?roastHint(+sel.dataset.a):'';
+const h=sel?semEmoji(roastHint(+sel.dataset.a)):'';
 if(el.textContent!==h)el.textContent=h;
 el.classList.toggle('show',!!h);
 }
@@ -2570,7 +2669,7 @@ document.querySelectorAll('#finish-rate .rate-cell').forEach(c=>{c.classList.rem
 const cell=document.querySelector(`#finish-rate .rate-cell[data-a="${a}"][data-s="${sg}"]`);
 if(cell){cell.classList.add('sel');cell.setAttribute('aria-pressed','true');}
 const tipEl=document.getElementById('finish-tip');
-if(tipEl){tipEl.textContent=tip;tipEl.classList.add('show');}
+if(tipEl){tipEl.textContent=semEmoji(tip);tipEl.classList.add('show');}
 refreshRoastHint();   // v27
 beep(660,.12,.2);vib(40);
 }
@@ -2578,8 +2677,8 @@ beep(660,.12,.2);vib(40);
 /* Matriz 3×3 reconstruída a cada finish: azedo↔amargo (colunas) × forte↔leve (linhas) */
 function buildFinishRating(){
 const wrap=document.getElementById('finish-rate');if(!wrap)return;
-const cols=['🍋 Azedo','Equilíbrio','🔥 Amargo'];
-const rows=['💪 Forte','Médio','☁️ Leve'];
+const cols=['Azedo','Equilíbrio','Amargo'];
+const rows=['Forte','Médio','Leve'];
 let h='<div class="rate-grid"><div class="rate-corner" aria-hidden="true"></div>';
 cols.forEach(c=>h+=`<div class="rate-colh">${c}</div>`);
 for(let si=0;si<3;si++){
@@ -2786,7 +2885,7 @@ let filterMode='all',searchQ='';
 /* v26 do computador · Extras recolhíveis: fechados ao abrir o app, para as campeãs aparecerem primeiro.
    A escolha vale só na sessão (não vai para a loja). Com filtro ou busca, abertos. */
 let extrasOpen=false;
-const FILTERS=[{k:'all',label:'Todas'},{k:'new',label:'✨ Extras'},
+const FILTERS=[{k:'all',label:'Todas'},{k:'new',label:'Extras'},
 {k:'v60',label:'V60'},{k:'origami',label:'Origami'},{k:'orea',label:'OREA'},{k:'other',label:'Outros'}];
 
 function dripperFamily(d){d=(d||'').toLowerCase();
@@ -2830,10 +2929,10 @@ function metaTags(m){
 if(!m)return'';
 /* o card descreve a receita no PONTO DE PROJETO; sem declarar a dose, o tempo
    aqui contradizia o da tela de setup quando a dose era outra */
-return (m.designDose?`<span class="rc-tag">⚖ <b>${String(m.designDose).replace('.',',')} g</b></span>`:'')+
-`<span class="rc-tag">💧 <b>${m.pours}</b> despejo${m.pours===1?'':'s'}</span>`+
-`<span class="rc-tag">⏱ <b>${fmtShort(m.total)}</b></span>`+
-`<span class="rc-tag">🌡 <b>${m.temp}</b></span>`;}
+return (m.designDose?`<span class="rc-tag"><b>${String(m.designDose).replace('.',',')} g</b></span>`:'')+
+`<span class="rc-tag"><b>${m.pours}</b> despejo${m.pours===1?'':'s'}</span>`+
+`<span class="rc-tag"><b>${fmtShort(m.total)}</b></span>`+
+`<span class="rc-tag"><b>${m.temp}</b></span>`;}
 function metaSpoken(m){
 if(!m)return'';
 const min=Math.floor(m.total/60),sec=m.total%60;
@@ -2889,7 +2988,7 @@ return `<button type="button" class="extra-card${e.badgeKind?' kind-'+e.badgeKin
 aria-label="${e.badge}: ${e.title}, ${e.byline||('de '+e.champion+', '+e.country)}. ${e.dripper}. ${metaSpoken(m)}">
 <span class="ex-badge${e.badgeKind?' badge-'+e.badgeKind:''}">${e.badge}</span>
 <span class="ex-top">
-<span class="ex-flag" aria-hidden="true">${e.flag}</span>
+<span class="ex-flag" aria-hidden="true">${marcaHTML(e.flag)}</span>
 <span class="ex-head">
 <span class="ex-title">${e.title}</span>
 <span class="ex-author">${e.byline||(e.champion+' · '+e.country)}</span>
@@ -2897,7 +2996,7 @@ aria-label="${e.badge}: ${e.title}, ${e.byline||('de '+e.champion+', '+e.country
 <span class="rc-ratio" aria-hidden="true">${ratioLabel(e.ratio)}</span>
 </span>
 <span class="ex-tagline">${e.tagline}</span>
-<span class="ex-meta"><span class="rc-tag">☕ <b>${e.dripperShort||e.dripper}</b></span>${metaTags(m)}</span>
+<span class="ex-meta"><span class="rc-tag"><b>${e.dripperShort||e.dripper}</b></span>${metaTags(m)}</span>
 </button>`;}).join('')}
 ${fold?'</div>':''}</section>`;
 }
@@ -2915,7 +3014,7 @@ if(r.isVariantGroup){
 return `<button type="button" class="recipe-card place-${r.place}" onclick="openVariants()"
 aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}, ${r.dripper}. Cinco variações de perfil. ${metaSpoken(m)}">
 <span class="rc-top">
-<span class="rc-place" aria-hidden="true">${medals[r.place]}</span>
+<span class="rc-place" aria-hidden="true">${marcaHTML(medals[r.place])}</span>
 <span class="rc-info">
 <span class="rc-name">${r.champion}</span>
 <span class="rc-method">${r.dripper} · ${r.country}</span>
@@ -2929,7 +3028,7 @@ aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}, ${r.dri
 return `<button type="button" class="recipe-card place-${r.place}" onclick="pickRecipe('${r.id}')"
 aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.dripper}, proporção ${ratioLabel(r.ratio).replace(':',' para ')}. ${metaSpoken(m)}">
 <span class="rc-top">
-<span class="rc-place" aria-hidden="true">${medals[r.place]}</span>
+<span class="rc-place" aria-hidden="true">${marcaHTML(medals[r.place])}</span>
 <span class="rc-info">
 <span class="rc-name">${r.champion}</span>
 <span class="rc-method">${r.dripper} · ${r.country}</span>
@@ -2944,11 +3043,11 @@ aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.dri
 
 if(!mine.length&&!extras.length&&!recipes.length){
 html=`<div class="empty-state" role="status">
-<div class="es-ic" aria-hidden="true">☕</div>
+<div class="es-ic" aria-hidden="true">${ico('xicara')}</div>
 <div class="es-t">Nenhuma receita encontrada</div>
 <div class="es-s">Tente outro termo ou volte para o filtro <strong>Todas</strong>.</div></div>`;
 }
-document.getElementById('recipe-list').innerHTML=html+`<div class="data-foot">${dataLinkHTML('s-select')}</div>`;   // v23
+document.getElementById('recipe-list').innerHTML=html+`<div class="data-foot">${dataLinkHTML('s-select')}<a class="insta-link" href="https://www.instagram.com/original.coffee.roaster/" target="_blank" rel="noopener" aria-label="Instagram da Original Coffee Roaster: @original.coffee.roaster (abre em nova aba)">${ico('insta')}<span>@original.coffee.roaster</span></a></div>`;   // v23
 const n=mine.length+extras.length+recipes.length;
 const hc=document.getElementById('head-count-n');if(hc)hc.textContent=n;
 }
@@ -2986,7 +3085,7 @@ if(R.steep)prepareSteep();
 cameFromVariants=false;restoreDose();
 applyTimeScale();
 buildAccumCache();
-document.getElementById('s2-title').textContent=`✨ ${R.title}`;
+document.getElementById('s2-title').innerHTML=`${marcaHTML(R.flag)} ${esc(R.title)}`;
 renderSetup();show('s-setup');
 }
 
@@ -3023,7 +3122,6 @@ document.getElementById('var-list').innerHTML=KASUYA.map((v,i)=>`
 aria-label="Perfil ${v.variantName}. ${v.desc}. Despejos: ${v.pourFormula}.">
 <span class="var-top">
 <span class="var-name">${v.variantName}</span>
-<span class="var-emoji" aria-hidden="true">${v.emoji}</span>
 </span>
 <span class="var-formula">${v.pourFormula}</span>
 <span class="var-desc">${v.desc}</span>
@@ -3042,7 +3140,7 @@ R.key='kasuya_'+v.variantName;
 cameFromVariants=true;restoreDose();
 applyTimeScale();
 buildAccumCache();
-document.getElementById('s2-title').textContent=`🥇 2016 · Kasuya · ${v.variantName} ${v.emoji}`;
+document.getElementById('s2-title').innerHTML=`${marcaHTML('🥇')} 2016 · Kasuya · ${esc(v.variantName)}`;
 renderSetup();show('s-setup');
 }
 
@@ -3054,7 +3152,7 @@ R=JSON.parse(JSON.stringify(RECIPES.find(r=>r.id===id)));
 cameFromVariants=false;restoreDose();
 applyTimeScale();
 buildAccumCache();
-document.getElementById('s2-title').textContent=`${medals[R.place]} ${R.year} · ${R.champion.split(' ').pop()}`;
+document.getElementById('s2-title').innerHTML=`${marcaHTML(medals[R.place])} ${R.year} · ${esc(R.champion.split(' ').pop())}`;
 renderSetup();show('s-setup');
 }
 
@@ -3266,7 +3364,7 @@ if(hasIce){document.getElementById('ice-val').textContent=rnd(iceMl);iceRow.hidd
 /* v31 · a linha da jarra: gelo (o texto de sempre) ou água, com a temperatura. Refeita a cada ajuste,
    porque a mesma linha serve às duas receitas */
 const jw=!!R.jarTemp,im=iceRow.querySelector('.ice-main');
-iceRow.querySelector('.ice-ic').textContent=jw?'💧':'🧊';
+iceRow.querySelector('.ice-ic').innerHTML=ico(jw?'gota':'gelo');
 im.firstChild.nodeValue=jw?'Água na jarra ':'Gelo na jarra ';
 im.lastChild.nodeValue=jw?` g a ${R.jarTemp} °C`:' g';
 iceRow.querySelector('.ice-note').textContent=`pese antes de começar · o café cai sobre ${jw?'ela':'ele'}`;}
@@ -3307,7 +3405,7 @@ renderTimeline();
 
 /* tabela: despejos + esperas/drenagens, com acumulado por linha */
 const prepRow=hasIce?`<div class="pour-row prep-row">
-<div class="pour-time">${R.jarTemp?'💧':'🧊'}</div>
+<div class="pour-time">${ico(R.jarTemp?'gota':'gelo')}</div>
 <div class="pour-name">${R.jarTemp?'Água':'Gelo'} na jarra<span class="pour-note">antes de iniciar · o café cai sobre ${R.jarTemp?'ela':'ele'}</span></div>
 ${R.jarTemp?`<div class="pour-temp">${R.jarTemp}°C</div>`:`<div class="pour-temp" style="color:var(--text-muted)">—</div>`}
 <div class="pour-amt">${rnd(iceMl)}g</div>
@@ -3324,7 +3422,7 @@ return `<div class="pour-row">
 }
 return `<div class="pour-row">
 <div class="pour-time drain">${fmtShort(s.atSec)}</div>
-<div class="pour-name" style="color:var(--text-dim);font-weight:600">${s.icon||STEP_ICON[s.type]||'·'} ${s.label}</div>
+<div class="pour-name" style="color:var(--text-dim);font-weight:600">${iconize(s.icon||STEP_ICON[s.type]||'·')} ${s.label}</div>
 <div class="pour-temp" style="color:var(--text-muted)">—</div>
 <div class="pour-amt" style="color:var(--text-muted);font-size:12px">${s.dur?s.dur+'s':'—'}</div>
 </div>`;
@@ -3391,7 +3489,7 @@ document.getElementById('brew-clock').textContent=fmtMs(0);
 applyTimeState(0,false);
 setPaused(false);
 buildDots();
-renderStep(0);          // 1º pour renderizado em silêncio: o beep "DESPEJE!" do countdown é a deixa
+renderStep(0);          // 1º despejo renderizado em silêncio: o beep "DESPEJE!" do countdown é a deixa
 updateDots();
 buildNextBar();
 fitPourCard();fitRingCard();   // depois da barra: a altura dela muda a área do card
@@ -3418,11 +3516,11 @@ const btn=document.getElementById('pause-btn');if(!btn)return;
 const ic=document.getElementById('pause-ic'),tx=document.getElementById('pause-txt');
 btn.classList.toggle('bb-done',overtime);
 if(overtime){
-ic.textContent='✓';tx.textContent='Concluir';
+ic.innerHTML=ico('check');tx.textContent='Concluir';
 btn.setAttribute('aria-label','Concluir a extração e registrar o tempo');
 btn.setAttribute('onclick','finishBrew()');btn.disabled=false;
 }else{
-ic.textContent=paused?'▶':'⏸';tx.textContent=paused?'Retomar':'Pausar';
+ic.innerHTML=ico(paused?'play':'pausa');tx.textContent=paused?'Retomar':'Pausar';
 btn.setAttribute('aria-label',paused?'Retomar o preparo':'Pausar o preparo');
 btn.setAttribute('onclick','togglePause()');btn.disabled=false;
 }
@@ -3524,7 +3622,7 @@ const st=frozen&&frozenState?frozenState:timeState(el);
 top.setAttribute('data-tstate',st);
 top.setAttribute('data-frozen',frozen?'1':'0');
 const m=document.getElementById('brew-meta');
-if(m)m.textContent=frozen?`encerrado · alvo ${fmtShort(targetSec())}`:timerMetaText(el,st);
+if(m)textoIco(m,frozen?`encerrado · alvo ${fmtShort(targetSec())}`:timerMetaText(el,st));
 const c=document.getElementById('brew-clock');
 const diz={risk:'sinal de moagem fina demais',over:'passou do alvo',draining:R&&R.steep?'após o tempo de corte':R&&R.cup?'depois do fim da prova':R&&R.imm?'depois do fim do plano':'escoando após o alvo',ok:'dentro do alvo'};
 if(c)c.setAttribute('aria-label',`Tempo decorrido, ${diz[st]}`);
@@ -3551,7 +3649,7 @@ const el=document.getElementById('gap-notice');if(!el)return;
 const pulados=[];
 for(let i=fromIdx+1;i<toIdx;i++)if(R.steps[i].type==='pour')pulados.push(R.steps[i].label);
 const np=pulados.length;   // concordância: "1 despejo passou", "2 despejos passaram"
-el.innerHTML=`⚠ O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${pulados.join(', ')})`:''}`;
+el.innerHTML=`${ico('alerta')} O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${pulados.join(', ')})`:''}`;
 el.hidden=false;gapShown=true;
 }
 function dismissGap(){const el=document.getElementById('gap-notice');if(el){el.hidden=true;}gapShown=false;}
@@ -3705,7 +3803,7 @@ const pctNow=tw>0?Math.min(100,acc/tw*100):0;
    temperatura é um selo, destacado só quando muda. */
 area.innerHTML=`<div class="step-pour">
 <div class="pour-head">
-<div class="step-type">☕ DESPEJE AGORA</div>
+<div class="step-type">${ico('xicara')} DESPEJE AGORA</div>
 <div class="step-name">${s.label}</div>
 ${s.note?`<div class="step-sub">${s.note}</div>`:''}
 ${tempChipHTML(idx,false)}
@@ -3728,7 +3826,7 @@ const C=2*Math.PI*78;
 /* passo de ação (imersão: agitar, encaixar, pressionar): verbo no cabeçalho,
    instrução embaixo e o verde de ação; espera comum segue igual */
 area.innerHTML=`<div class="step-wait${s.act?' step-act':''}">
-<div class="step-type">${s.cue||'⏱ AGUARDAR'}</div>
+<div class="step-type">${iconize(s.cue||'⏱ AGUARDAR')}</div>
 <div class="step-name">${s.label}</div>${s.note?`
 <div class="step-sub">${s.note}</div>`:''}
 <div class="countdown-ring">
@@ -3745,7 +3843,7 @@ else if(s.type==='drain'){
 const dur=s.dur||0;
 const C=2*Math.PI*78;
 area.innerHTML=`<div class="step-drain">
-<div class="step-type">⬇ DRENAGEM</div>
+<div class="step-type">${ico('baixo')} DRENAGEM</div>
 <div class="step-name">${s.label}</div>
 <div class="countdown-ring">
 <svg viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet">
@@ -3759,8 +3857,8 @@ stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/>
 }
 else if(s.type==='serve'){
 area.innerHTML=`<div class="step-serve">
-<div class="serve-icon" aria-hidden="true">☕</div>
-<div class="step-type">${s.cue||'✓ PRONTO'}</div>
+<div class="serve-icon" aria-hidden="true">${ico('xicara')}</div>
+<div class="step-type">${iconize(s.cue||'✓ PRONTO')}</div>
 <div class="step-name">${s.label}</div>
 <div class="step-sub" style="margin:8px 0 0">${R.steep?'Separe agora e toque em <b>Concluir</b>':R.cup?'Prove de novo em 30–60 min, já frio · toque em <b>Concluir</b> quando terminar':R.imm?'Toque em <b>Concluir</b> quando terminar':'Toque em <b>Concluir</b> quando terminar de escoar'}</div>
 </div>`;
@@ -3793,7 +3891,7 @@ const bar=document.getElementById('next-bar');
 const ns=R.steps[curIdx+1];
 if(!ns){
 bar.className='next-bar';
-bar.innerHTML=`<div class="next-content"><span class="next-action" style="text-align:center;color:var(--text-dim)">${overtime?(R.steep?'✂ Separe a AeroPress e toque em Concluir':R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':R.imm?'✓ Toque em Concluir quando terminar':'⏳ Escoamento final — o relógio segue correndo'):'Última etapa'}</span></div>`;
+bar.innerHTML=`<div class="next-content"><span class="next-action" style="text-align:center;color:var(--text-dim)">${iconize(overtime?(R.steep?'✂ Separe a AeroPress e toque em Concluir':R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':R.imm?'✓ Toque em Concluir quando terminar':'⏳ Escoamento final — o relógio segue correndo'):'Última etapa')}</span></div>`;
 return;
 }
 let txt='',cls='next-action',chip='';
@@ -3801,12 +3899,12 @@ if(ns.type==='pour'){
 /* r04: o mesmo alvo do card (balança até), não o volume do despejo; a
    temperatura só aparece quando vai mudar */
 cls+=' na-pour';
-txt=`<span class="na-name"><span class="na-ic" aria-hidden="true">☕ </span>${ns.label}</span><span class="na-amt"> · até ${accumDispAt(curIdx+1)} ml</span>`;
+txt=`<span class="na-name"><span class="na-ic" aria-hidden="true">${ico('xicara')} </span>${ns.label}</span><span class="na-amt"> · até ${accumDispAt(curIdx+1)} ml</span>`;
 chip=tempChipHTML(curIdx+1,true);
 }
-else if(ns.type==='serve')txt=(R.steep||R.cup||R.imm)?`${ns.icon||'✓'} ${ns.label}`:'✓ Servir';   // v25 · v26
-else if(ns.type==='wait')txt=`${ns.icon||'⏱'} ${ns.label}`;
-else if(ns.type==='drain')txt=`⬇ ${ns.label}`;
+else if(ns.type==='serve')txt=iconize((R.steep||R.cup||R.imm)?`${ns.icon||'✓'} ${ns.label}`:'✓ Servir');   // v25 · v26
+else if(ns.type==='wait')txt=iconize(`${ns.icon||'⏱'} ${ns.label}`);
+else if(ns.type==='drain')txt=`${ico('baixo')} ${ns.label}`;
 else txt=ns.label;
 bar.className='next-bar';
 bar.innerHTML=`<div class="next-content${ns.type==='pour'?' is-pour':''}${chip?' has-temp':''}">
@@ -3836,12 +3934,12 @@ ft.textContent=fmtMs(finalMs!=null?finalMs:(Date.now()-t0));
 ft.setAttribute('data-tstate',frozenState||'ok');   // mesma verdade do chip abaixo
 const alvo=targetSec(),real=Math.floor((finalMs!=null?finalMs:0)/1000);
 document.getElementById('finish-sub').innerHTML=(R.isCustom
-?`📝 ${esc(R.title)}<br>${esc(R.dripper)}`
+?`${marcaHTML('📝')} ${esc(R.title)}<br>${esc(R.dripper)}`
 :R.isExtra
-?`✨ ${R.title} · ${R.champion}<br>${R.dripper}`
-:`${medals[R.place]||''} ${R.champion} · ${R.year}<br>${R.dripper}`)
+?`${marcaHTML(R.flag||'✨')} ${R.title} · ${R.champion}<br>${R.dripper}`
+:`${R.place?marcaHTML(medals[R.place]):''} ${R.champion} · ${R.year}<br>${R.dripper}`)
 +`<br><span class="fin-cmp" data-tstate="${frozenState||'ok'}">${cmpText(real,alvo)}</span>`
-+(autoFinished?`<br><span class="fin-auto">encerrado automaticamente — tempo não confirmado</span>`:'');
++(autoFinished?`<br><span class="fin-auto">${ico('alerta')} encerrado automaticamente — tempo não confirmado</span>`:'');
 noteLogTs=null;         // v21: até o saveBrew dizer qual é o preparo desta tela
 saveBrew();             // item 2+3: auto-log + memoriza a dose desta receita
 buildFinishRating();    // item 4: matriz de avaliação fresca a cada extração
@@ -4070,7 +4168,7 @@ const m=recipeMeta(r);
 return `<button type="button" class="recipe-card mine" onclick="pickCustom('${r.customId}')"
 aria-label="Minha receita: ${esc(r.title)}. ${esc(r.dripper)}, proporção ${ratioLabel(r.ratio).replace(':',' para ')}. ${metaSpoken(m)}">
 <span class="rc-top">
-<span class="rc-place" aria-hidden="true">📝</span>
+<span class="rc-place" aria-hidden="true">${marcaHTML('📝')}</span>
 <span class="rc-info">
 <span class="rc-name">${esc(r.title)}</span>
 <span class="rc-method">${esc(r.dripper)} · minha receita</span>
@@ -4089,7 +4187,7 @@ R=customToRecipe(c);
 cameFromVariants=false;restoreDose();
 applyTimeScale();
 buildAccumCache();
-document.getElementById('s2-title').textContent=`📝 ${c.name}`;
+document.getElementById('s2-title').innerHTML=`${marcaHTML('📝')} ${esc(c.name)}`;
 renderSetup();show('s-setup');
 }
 function editCurrentCustom(){if(R&&R.isCustom)openBuilder(R.customId,'s-setup');}
@@ -4385,9 +4483,9 @@ return'tempo do '+pl()+(i<B.pours.length-1?' até o próximo despejo':B.imm&&B.e
 function stpHTML(k,i){
 const v=fldGet(k,i),b=bnd(k,i),nm=fieldName(k,i);
 return `<div class="stp" data-k="${k}" data-i="${i}">
-<button type="button" class="stp-b" data-d="-1" aria-label="Diminuir ${nm}"${v<=b.min?' aria-disabled="true"':''}>−</button>
+<button type="button" class="stp-b" data-d="-1" aria-label="Diminuir ${nm}"${v<=b.min?' aria-disabled="true"':''}>${ico('menos')}</button>
 <span class="stp-box"><input class="stp-in" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${v}" aria-label="${nm[0].toUpperCase()+nm.slice(1)}, em ${UNIT_SPOKEN[k]}"></span>
-<button type="button" class="stp-b" data-d="1" aria-label="Aumentar ${nm}"${v>=b.max?' aria-disabled="true"':''}>+</button>
+<button type="button" class="stp-b" data-d="1" aria-label="Aumentar ${nm}"${v>=b.max?' aria-disabled="true"':''}>${ico('mais')}</button>
 </div>`;
 }
 /* campo = rótulo (com a unidade) + stepper; o texto do rótulo ganha id quando
@@ -4409,7 +4507,7 @@ h+=`<div class="bld-pour" data-pi="${i}" role="group" aria-labelledby="bp-l${i}"
 <div class="bp-head">
 <span class="pour-time" id="bp-t${i}">0:00</span>
 <span class="bp-name"><span class="bp-l" id="bp-l${i}">${shown}</span><span class="bp-acc" id="bp-acc${i}"></span></span>
-<button type="button" class="bp-rm" data-rm="${i}" aria-label="Remover ${shown}"${n<=1?' aria-disabled="true"':''}>✕</button>
+<button type="button" class="bp-rm" data-rm="${i}" aria-label="Remover ${shown}"${n<=1?' aria-disabled="true"':''}>${ico('fechar')}</button>
 </div>
 <div class="bld-fields">
 ${fldHTML('Água','ml',i)}
@@ -4456,7 +4554,7 @@ const ea=$('bld-eadd');
 if(ea){const full=B.etapas.length>=MAX_ETAPAS;ea.setAttribute('aria-disabled',full?'true':'false');ea.textContent=full?`Máximo de ${MAX_ETAPAS} etapas`:'+ Adicionar etapa';}
 }
 $('bd-t').textContent=fmtShort(t0);
-const bdl=$('bd-l');if(bdl)bdl.textContent='⬇ '+((B.drainName||'').trim()||'Drenagem final');
+const bdl=$('bd-l');if(bdl)bdl.innerHTML=ico('baixo')+' '+esc((B.drainName||'').trim()||'Drenagem final');
 if(B.drainWait){const dt=$('bdw-t');if(dt)dt.textContent=fmtShort(t0+B.drain-B.drainWait.dur);}
 /* «＋ Pausa» da drenagem só existe com drenagem de 2 s ou mais */
 if((!B.drainWait&&B.drain>=2)!==!!document.querySelector('#bld-drain-x [data-add="dwait"]'))renderDrainX();
@@ -4480,7 +4578,7 @@ $('bld-timeline').innerHTML=tl.bar;$('bld-axis').innerHTML=tl.axis;
 /* mensagem: o bloqueio (proporção) vence o aviso (4:00) */
 const txt=issue||(lv==='risk'?`⚠ O plano passa de 4:00 (${fmtShort(T)}). Dá para salvar, mas o timer vai avisar aos 4:00: tempo assim costuma ser sinal de moagem fina demais.`:'');
 const msg=$('bld-msg');
-if(msg.textContent!==txt)msg.textContent=txt;
+textoIco(msg,txt);
 msg.hidden=!txt;
 const save=$('bld-save');
 save.classList.toggle('is-invalid',!!issue);
@@ -4643,7 +4741,7 @@ commitFocusedStepper();
 const msg=document.getElementById('bld-msg');
 const issue=builderIssue(sumMl(B.pours)/B.dose);
 if(issue){
-msg.textContent=issue;msg.hidden=false;
+delete msg.dataset.t;textoIco(msg,issue);msg.hidden=false;
 msg.classList.remove('pulse');void msg.offsetWidth;msg.classList.add('pulse');
 vib([40,60,40]);return;
 }
@@ -4661,7 +4759,7 @@ const forget=B.id&&brewSig(o)!==brewSig(JSON.parse(B.initial))?'custom_'+B.id:nu
 /* relê o que foi gravado: aba anônima e cota cheia falham em silêncio */
 const ok=saveCustom(rec,forget)&&loadCustoms().some(c=>c.id===rec.id&&c.updated===rec.updated);
 if(!ok){
-msg.textContent='⚠ Não foi possível salvar: este navegador bloqueou o armazenamento local (aba anônima?).';
+textoIco(msg,'⚠ Não foi possível salvar: este navegador bloqueou o armazenamento local (aba anônima?).');
 msg.hidden=false;vib([40,60,40]);return;
 }
 clearUndo();B=null;
@@ -4698,7 +4796,7 @@ buildList();show('s-select');
 let confirmCb=null,confirmFrom=null;
 function askConfirm(o){
 const m=document.getElementById('confirm-modal');
-document.getElementById('confirm-icon').textContent=o.icon||'?';
+{const k=String(o.icon||'?').replace(/\uFE0F/g,'');document.getElementById('confirm-icon').innerHTML=EMO_ICO[k]?ico(EMO_ICO[k]):esc(k);}
 document.getElementById('confirm-title').textContent=o.title;
 document.getElementById('confirm-text').textContent=o.text;
 document.getElementById('confirm-ok').textContent=o.ok||'Confirmar';
@@ -4789,8 +4887,8 @@ function pauseHTML(id,idT,idL,idAcc,acc,rm,rmLbl,k,i,idNm,tx,label){
 return `<div class="bld-pour is-pause"${id} role="group" aria-labelledby="${idL}">
 <div class="bp-head">
 <span class="pour-time pause" id="${idT}">0:00</span>
-<span class="bp-name"><span class="bp-l" id="${idL}">⏱ Pausa</span><span class="bp-acc"${idAcc?` id="${idAcc}"`:''}>${acc}</span></span>
-<button type="button" class="bp-rm" data-rmw="${rm}" aria-label="${rmLbl}">✕</button>
+<span class="bp-name"><span class="bp-l" id="${idL}">${ico('cronometro')} Pausa</span><span class="bp-acc"${idAcc?` id="${idAcc}"`:''}>${acc}</span></span>
+<button type="button" class="bp-rm" data-rmw="${rm}" aria-label="${rmLbl}">${ico('fechar')}</button>
 </div>
 <div class="bld-fields">${fldHTML('Duração',k,i)}</div>
 <label class="fld-l" for="${idNm}">Nome da pausa</label>
@@ -4839,13 +4937,13 @@ const p=B.pours[i];
 if(f==='name'&&p){p.name=v;const l=document.getElementById('bp-l'+i);if(l)l.textContent=v.trim()||pourLabel(i,B.pours.length);}
 else if(f==='note'&&p)p.note=v;
 else if(f==='wlabel'&&p&&p.wait)p.wait.label=v;
-else if(f==='dname'){B.drainName=v;const l=document.getElementById('bd-l');if(l)l.textContent='⬇ '+(v.trim()||'Drenagem final');}
+else if(f==='dname'){B.drainName=v;const l=document.getElementById('bd-l');if(l)l.innerHTML=ico('baixo')+' '+esc(v.trim()||'Drenagem final');}
 else if(f==='dwlabel'&&B.drainWait)B.drainWait.label=v;
 /* v26: textos das etapas e do fim; o título da linha acompanha ao vivo */
-else if(f==='elabel'&&B.etapas[i]){const e=B.etapas[i];e.label=v;const l=document.getElementById('be-l'+i);if(l)l.textContent=`${e.act?e.icon:'⏱'} ${v.trim()||etapaPadrao(e)}`;}
+else if(f==='elabel'&&B.etapas[i]){const e=B.etapas[i];e.label=v;const l=document.getElementById('be-l'+i);if(l)l.innerHTML=`${iconize(esc(e.act?e.icon:'⏱'))} ${esc(v.trim()||etapaPadrao(e))}`;}
 else if(f==='ecue'&&B.etapas[i])B.etapas[i].cue=v;
 else if(f==='enote'&&B.etapas[i])B.etapas[i].note=v;
-else if(f==='endname'){B.endName=v;const l=document.getElementById('bsv-l');if(l)l.textContent=`${B.endIcon||'✓'} ${v.trim()||'Servir'}`;}
+else if(f==='endname'){B.endName=v;const l=document.getElementById('bsv-l');if(l)l.innerHTML=`${iconize(esc(B.endIcon||'✓'))} ${esc(v.trim()||'Servir')}`;}
 else if(f==='endcue')B.endCue=v;
 }
 (function(){
@@ -4876,11 +4974,11 @@ const tipos=[['wait','⏱ Espera','Espera'],...ACT_ICONS.map(k=>[k,k,'Ação: '+
 return `<div class="bld-pour is-etapa${e.act?' is-act':''}" data-ei="${i}" role="group" aria-labelledby="be-l${i}" tabindex="-1">
 <div class="bp-head">
 <span class="pour-time etapa" id="be-t${i}">0:00</span>
-<span class="bp-name"><span class="bp-l" id="be-l${i}">${e.act?e.icon:'⏱'} ${esc((e.label||'').trim()||pd)}</span><span class="bp-acc" id="be-acc${i}">${e.act?'ação':'espera'}</span></span>
-<button type="button" class="bp-rm" data-rme="${i}" aria-label="Remover a etapa ${i+1}">✕</button>
+<span class="bp-name"><span class="bp-l" id="be-l${i}">${iconize(e.act?e.icon:'⏱')} ${esc((e.label||'').trim()||pd)}</span><span class="bp-acc" id="be-acc${i}">${e.act?'ação':'espera'}</span></span>
+<button type="button" class="bp-rm" data-rme="${i}" aria-label="Remover a etapa ${i+1}">${ico('fechar')}</button>
 </div>
 <div class="bld-fields">${fldHTML('Duração','edur',i)}</div>
-<div class="be-kind" role="group" aria-label="Tipo da etapa ${i+1}">${tipos.map(([k,t,a])=>`<button type="button" class="be-k${k===k0?' on':''}" data-ek="${k}" data-i="${i}" aria-pressed="${k===k0}" aria-label="${a}">${t}</button>`).join('')}</div>
+<div class="be-kind" role="group" aria-label="Tipo da etapa ${i+1}">${tipos.map(([k,t,a])=>`<button type="button" class="be-k${k===k0?' on':''}" data-ek="${k}" data-i="${i}" aria-pressed="${k===k0}" aria-label="${a}">${iconize(t)}</button>`).join('')}</div>
 <label class="fld-l" for="be-nm${i}">Nome</label>
 <input class="bld-in" id="be-nm${i}" type="text" maxlength="${WAIT_MAX}" autocomplete="off" enterkeyhint="done" data-tx="elabel" data-i="${i}" placeholder="${pd}" value="${esc(e.label)}">
 ${e.act?`<label class="fld-l" for="be-cue${i}">Chamada <span class="fld-u">(opcional)</span></label>
@@ -4904,14 +5002,14 @@ el.innerHTML=h;
 function renderEnd(){
 const el=document.getElementById('bld-end'),l=document.getElementById('bsv-l');
 if(!el||!B)return;
-if(!B.imm){el.innerHTML='';if(l)l.textContent='✓ Servir';return;}
+if(!B.imm){el.innerHTML='';if(l)l.innerHTML=ico('check')+' Servir';return;}
 const ic=B.endIcon||'✓';
-if(l)l.textContent=`${ic} ${(B.endName||'').trim()||'Servir'}`;
+if(l)l.innerHTML=`${iconize(esc(ic))} ${esc((B.endName||'').trim()||'Servir')}`;
 if(!B.endMore){el.innerHTML='<div class="bp-links"><button type="button" class="bp-link" data-add="emore" aria-label="Adicionar nome ao fim">＋ Nome do fim</button></div>';return;}
 el.innerHTML=`<div class="bp-more">
 <label class="fld-l" for="bend-nm">Nome do fim <span class="fld-u">(opcional)</span></label>
 <input class="bld-in" id="bend-nm" type="text" maxlength="${NAME_MAX}" autocomplete="off" enterkeyhint="done" data-tx="endname" placeholder="Servir" value="${esc(B.endName)}">
-<div class="be-kind" role="group" aria-label="Ícone do fim">${END_ICONS.map(k=>`<button type="button" class="be-k${k===ic?' on':''}" data-endk="${k}" aria-pressed="${k===ic}" aria-label="${END_NOME[k]}">${k}</button>`).join('')}</div>
+<div class="be-kind" role="group" aria-label="Ícone do fim">${END_ICONS.map(k=>`<button type="button" class="be-k${k===ic?' on':''}" data-endk="${k}" aria-pressed="${k===ic}" aria-label="${END_NOME[k]}">${iconize(k)}</button>`).join('')}</div>
 <label class="fld-l" for="bend-cue">Chamada <span class="fld-u">(opcional)</span></label>
 <input class="bld-in" id="bend-cue" type="text" maxlength="${CUE_MAX}" autocomplete="off" enterkeyhint="done" data-tx="endcue" placeholder="PRONTO" value="${esc(B.endCue)}">
 </div>`;
@@ -5070,18 +5168,18 @@ function histCardHTML(r,f){
 const st=r.target!=null?timeStateFor(r.sec,r.target,f.steep||f.cup||f.imm):null;   // v25 · v26
 const diz={risk:'sinal de moagem fina demais',over:'passou do alvo',draining:f.steep?'após o tempo de corte':f.cup?'depois do fim da prova':f.imm?'depois do fim do plano':'escoando após o alvo',ok:'dentro do alvo'};
 const d=new Date(r.ts);
-const meta=[f.gone?'receita apagada':`☕ ${esc(f.dripper)}`];
+const meta=[f.gone?'receita apagada':esc(f.dripper)];
 if(r.dose!=null)meta.push(fmtDose(r.dose));
 /* no Flash Brew a água da linha é só a quente; o gelo sai da mesma conta do setup */
 if(r.water!=null)meta.push(`${rnd(r.water)} ml`+(f.iceFrac&&r.dose!=null&&r.ratio!=null?` + ${rnd(r.dose*r.ratio*f.iceFrac)} g ${f.jarTemp?'de água na jarra':'gelo'}`:''));   // v31
 if(r.ratio!=null)meta.push(ratioLabel(r.ratio));
 const rated=r.acid!=null;
 return `<article class="hist-card">
-<div class="hc-top"><span class="hc-ic" aria-hidden="true">${esc(f.ic)}</span><span class="hc-name">${esc(f.name)}</span><span class="hc-hour">${p2(d.getHours())}:${p2(d.getMinutes())}</span></div>
+<div class="hc-top"><span class="hc-ic" aria-hidden="true">${marcaHTML(f.ic)}</span><span class="hc-name">${esc(f.name)}</span><span class="hc-hour">${p2(d.getHours())}:${p2(d.getMinutes())}</span></div>
 <div class="hc-time"><span class="hc-real">${fmtShort(r.sec)}</span>${st?`<span class="fin-cmp" data-tstate="${st}">${cmpText(r.sec,r.target)}<span class="sr-only">, ${diz[st]}</span></span>`:''}</div>
 <div class="hc-meta">${meta.join(' · ')}</div>${(r.grind||r.coffee)?`<div class="hc-note">${[r.grind?'Moagem '+esc(r.grind):'',r.coffee?esc(r.coffee):''].filter(Boolean).join(' · ')}</div>`:''}
 ${r.auto?'<div class="hc-auto">encerrou sozinho · tempo não confirmado</div>':''}
-<div class="hc-tip${rated?'':' none'}">${rated?coachingTipFor(r.acid,r.strength,f.cup?'cup':(f.steep||f.imm)).split(' · ').map(t=>`<span class="hc-part">${esc(t)}</span>`).join('<span class="sr-only"> · </span>'):'sem avaliação'}</div>
+<div class="hc-tip${rated?'':' none'}">${rated?coachingTipFor(r.acid,r.strength,f.cup?'cup':(f.steep||f.imm)).split(' · ').map(t=>`<span class="hc-part">${esc(semEmoji(t))}</span>`).join('<span class="sr-only"> · </span>'):'sem avaliação'}</div>
 ${f.gone?'':`<div class="hc-act"><button type="button" class="hc-redo" onclick="redoBrew(${r.i})" aria-label="Preparar de novo: ${esc(f.name)}, ${p2(d.getHours())}:${p2(d.getMinutes())}${r.dose!=null?', '+fmtDose(r.dose):''}"><span aria-hidden="true">↻</span> Preparar de novo</button></div>`}
 </article>`;
 }
@@ -5115,7 +5213,7 @@ if(!all.length){
 document.getElementById('hist-chips').innerHTML='';
 document.getElementById('hist-sum').textContent='';
 document.getElementById('hist-body').innerHTML=`<div class="empty-state" role="status">
-<div class="es-ic" aria-hidden="true">🕘</div>
+<div class="es-ic" aria-hidden="true">${ico('relogio')}</div>
 <div class="es-t">Nenhum preparo gravado</div>
 <div class="es-s">Conclua um preparo e ele aparece aqui.</div></div>${dataLinkHTML('s-history')}`;   // v23
 return;
@@ -5130,11 +5228,11 @@ const label=histDayLabel(r.ts,now),last=days[days.length-1];
 if(last&&last.label===label)last.rows.push(r);else days.push({label,rows:[r]});
 });
 document.getElementById('hist-body').innerHTML=days.map((g,i)=>`<section class="hist-day" aria-labelledby="hd-${i}">
-<h3 class="year-header" id="hd-${i}"><span>📅 ${g.label}</span><span class="yh-n">${pl(g.rows.length,'preparo','preparos')}</span></h3>
+<h3 class="year-header" id="hd-${i}"><span>${g.label}</span><span class="yh-n">${pl(g.rows.length,'preparo','preparos')}</span></h3>
 ${g.rows.map(r=>histCardHTML(r,info(r))).join('')}
 </section>`).join('')
 +dataLinkHTML('s-history')   // v23
-+`<button class="bld-del" id="hist-del" type="button" onclick="askClearHistory()"><span aria-hidden="true">🗑</span> Apagar todo o histórico</button>`;
++`<button class="bld-del" id="hist-del" type="button" onclick="askClearHistory()">${ico('lixeira')} Apagar todo o histórico</button>`;
 }
 function openHistory(){
 histFilter=null;renderHistory();
@@ -5186,7 +5284,7 @@ const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const plural=(n,um,varios)=>`${n} ${n===1?um:varios}`;
 let dataFrom='s-select';
 function dataLinkHTML(from){
-return `<button type="button" class="data-link"${from==='s-history'?' id="hist-data"':''} onclick="openData('${from==='s-history'?'s-history':'s-select'}')"><span aria-hidden="true">💾</span> Seus dados · cópia de segurança</button>`;
+return `<button type="button" class="data-link"${from==='s-history'?' id="hist-data"':''} onclick="openData('${from==='s-history'?'s-history':'s-select'}')">${ico('disquete')} Seus dados · cópia de segurança</button>`;
 }
 function openData(from){
 dataFrom=from==='s-history'?'s-history':'s-select';
@@ -5216,7 +5314,7 @@ renderProtection();
 /* Proteção: com ela, o navegador não apaga os dados do site para liberar espaço. Quem decide é o
    navegador (o Chrome e o Safari decidem sozinhos, o Firefox pergunta); o app só pergunta quando a
    pessoa pede, nunca sozinho. */
-const PROT_ON='🔒 Protegidos: o navegador não apaga estes dados para liberar espaço.';
+const PROT_ON='Protegidos: o navegador não apaga estes dados para liberar espaço.';
 const PROT_OFF='Sem proteção: se faltar espaço no aparelho, o navegador pode apagar estes dados.';
 function renderProtection(){
 const p=document.getElementById('dt-prot'),b=document.getElementById('dt-persist'),S=navigator.storage;
