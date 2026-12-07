@@ -1438,6 +1438,28 @@ text-align:center;cursor:pointer}
    surface: o mesmo jeito do --terra-text. O --red continua nos fundos, nas bordas e no texto sobre o red-bg. */
 :root{--red-text:#e27e66}
 .dt-st.err{color:var(--red-text)}
+/* ══ v26 do computador · EXTRAS RECOLHÍVEIS (06/12/2026; a n26 da nuvem é o construtor de imersão) ══
+   Na lista completa, o cabeçalho dos Extras é um botão (alvo ≥ 44 px) que abre e fecha os cartões.
+   O título mantém o desenho do cabeçalho de antes; à direita, a quantidade e uma seta.
+   Sem espaço (tela estreita, fonte grande, zoom), a quantidade e a seta descem para uma linha
+   própria, à direita; o ✨ fica sempre ao lado do título (os dois no .eh-lab), e o título nunca fica
+   mais estreito que a palavra mais longa. */
+.extras-group.eh-fold .extras-header{padding-bottom:0}
+.extras-group.eh-fold:not(.open) .extras-header{margin-bottom:0}
+.extras-header .eh-h{flex:1;min-width:0;margin:0;font:inherit}
+.eh-btn{display:flex;flex-wrap:wrap;align-items:center;column-gap:9px;row-gap:2px;width:100%;min-height:44px;
+padding:4px 0 8px;margin:0;background:none;border:0;color:inherit;font-family:inherit;text-align:left;
+cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eh-lab{display:flex;align-items:center;gap:9px;flex:1 1 auto}
+.eh-lab .eh-t{flex:1 1 auto}
+.eh-side{display:flex;align-items:center;gap:7px;margin-left:auto;flex-shrink:0}
+.eh-btn .eh-n{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+color:var(--text-muted)}
+.eh-chev{flex-shrink:0;width:8px;height:8px;margin:0 5px 4px 3px;
+border-right:2px solid var(--terra-text);border-bottom:2px solid var(--terra-text);
+transform:rotate(45deg);transition:transform .2s var(--ease)}
+.extras-group.open .eh-chev{transform:translateY(3px) rotate(-135deg)}
+.eh-btn:active .eh-t{opacity:.8}
 /* ══════════════════════════════════════════════════════════
    v28 · FONTE E ZOOM DE 200% (item 11 do plano até a volta; achado da auditoria da v24).
    Dois jeitos de aumentar: a fonte do sistema (o Firefox do Android aplica; aqui, as fontes
@@ -2761,6 +2783,9 @@ function goHome(){stopBrew();const f=document.getElementById('finish');f.classLi
    ═══════════════════════════════════════════ */
 /* ═══ BUSCA + FILTROS ═══ */
 let filterMode='all',searchQ='';
+/* v26 do computador · Extras recolhíveis: fechados ao abrir o app, para as campeãs aparecerem primeiro.
+   A escolha vale só na sessão (não vai para a loja). Com filtro ou busca, abertos. */
+let extrasOpen=false;
 const FILTERS=[{k:'all',label:'Todas'},{k:'new',label:'✨ Extras'},
 {k:'v60',label:'V60'},{k:'origami',label:'Origami'},{k:'orea',label:'OREA'},{k:'other',label:'Outros'}];
 
@@ -2845,10 +2870,20 @@ ${showCreate?`<button type="button" class="create-card" onclick="openBuilder(nul
 }
 
 if(extras.length){
-html+=`<section class="extras-group" aria-labelledby="extras-h">
+/* v26 do computador · na lista completa (a mesma condição do «Criar receita») os Extras recolhem;
+   com filtro ou busca ficam abertos, como antes */
+const fold=showCreate,open=!fold||extrasOpen;
+html+=fold?`<section class="extras-group eh-fold${open?' open':''}" aria-labelledby="extras-h">
+<div class="extras-header"><h2 class="eh-h" id="extras-h"><button type="button" class="eh-btn"
+aria-expanded="${open}" aria-controls="extras-body" onclick="toggleExtras()">
+<span class="eh-lab"><span class="eh-ic" aria-hidden="true">✨</span><span class="eh-t">Extras · Fora do WBrC</span></span>
+<span class="eh-side"><span class="eh-n">${extras.length} receita${extras.length>1?'s':''}</span><span class="eh-chev" aria-hidden="true"></span></span>
+</button></h2></div>
+<div class="extras-body" id="extras-body"${open?'':' hidden'}>`:`<section class="extras-group" aria-labelledby="extras-h">
 <div class="extras-header"><span class="eh-ic" aria-hidden="true">✨</span>
 <h2 class="eh-t" id="extras-h">Extras · Fora do WBrC</h2></div>
-${extras.map(e=>{
+`;
+html+=`${extras.map(e=>{
 const idx=EXTRAS.indexOf(e),m=recipeMeta(e);
 return `<button type="button" class="extra-card${e.badgeKind?' kind-'+e.badgeKind:''}" onclick="pickExtra(${idx})"
 aria-label="${e.badge}: ${e.title}, ${e.byline||('de '+e.champion+', '+e.country)}. ${e.dripper}. ${metaSpoken(m)}">
@@ -2864,7 +2899,7 @@ aria-label="${e.badge}: ${e.title}, ${e.byline||('de '+e.champion+', '+e.country
 <span class="ex-tagline">${e.tagline}</span>
 <span class="ex-meta"><span class="rc-tag">☕ <b>${e.dripperShort||e.dripper}</b></span>${metaTags(m)}</span>
 </button>`;}).join('')}
-</section>`;
+${fold?'</div>':''}</section>`;
 }
 
 const byYear={};
@@ -2924,6 +2959,14 @@ document.getElementById('filter-chips').innerHTML=FILTERS.map(f=>
 aria-pressed="${filterMode===f.k}" onclick="setFilter('${f.k}')">${f.label}</button>`).join('');
 }
 function setFilter(k){filterMode=k;buildChips();buildList();vib(15);}
+/* v26 do computador · abre e fecha os Extras sem refazer a lista: o foco fica no botão */
+function toggleExtras(){
+extrasOpen=!extrasOpen;
+const btn=document.querySelector('#recipe-list .eh-btn'),body=document.getElementById('extras-body');
+if(!btn||!body){buildList();return;}
+btn.setAttribute('aria-expanded',String(extrasOpen));body.hidden=!extrasOpen;
+btn.closest('.extras-group').classList.toggle('open',extrasOpen);vib(15);
+}
 function onSearch(v){
 searchQ=(v||'').trim().toLowerCase();
 document.getElementById('search-clear').hidden=!v;
