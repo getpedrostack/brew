@@ -1622,6 +1622,12 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
 .es-ic .ico{width:1em;height:1em;stroke-width:1.4}
 .ice-ic,.sn-ic{display:flex}
 .dt-btn .ico,.dt-btn2 .ico,.data-link .ico,.bld-del .ico{font-size:18px}
+/* ═══ ★ v28 · o botão do histórico volta a receber o toque (rodada de 10/12) ═══════════════════
+   Na v27 o selo do Instagram saiu de cima do cabeçalho e a .head-row subiu para a altura do botão
+   do histórico. Os dois são filhos da .s1-top com z-index 1 (.s1-top > *), e a .head-row vem depois no
+   HTML: pintava por cima e ficava com o toque nos 44 × 44 px inteiros do botão, em todo tamanho de
+   tela (o botão só abria pelo teclado). O botão sobe um degrau; nada muda de lugar nem de tamanho. */
+.s1-top > .hist-btn{z-index:2}
 </style>
 </head>
 <body>
