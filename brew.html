@@ -2729,14 +2729,17 @@ if(renderRedoMemory(el))return;   // v22: preparando de novo um preparo do hist�
 const recs=loadStore().recipes||{};
 const rec=recs[recipeKey()];
 const gl=rec?noteTxt(rec.grind,GRIND_MAX):'';   // v21: texto do usuário, escapado abaixo
-if(rec&&rec.acid!=null&&rec.strength!=null){
+/* v29: a dose só aparece se for número. Uma cópia restaurada de fora podia trazer texto aqui, e o
+   texto ia direto para o HTML (ou aparecia «undefined g» quando a dose faltava). */
+const dn=rec&&typeof rec.dose==='number'?rec.dose:NaN,dOk=isFinite(dn)&&dn>0;
+if(rec&&rec.acid!=null&&rec.strength!=null&&dOk){
 const rl=(typeof rec.ratio==='number'&&isFinite(rec.ratio))?' · '+ratioLabel(rec.ratio):'';
 const sl=(R&&R.steep&&isFinite(Number(rec.steep)))?' · '+fmtShort(Number(rec.steep)):'';
-el.innerHTML=`<span class="sm-label">↻ Da última vez (${fmtDose(rec.dose)}${rl}${sl}${gl?' · moagem '+esc(gl):''})</span><span class="sm-tip">${esc(rec.tip)}</span>`;
+el.innerHTML=`<span class="sm-label">↻ Da última vez (${fmtDose(dn)}${rl}${sl}${gl?' · moagem '+esc(gl):''})</span><span class="sm-tip">${esc(rec.tip)}</span>`;
 el.classList.add('show');
-}else if(rec&&rec.dose){
+}else if(rec&&dOk){
 const sl=(R&&R.steep&&isFinite(Number(rec.steep)))?' e '+fmtShort(Number(rec.steep)):'';
-el.innerHTML=`<span class="sm-label">↻ Última vez</span><span class="sm-tip">você usou ${fmtDose(rec.dose)}${sl} nesta receita${gl?', moagem '+esc(gl):''}.</span>`;
+el.innerHTML=`<span class="sm-label">↻ Última vez</span><span class="sm-tip">você usou ${fmtDose(dn)}${sl} nesta receita${gl?', moagem '+esc(gl):''}.</span>`;
 el.classList.add('show');
 }else{el.classList.remove('show');el.innerHTML='';}
 }
@@ -2821,7 +2824,9 @@ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur
 
 /* Audio — resume() é obrigatório no mobile (iOS/Android bloqueiam AudioContext até interação) */
 function ensureAudio(){
-if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+/* v29: sem Web Audio (navegador antigo, modo restrito) ou com o construtor recusando, o app segue
+   mudo em vez de travar: antes, escolher uma receita parava aqui com erro e a tela não abria. */
+if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=new AC();}catch(e){return;}}
 /* v24: «interrupted» (iPhone: outro app, ligação, tela bloqueada) também pede resume(). Antes, só
    «suspended», e o som podia não voltar depois de bloquear a tela. Fechado, o navegador recusaria. */
 if(audioCtx.state!=='running'&&audioCtx.state!=='closed'){try{const p=audioCtx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
@@ -3532,10 +3537,13 @@ btn.setAttribute('onclick','togglePause()');btn.disabled=false;
 }
 }
 /* Encerra de verdade: congela o tempo REAL e o estado que ele representa. */
-function finishBrew(auto){
+function finishBrew(auto,capSec){
 if(finalMs!=null)return;
 autoFinished=!!auto;
+/* v29: no encerramento automático, o tempo gravado para no limite. Antes ficava o instante em que o
+   app voltou (tela bloqueada, outra aba): 11:45 no histórico para uma receita de 3:25. */
 finalMs=Date.now()-t0;
+if(auto&&capSec>0)finalMs=Math.min(finalMs,Math.round(capSec*1000));
 clearInterval(ticker);ticker=null;
 overtime=false;paused=false;
 document.getElementById('brew-clock').textContent=fmtMs(finalMs);
@@ -3650,12 +3658,14 @@ vib([200,80,200]);
    Aba suspensa ou tela bloqueada fazem o relógio saltar. O café continuou a
    escoar — pausar seria mentir —, mas os despejos pulados NÃO foram anunciados
    e a interface não pode dá-los como cumpridos em silêncio. */
-function showGap(fromIdx,toIdx,secs){
+function showGap(fromIdx,toIdx,secs,late){
 const el=document.getElementById('gap-notice');if(!el)return;
 const pulados=[];
 for(let i=fromIdx+1;i<toIdx;i++)if(R.steps[i].type==='pour')pulados.push(R.steps[i].label);
 const np=pulados.length;   // concordância: "1 despejo passou", "2 despejos passaram"
-el.innerHTML=`${ico('alerta')} O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${pulados.join(', ')})`:''}`;
+const atual=R.steps[toIdx];
+const atraso=(!np&&late>3&&atual&&(atual.type==='pour'||atual.act))?` — o aviso de «${esc(atual.label)}» saiu ${fmtShort(late)} atrasado`:'';
+el.innerHTML=`${ico('alerta')} O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${esc(pulados.join(', '))})`:atraso}`;
 el.hidden=false;gapShown=true;
 }
 function dismissGap(){const el=document.getElementById('gap-notice');if(el){el.hidden=true;}gapShown=false;}
@@ -3673,13 +3683,17 @@ const steps=R.steps;
 let newIdx=0;
 for(let i=0;i<steps.length;i++){if(elapsed>=steps[i].atSec)newIdx=i;}
 /* salto de relógio: o ticker roda a 80 ms, então >3 s é suspensão do app */
-if(lastTickEl&&elapsed-lastTickEl>3&&newIdx>curIdx+1)showGap(curIdx,newIdx,elapsed-lastTickEl);
+/* v29: também quando só UM passo virou durante a parada, se o aviso dele chega mais de 3 s atrasado
+   (antes, nada aparecia e o despejo era anunciado sem dizer do atraso). Só despejo ou ação: esperas não. */
+if(lastTickEl&&elapsed-lastTickEl>3&&(newIdx>curIdx+1||(newIdx===curIdx+1&&elapsed-steps[newIdx].atSec>3&&(steps[newIdx].type==='pour'||steps[newIdx].act))))
+showGap(curIdx,newIdx,elapsed-lastTickEl,elapsed-steps[newIdx].atSec);
 lastTickEl=elapsed;
 if(newIdx!==curIdx){curIdx=newIdx;onStepChange(curIdx);}
 /* rede de segurança: sessão abandonada em prorrogação encerra sozinha */
 /* o encerramento automático nunca pode acontecer antes de os 4:00 terem
    ficado visíveis por um tempo — em receitas curtas o cap chegava aos 3:40 */
-if(overtime&&elapsed>Math.max(targetSec()+OVERTIME_CAP,RISK_SEC+60)){finishBrew(true);return;}
+const cap=Math.max(targetSec()+OVERTIME_CAP,RISK_SEC+60);
+if(overtime&&elapsed>cap){finishBrew(true,cap);return;}
 tickNextBar(elapsed);   // M1: só atualiza o número do countdown
 updateRing(elapsed);
 }
@@ -5425,6 +5439,21 @@ return null;
 /* O mesmo critério do histórico: sem receita, sem tempo ou sem data, a linha não tem como aparecer. */
 const copyEntryOk=e=>isPlain(e)&&typeof e.key==='string'&&!!e.key&&typeof e.ts==='number'&&isFinite(e.ts)&&e.ts>0
 &&typeof e.ms==='number'&&isFinite(e.ms)&&e.ms>=0;
+/* v29 · A memória de uma receita (dose, proporção, tempo, avaliação, dica, moagem) entra da cópia só
+   com os campos que o app grava, cada um do tipo certo. Antes ela entrava inteira, como veio: uma
+   cópia mexida à mão (ou recebida de alguém) podia pôr HTML na tela de ajuste. */
+function memEntry(o){
+const num=(v,lo,hi)=>typeof v==='number'&&isFinite(v)&&v>=lo&&v<=hi;
+const m={};
+if(num(o.dose,1,80))m.dose=o.dose;
+if(num(o.ratio,1,40))m.ratio=o.ratio;
+if(num(o.steep,1,3600))m.steep=o.steep;
+if((o.acid===0||o.acid===1||o.acid===2)&&(o.strength===0||o.strength===1||o.strength===2)){m.acid=o.acid;m.strength=o.strength;
+const tip=noteTxt(o.tip,200);if(tip)m.tip=tip;}
+const g=noteTxt(o.grind,GRIND_MAX);if(g)m.grind=g;
+if(num(o.ts,1,8.64e15))m.ts=o.ts;
+return(m.dose!=null||m.grind)?m:null;
+}
 /* Junta em `s` (um objeto recém-lido do armazenamento) só o que falta. Devolve o resultado e as
    contagens; quem grava é applyCopy. */
 function mergeCopy(s,inc){
@@ -5443,7 +5472,7 @@ s.log=log.concat(taken).map((e,i)=>({e,i})).sort((x,y)=>(tsOf(x.e)-tsOf(y.e))||(
 }
 const rs=isPlain(s.recipes)?s.recipes:null,ri=isPlain(inc.recipes)?inc.recipes:{},novas=[];
 Object.keys(ri).forEach(k=>{if(!BAD_KEYS.includes(k)&&isPlain(ri[k])&&!(rs&&hasOwn(rs,k)))novas.push(k);});
-if(novas.length){const r=rs||{};novas.forEach(k=>{r[k]=ri[k];});s.recipes=r;a.mem=novas.length;}
+if(novas.length){const r=rs||{};let n=0;novas.forEach(k=>{const m=memEntry(ri[k]);if(m){r[k]=m;n++;}});if(n){s.recipes=r;a.mem=n;}}
 if(typeof inc.timeScale==='boolean'&&!hasOwn(s,'timeScale')){s.timeScale=inc.timeScale;a.pref++;}
 const cafe=noteTxt(inc.lastCoffee,COFFEE_MAX);
 if(cafe&&!noteTxt(s.lastCoffee,COFFEE_MAX)){s.lastCoffee=cafe;a.pref++;}

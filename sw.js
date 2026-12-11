@@ -1,6 +1,6 @@
 /* Service worker — app shell offline, amigável a updates. Só ativa em http(s). */
 const PREFIXO = 'wbrc-shell-';
-const CACHE = PREFIXO + 'v28';
+const CACHE = PREFIXO + 'v29';
 const ASSETS = [
   './brew.html',
   './manifest.webmanifest',
@@ -32,28 +32,32 @@ self.addEventListener('fetch', e => {
   const isDoc = req.mode === 'navigate' || req.destination === 'document' || url.pathname.endsWith('.html');
 
   if (isDoc) {
-    // network-first: versão mais nova quando online; cache como fallback offline
+    // network-first: versão mais nova quando online; cache como fallback offline.
+    // v29: só resposta boa (200) entra no cache. Antes, um 404 ou 5xx passageiro (um deploy do
+    // GitHub Pages no meio) substituía o brew.html guardado, e o app aberto offline mostrava a
+    // página de erro. Com erro do servidor, vale a cópia guardada, se houver.
+    const doCache = () => caches.match(req).then(h => h || caches.match('./brew.html'));
     e.respondWith(
       fetch(req).then(resp => {
+        if (!resp.ok) return caches.match(req).then(h => h || resp);   // só a cópia do mesmo endereço
         const copy = resp.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
+        e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy)));
         return resp;
-      }).catch(() => caches.match(req).then(h => h || caches.match('./brew.html')))
+      }).catch(doCache)
     );
     return;
   }
 
   // demais GET: stale-while-revalidate (rápido + atualiza em segundo plano)
-  e.respondWith(
-    caches.match(req).then(hit => {
-      const net = fetch(req).then(resp => {
-        if (url.origin === location.origin) {
-          const copy = resp.clone();
-          caches.open(CACHE).then(c => c.put(req, copy));
-        }
-        return resp;
-      }).catch(() => hit);
-      return hit || net;
-    })
-  );
+  // v29: só resposta boa entra no cache, e o SW espera a gravação terminar (waitUntil no próprio
+  // evento, chamado já na hora: chamado depois, o navegador pode recusar).
+  const net = fetch(req).then(resp => {
+    if (url.origin === location.origin && resp.ok) {
+      const copy = resp.clone();
+      return caches.open(CACHE).then(c => c.put(req, copy)).then(() => resp, () => resp);
+    }
+    return resp;
+  });
+  e.waitUntil(net.then(() => {}, () => {}));
+  e.respondWith(caches.match(req).then(hit => hit || net));
 });
