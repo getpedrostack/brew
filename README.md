@@ -2,7 +2,7 @@
 
 Timer guiado para coar café com as receitas dos campeões do World Brewers Cup (2015 a 2026),
 mais extras: Kasuya 4:6 e 10 despejos, Hoffmann, Flash Brew, AeroPress da casa, AeroPress
-campeã de 2025 e a prova de torra. Diz cada despejo na hora certa, com bipe, vibração e a
+campeãs de 2025 e 2026 e a prova de torra. Diz cada despejo na hora certa, com bipe, vibração e a
 temperatura; ajusta tempos e água para a sua dose; guarda o histórico com a avaliação e a
 moagem; e tem um construtor para as suas próprias receitas.
 

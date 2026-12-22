@@ -526,7 +526,7 @@ box-shadow:0 8px 30px rgba(142,197,236,.2)}
 padding:12px 14px;border-radius:12px;background:var(--ice-bg);border:2px solid var(--ice)}
 .ice-row[hidden]{display:none}
 .ice-ic{font-size:22px;flex-shrink:0}
-.ice-main{font-size:14px;font-weight:700;color:var(--text)}
+.ice-main{flex:1 1 8em;font-size:14px;font-weight:700;color:var(--text)}   /* v33: ao lado do ícone; sem caber, quebra ali mesmo */
 .ice-main b{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ice);margin:0 2px}
 .ice-note{flex-basis:100%;font-size:12px;font-weight:600;color:var(--text-muted);padding-left:29px}
 .stat-sub{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
@@ -1628,6 +1628,14 @@ transform:rotate(45deg);transition:transform .2s var(--ease)}
    HTML: pintava por cima e ficava com o toque nos 44 × 44 px inteiros do botão, em todo tamanho de
    tela (o botão só abria pelo teclado). O botão sobe um degrau; nada muda de lugar nem de tamanho. */
 .s1-top > .hist-btn{z-index:2}
+/* ═══ ★ v32 · o preparo deitado: o relógio e o «alvo · faltam» na mesma linha (rodada de 12/12) ═══════════
+   Na v27 o «alvo · faltam» passou a 14 px, embaixo do relógio. Com o celular deitado, o topo do preparo foi
+   de 55 para 63 px, e a 568×320 o cartão de despejo passava 1 px da área mesmo com o número no mínimo
+   (40 px). Deitado e baixo, os dois vão lado a lado, na linha de base, com a mesma letra: o topo volta a
+   ~43 px, e a área do passo ganha a diferença (o número da balança e o anel crescem). Em pé, nada muda. */
+@media (orientation:landscape) and (max-height:520px){
+.clock-block{flex-direction:row;align-items:baseline;gap:10px}
+}
 </style>
 </head>
 <body>
@@ -2439,6 +2447,30 @@ designDose:18,steps:[
 {atSec:35,type:'wait',label:'Infusão',dur:15},
 {atSec:50,type:'wait',act:true,icon:'⬇',cue:'⬇ PRESSIONE O ÊMBOLO',label:'Pressionar devagar',note:'pressão leve · uns 20 s até o fim',dur:20},
 {atSec:70,type:'serve',icon:'✓',cue:'✓ SIRVA',label:'Servir'}]},
+
+/* v33 · AeroPress campeã mundial de 2026 — Derlin Roa (Colômbia), World AeroPress Championship, final de
+   6/12/2026 na Cidade do México. 19 g; Comandante C40 em 35 cliques, sem a palha; AeroPress em pé, tampa
+   Flow Control, um filtro de papel Sibarist FAST e o Hario Drip Assist; água de 56 ppm. 120 g a 90 °C
+   passam pelo café (60 g aos 0:00 e 60 g aos 0:30, 15 s cada); girar aos 1:30; encaixar e pressionar de
+   leve das 1:45 às 1:55; depois, 60 g a 70 °C direto no café (o bypass). A água do fim é 60/180 do total:
+   a mesma conta da jarra (`iceFrac`, `jarTemp`), com `jarAfter` — separada antes de começar, entra no
+   passo `jarAdd`, com a quantidade da dose. Imersão (`imm`): sem alerta de 4:00 e sem escala do tempo.
+   Fontes: worldaeropresschampionship.com/pages/recipes e pourist.app/en/recipes/derlin-roa-wac-2026-winning
+   (abertas em 12/12/2026); proposta de 12/12/2026, opção B, aprovada pelo Pedro. */
+{id:'wac2026',key:'wac2026',badge:'CAMPEÃ',flag:'🇨🇴',champion:'Derlin Roa',country:'Colômbia',
+year:2026,isExtra:true,imm:true,defaultDose:19,title:'AeroPress Campeã 2026',byline:'Derlin Roa · Mundial de AeroPress',
+dripper:'AeroPress + água no fim',dripperShort:'AeroPress',ratio:180/19,iceFrac:60/180,jarTemp:70,jarAfter:true,
+tagline:'Dois despejos e a água a 70 °C no fim: a receita do mundial de AeroPress de 2026.',
+desc:'A receita campeã do Campeonato Mundial de AeroPress de 2026 (Derlin Roa, Colômbia; final de 6/12/2026, na Cidade do México). Antes de começar, separe a água do fim: 60 g a 70 °C para 19 g de café, um terço do total. A AeroPress vai em pé, com a tampa Flow Control, um filtro de papel e o Hario Drip Assist por cima, para espalhar a água. Dois despejos de 60 g a 90 °C, aos 0:00 e aos 0:30, do centro para fora, em 15 s cada; aos 1:30, gire a AeroPress de leve; aos 1:45, encaixe o êmbolo e pressione de leve, por uns 10 s. Depois, junte a água separada direto no café. Na receita: Comandante C40 em 35 cliques, sem a palha, filtro Sibarist FAST e água de 56 ppm.',
+designDose:19,steps:[
+{atSec:0,type:'pour',label:'Primeiro despejo',frac:60/180,temp:90,note:'sobre o Drip Assist, do centro para fora · 15 s'},
+{atSec:15,type:'wait',label:'Infusão',dur:15},
+{atSec:30,type:'pour',label:'Segundo despejo',frac:60/180,temp:90,note:'igual ao primeiro · 15 s'},
+{atSec:45,type:'wait',label:'Infusão',dur:45},
+{atSec:90,type:'wait',act:true,icon:'⟲',cue:'⟲ GIRE A AEROPRESS',label:'Girar de leve',dur:15},
+{atSec:105,type:'wait',act:true,icon:'⬇',cue:'⬇ PRESSIONE O ÊMBOLO',label:'Pressionar de leve',note:'encaixe e pressione de leve · uns 10 s',dur:10},
+{atSec:115,type:'wait',act:true,icon:'💧',cue:'💧 JUNTE A ÁGUA',label:'Juntar a água separada',jarAdd:true,dur:10},
+{atSec:125,type:'serve',icon:'✓',cue:'✓ SIRVA',label:'Servir'}]},
 ];
 
 /* ═══ IMERSÃO LONGA: agenda ═══
@@ -2497,6 +2529,9 @@ const pourTotalDisp=()=>accumDisp.length?accumDisp[accumDisp.length-1]:rnd(total
    (as frações somam 1), mas menor no Flash Brew, onde parte do rendimento é o gelo
    da jarra — sem isso o "TOTAL x de y ml" nunca fecharia durante o preparo. */
 const pourTotal=()=>accumCache.length?accumCache[accumCache.length-1]:totalW();
+/* v33 · a água do fim (a AeroPress campeã de 2026, `jarAfter`): separada antes, entra depois de prensar, no
+   passo `jarAdd`. A quantidade acompanha a dose e a proporção, como a da jarra, e é a mesma do ajuste. */
+const jarAddNote=()=>`${rnd(totalW()*R.iceFrac)} g a ${R.jarTemp} °C · direto no café`;
 /* ε de 1e-6, não 0,15: com a tolerância antiga a Wölfl (270/17 = 15,88) exibia
    "1:16" e usava 15,88 — 2 ml de diferença a 17 g, 9 ml a 80 g, e Wölfl e Medina
    (16,13) mostravam o MESMO rótulo com águas diferentes. Uma casa decimal limita
@@ -3374,11 +3409,11 @@ if(iceRow){
 if(hasIce){document.getElementById('ice-val').textContent=rnd(iceMl);iceRow.hidden=false;
 /* v31 · a linha da jarra: gelo (o texto de sempre) ou água, com a temperatura. Refeita a cada ajuste,
    porque a mesma linha serve às duas receitas */
-const jw=!!R.jarTemp,im=iceRow.querySelector('.ice-main');
+const jw=!!R.jarTemp,ja=!!R.jarAfter,im=iceRow.querySelector('.ice-main');   // v33: ja = a água entra no fim
 iceRow.querySelector('.ice-ic').innerHTML=ico(jw?'gota':'gelo');
-im.firstChild.nodeValue=jw?'Água na jarra ':'Gelo na jarra ';
-im.lastChild.nodeValue=jw?` g a ${R.jarTemp} °C`:' g';
-iceRow.querySelector('.ice-note').textContent=`pese antes de começar · o café cai sobre ${jw?'ela':'ele'}`;}
+im.firstChild.nodeValue=ja?'Separe ':jw?'Água na jarra ':'Gelo na jarra ';
+im.lastChild.nodeValue=jw?` g ${ja?'de água ':''}a ${R.jarTemp} °C${ja?' para o fim':''}`:' g';
+iceRow.querySelector('.ice-note').textContent=ja?'entra depois de prensar · direto no café':`pese antes de começar · o café cai sobre ${jw?'ela':'ele'}`;}
 else iceRow.hidden=true;
 }
 const last=R.steps[R.steps.length-1];
@@ -3415,7 +3450,7 @@ renderBrewWarn();
 renderTimeline();
 
 /* tabela: despejos + esperas/drenagens, com acumulado por linha */
-const prepRow=hasIce?`<div class="pour-row prep-row">
+const prepRow=hasIce&&!R.jarAfter?`<div class="pour-row prep-row">
 <div class="pour-time">${ico(R.jarTemp?'gota':'gelo')}</div>
 <div class="pour-name">${R.jarTemp?'Água':'Gelo'} na jarra<span class="pour-note">antes de iniciar · o café cai sobre ${R.jarTemp?'ela':'ele'}</span></div>
 ${R.jarTemp?`<div class="pour-temp">${R.jarTemp}°C</div>`:`<div class="pour-temp" style="color:var(--text-muted)">—</div>`}
@@ -3423,6 +3458,13 @@ ${R.jarTemp?`<div class="pour-temp">${R.jarTemp}°C</div>`:`<div class="pour-tem
 </div>`:'';   // v31: a jarra com água
 document.getElementById('pours-table').innerHTML=prepRow+R.steps.map((s,i)=>{
 if(s.type==='serve')return'';
+/* v33 · a água do fim na hora dela, com a temperatura e a quantidade (o desenho da linha da jarra) */
+if(s.jarAdd)return `<div class="pour-row prep-row">
+<div class="pour-time">${fmtShort(s.atSec)}</div>
+<div class="pour-name">${iconize(s.icon)} ${s.label}<span class="pour-note">depois de prensar · direto no café</span></div>
+<div class="pour-temp">${R.jarTemp}°C</div>
+<div class="pour-amt">${rnd(iceMl)}g</div>
+</div>`;
 if(s.type==='pour'){
 return `<div class="pour-row">
 <div class="pour-time">${fmtShort(s.atSec)}</div>
@@ -3503,6 +3545,8 @@ buildDots();
 renderStep(0);          // 1º despejo renderizado em silêncio: o beep "DESPEJE!" do countdown é a deixa
 updateDots();
 buildNextBar();
+tickNextBar(0);                /* ★ v30: o tempo da barra já escrito; com «—» no lugar dele, a barra podia
+                                  ganhar uma linha depois do encaixe (abaixo) e o cartão passava da área */
 fitPourCard();fitRingCard();   // depois da barra: a altura dela muda a área do card
 clearInterval(ticker);
 ticker=setInterval(brewTick,80);
@@ -3664,8 +3708,11 @@ const pulados=[];
 for(let i=fromIdx+1;i<toIdx;i++)if(R.steps[i].type==='pour')pulados.push(R.steps[i].label);
 const np=pulados.length;   // concordância: "1 despejo passou", "2 despejos passaram"
 const atual=R.steps[toIdx];
-const atraso=(!np&&late>3&&atual&&(atual.type==='pour'||atual.act))?` — o aviso de «${esc(atual.label)}» saiu ${fmtShort(late)} atrasado`:'';
-el.innerHTML=`${ico('alerta')} O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${esc(pulados.join(', '))})`:atraso}`;
+/* ★ v31 · os rótulos entram sem esc(): já são HTML seguro (contrato da v20, em customSteps), como na barra
+   «A seguir». Com o esc() da v29 do GitHub, um despejo chamado «<b>B2</b> & C» aparecia como
+   «&lt;b&gt;B2&lt;/b&gt; &amp; C». Só o texto mostrado muda; quando o aviso aparece, não. */
+const atraso=(!np&&late>3&&atual&&(atual.type==='pour'||atual.act))?` — o aviso de «${atual.label}» saiu ${fmtShort(late)} atrasado`:'';
+el.innerHTML=`${ico('alerta')} O app ficou parado ${fmtShort(secs)}${np?` — ${np} despejo${np>1?'s':''} ${np>1?'passaram':'passou'} sem aviso (${pulados.join(', ')})`:atraso}`;
 el.hidden=false;gapShown=true;
 }
 function dismissGap(){const el=document.getElementById('gap-notice');if(el){el.hidden=true;}gapShown=false;}
@@ -3718,6 +3765,11 @@ overtime=true;
 renderBrewButtons();
 buildNextBar();
 }
+/* ★ v30 · o tempo da barra «A seguir» escrito antes do encaixe. A barra nasce com «—» e só ganhava o
+   tempo no tickNextBar do brewTick, depois do encaixe; com a letra da v27, o tempo às vezes leva a barra
+   a uma linha a mais. O cartão ficava até 12 px além da área, e o ResizeObserver não refazia, porque no
+   fim do tique a área voltava ao tamanho do passo anterior. Só apresentação: nada do motor muda. */
+tickNextBar((Date.now()-t0)/1000);
 fitPourCard();fitRingCard();   // depois da barra: a altura dela muda a área do card
 }
 
@@ -3774,7 +3826,7 @@ const cs=getComputedStyle(area);
 const avail=area.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
 const base=parseFloat(getComputedStyle(row).fontSize);
 if(!(avail>0)||!(base>0))return;   // tela ainda sem layout
-const kMin=Math.min(1,FIT_MIN_PX/base);
+const kMin=Math.min(1,Math.ceil(FIT_MIN_PX/base*1000)/1000);   // ★ v32: para cima (o toFixed(3) deixava 39,98 px)
 let k=1;
 while(k>kMin&&(card.offsetHeight>avail+.5||row.scrollWidth>row.clientWidth+.5)){
 k=Math.max(kMin,k-.06);
@@ -3793,7 +3845,9 @@ if(!ring)return;
 card.style.removeProperty('--ring-k');
 const cs=getComputedStyle(area);
 const avail=area.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-const size=ring.offsetHeight,over=card.offsetHeight-avail;
+/* ★ v30: alturas com fração (o offsetHeight arredonda: um cartão de 309,5 px numa área de 309 contava 0,
+   e a sobra de meio pixel ficava, arredondada para 1 px na tela) */
+const size=ring.getBoundingClientRect().height,over=card.getBoundingClientRect().height-avail;
 if(!(avail>0)||!(size>0)||over<=0)return;
 const k=Math.max(Math.min(1,RING_MIN_PX/size),Math.floor((size-over)/size*1000)/1000);
 card.style.setProperty('--ring-k',k.toFixed(3));
@@ -3847,8 +3901,8 @@ const C=2*Math.PI*78;
    instrução embaixo e o verde de ação; espera comum segue igual */
 area.innerHTML=`<div class="step-wait${s.act?' step-act':''}">
 <div class="step-type">${iconize(s.cue||'⏱ AGUARDAR')}</div>
-<div class="step-name">${s.label}</div>${s.note?`
-<div class="step-sub">${s.note}</div>`:''}
+<div class="step-name">${s.label}</div>${s.jarAdd||s.note?`
+<div class="step-sub">${s.jarAdd?jarAddNote():s.note}</div>`:''}
 <div class="countdown-ring">
 <svg viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet">
 <circle class="ring-bg" cx="90" cy="90" r="78"/>
@@ -5165,7 +5219,7 @@ b.setAttribute('aria-label',n===1?'Histórico: 1 preparo gravado':`Histórico: $
    mais, vale o nome que foi gravado junto com o preparo. */
 function histInfo(key,name0,customs,imm0){   // v26: imm0 = o que a linha gravou
 const x=EXTRAS.find(e=>(e.key||e.id)===key);
-if(x)return{ic:x.flag,name:x.title,dripper:x.dripperShort||x.dripper,steep:!!x.steep,imm:!!x.imm,jarTemp:x.jarTemp||0,cup:!!x.cup,iceFrac:x.iceFrac||0};   // v25: cup
+if(x)return{ic:x.flag,name:x.title,dripper:x.dripperShort||x.dripper,steep:!!x.steep,imm:!!x.imm,jarTemp:x.jarTemp||0,jarAfter:!!x.jarAfter,cup:!!x.cup,iceFrac:x.iceFrac||0};   // v25: cup · v33: jarAfter
 const v=KASUYA.find(k=>'kasuya_'+k.variantName===key);
 if(v)return{ic:medals[1],name:`Kasuya 4:6 · ${v.variantName}`,dripper:'Hario V60',steep:false,iceFrac:0};
 const r=RECIPES.find(q=>q.id===key&&!q.isVariantGroup);
@@ -5191,7 +5245,7 @@ const d=new Date(r.ts);
 const meta=[f.gone?'receita apagada':esc(f.dripper)];
 if(r.dose!=null)meta.push(fmtDose(r.dose));
 /* no Flash Brew a água da linha é só a quente; o gelo sai da mesma conta do setup */
-if(r.water!=null)meta.push(`${rnd(r.water)} ml`+(f.iceFrac&&r.dose!=null&&r.ratio!=null?` + ${rnd(r.dose*r.ratio*f.iceFrac)} g ${f.jarTemp?'de água na jarra':'gelo'}`:''));   // v31
+if(r.water!=null)meta.push(`${rnd(r.water)} ml`+(f.iceFrac&&r.dose!=null&&r.ratio!=null?` + ${rnd(r.dose*r.ratio*f.iceFrac)} g ${f.jarAfter?'de água depois':f.jarTemp?'de água na jarra':'gelo'}`:''));   // v31 · v33: a água do fim
 if(r.ratio!=null)meta.push(ratioLabel(r.ratio));
 const rated=r.acid!=null;
 return `<article class="hist-card">
