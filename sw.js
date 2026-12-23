@@ -1,6 +1,6 @@
 /* Service worker — app shell offline, amigável a updates. Só ativa em http(s). */
 const PREFIXO = 'wbrc-shell-';
-const CACHE = PREFIXO + 'v33';
+const CACHE = PREFIXO + 'v35';
 const ASSETS = [
   './brew.html',
   './manifest.webmanifest',
@@ -11,9 +11,12 @@ const ASSETS = [
   './icon-original-192.png',
   './icon-original-512.png'
 ];
+// v34: a letra mora com o app, mas não trava a instalação. Sem ela, o app abre com a letra do aparelho e a guarda depois
+const FONTES = ['./inter-latin.woff2', './jetbrains-mono-latin.woff2'];
 
+// v34: a instalação pergunta ao servidor (no-cache). Sem isso, o cache HTTP do navegador podia pôr aqui o brew.html da versão anterior
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all([c.addAll(ASSETS.map(u => new Request(u, {cache: 'no-cache'}))), ...FONTES.map(f => c.add(f).catch(() => {}))])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
