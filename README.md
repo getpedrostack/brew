@@ -14,6 +14,7 @@ pode ser instalado na tela inicial do celular.
 - `brew.html`: o app inteiro (HTML, CSS e JavaScript).
 - `sw.js`: service worker, para abrir sem internet. O nome do cache muda a cada versão.
 - `manifest.webmanifest` e `icon-*.png`: instalação na tela inicial.
+- `inter-latin.woff2`, `jetbrains-mono-latin.woff2` e `fontes-licenca.txt`: as letras do app e a licença delas.
 - `marca/`: scripts que geram os ícones e a abertura.
 - `brew.backup-v1.html`, `brew.backup-v2.html`: versões antigas, guardadas como referência.
 - `testes/`: testes automáticos (veja abaixo).
