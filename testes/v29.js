@@ -14,7 +14,7 @@ ev("pickRecipe('kwong2026')");A.ok(!w.document.getElementById('pwn'));
 ev("pickRecipe('jaafar2026')");const h=$('setup-memory').innerHTML;
 A.ok(/17 g/.test(h)&&/22 clicks/.test(h)&&!/<b>/.test(h));A.strictEqual(ev('dose'),17);
 console.log('1 ok · cópia restaurada');}
-// 2 · encerramento automático grava o limite, não a hora da volta; 3 · aviso de passo atrasado
+// 2 · encerramento automático grava o alvo, a confirmar (desde a v36; antes, o limite), e não a hora da volta; 3 · aviso de passo atrasado
 {const t=boot();const {ev,$,clock,w}=t;
 ev("pickRecipe('kwong2026')");ev('startBrew()');
 for(let i=0;i<6;i++){clock.now+=800;ev('brewTick()');}       // 4,8 s
@@ -23,7 +23,7 @@ A.ok(!$('gap-notice').hidden,'o aviso do atraso deve aparecer');
 A.ok(/atrasado/.test($('gap-notice').textContent));
 clock.now+=630000;ev('brewTick()');ev('brewTick()');             // volta só aos 11:45
 const log=JSON.parse(w.localStorage.getItem('wbrc_v1')).log;
-A.strictEqual(log[0].auto,true);A.strictEqual(log[0].ms,(205+120)*1000);
+A.strictEqual(log[0].auto,true);A.strictEqual(log[0].ms,205*1000);
 console.log('2 ok · encerramento automático · 3 ok · aviso de atraso');}
 // 4 · sem Web Audio, escolher receita não trava
 {const t=boot();t.ev("pickRecipe('jaafar2026')");A.ok(t.$('s-setup').classList.contains('active'));
