@@ -320,6 +320,12 @@ b,strong{font-weight:700}
 /* nota da receita */
 .rn-label{display:block}
 .rn-text{display:block;margin-top:var(--s2);font-size:var(--t-14);line-height:var(--lh-texto);color:var(--text-dim);overflow-wrap:anywhere}
+/* de onde vem (v38) · cada fonte é uma linha de toque inteira, com o sinal de que sai do app */
+.src-links:not(:empty){margin-top:var(--s2)}
+.src-link{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:var(--h-ctl);border-top:1px solid var(--border);font-size:var(--t-14);font-weight:600;line-height:var(--lh-ctl);color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.src-link .ico{flex:0 0 auto;font-size:var(--t-18);color:var(--text-dim)}
+.src-link:active,.src-link:active .ico{color:var(--green)}
+.src-link:last-child{margin-bottom:calc(0px - var(--s2))}
 /* despejos · a barra do tempo e a tabela usam as mesmas cores: verde despeja, caramelo espera, cinza escoa */
 .timeline{display:flex;gap:2px;height:32px;margin-top:var(--s3);border-radius:var(--r-sm);overflow:hidden}
 .tl-seg{display:flex;flex-wrap:wrap;row-gap:var(--s2);align-content:flex-start;align-items:center;justify-content:center;min-width:3px;overflow:hidden;background:var(--green);color:var(--on-green);font-family:var(--mono);font-size:var(--t-12);font-weight:700;line-height:var(--lh-num)}
@@ -355,6 +361,10 @@ b,strong{font-weight:700}
 .clock-block{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;transition:opacity var(--d2) var(--ease)}
 .timer-clock{flex:0 0 auto;font-family:var(--mono);font-size:var(--t-44);font-weight:700;line-height:var(--lh-num);font-variant-numeric:tabular-nums;transition:color var(--d2) var(--ease)}
 .timer-meta{display:grid;justify-items:end;min-width:0;text-align:right;white-space:nowrap;font-size:var(--t-14);font-weight:600;line-height:18px;font-variant-numeric:tabular-nums;color:var(--text-dim);transition:color var(--d2) var(--ease)}
+/* v38 · qual receita está correndo: ao lado do relógio, em até duas linhas do espaço que já existia. A largura é a que sobra dos números: fitTopo() */
+.brew-nome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:0 1 auto;min-width:0;margin-right:auto;overflow:hidden;text-wrap:balance;font-size:var(--t-14);font-weight:600;line-height:18px;color:var(--text-dim)}
+.brew-nome[hidden]{display:none}
+@container tela (orientation:portrait){.aperta .brew-nome{font-size:var(--t-12);line-height:16px}}
 .tm-sep{display:none}   /* o ponto só aparece onde os dois ficam na mesma linha */
 .tm-dif{font-size:var(--t-18);font-weight:700;line-height:24px;color:var(--text);transition:color var(--d2) var(--ease)}
 .progress-dots{display:flex;align-items:center;gap:3px;height:8px;margin-top:var(--s2)}
@@ -367,7 +377,7 @@ b,strong{font-weight:700}
 #s3-top[data-tstate=limite]{--cheio:var(--yellow);--sobre:var(--on-yellow)}
 #s3-top[data-tstate=risk]{--cheio:var(--red);--sobre:var(--on-red)}
 #s3-top:is([data-tstate=limite],[data-tstate=risk]){background:var(--cheio);border-color:var(--cheio)}
-#s3-top:is([data-tstate=limite],[data-tstate=risk]) :is(.timer-clock,.timer-meta,.tm-dif){color:var(--sobre);transition-duration:0s}
+#s3-top:is([data-tstate=limite],[data-tstate=risk]) :is(.timer-clock,.timer-meta,.tm-dif,.brew-nome){color:var(--sobre);transition-duration:0s}
 #s3-top:is([data-tstate=limite],[data-tstate=risk]) .pdot{background:var(--sobre)}
 #s3-top:is([data-tstate=limite],[data-tstate=risk]) .pdot:not(.active){opacity:.4}
 /* aviso de que o app ficou parado */
@@ -448,6 +458,7 @@ b,strong{font-weight:700}
 .accum-add,.accum-total{font-size:var(--t-16);line-height:var(--lh-nota);color:var(--text-dim);font-variant-numeric:tabular-nums}
 .accum-add b{color:var(--text)}
 .accum-total{font-size:var(--t-14)}
+.pe-peso>:first-child{margin-top:var(--s3)}   /* v38: no cartão do peso não há barra entre o número e o pé */
 /* anel da espera e da drenagem · encolhe para caber: fitRingCard(). O número é 28 % do anel, ou o que couber no furo */
 .countdown-ring{--ring:clamp(126px,max(min(78vw,40vh),min(70vw,42vh,280px)),360px);position:relative;width:calc(var(--ring)*var(--ring-k,1));aspect-ratio:1;flex:0 0 auto;font-size:calc(var(--ring)*var(--ring-k,1)*var(--num-k,1)*.28)}
 .countdown-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg);will-change:transform}   /* camada só dele: o arco anda sem repintar o cartão */
@@ -698,7 +709,7 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 .s3-top{padding-bottom:6px}
 .clock-block{min-height:34px}
 .timer-clock{font-size:var(--t-36);line-height:.92}   /* só algarismos, como o número da balança */
-.timer-meta{line-height:16px}
+.timer-meta,.brew-nome{line-height:16px}
 .tm-dif{font-size:var(--t-16);line-height:18px}
 .progress-dots{margin-top:6px}
 .next-bar{padding-top:2px}
@@ -744,7 +755,7 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 @container tela (min-height:42em){   /* com a letra grande falta altura: os 20 px de cada tempo são do número da balança */
 .timer-clock{font-size:var(--t-72)}
 .next-countdown{font-size:var(--t-56)}
-.timer-meta,.next-action{font-size:var(--t-18);line-height:24px}
+.timer-meta,.next-action,.brew-nome{font-size:var(--t-18);line-height:24px}
 .tm-dif{font-size:var(--t-28);line-height:36px}
 .next-content{--r2:max(56px,4em)}
 .next-content.is-fim .next-action{font-size:var(--t-18)}
@@ -789,17 +800,22 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 #s-brew>*{--col:760px}
 .gap-txt{padding:var(--s1) 0}
 .s3-top{display:flex;align-items:center;gap:var(--s4);padding-top:max(var(--s1),env(safe-area-inset-top));padding-bottom:var(--s1)}
-.clock-block{flex:0 1 21em;min-height:28px;justify-content:flex-start}
+.clock-block{flex:0 1 auto;min-width:0;min-height:28px;justify-content:flex-start}
+.timer-clock{min-width:calc(var(--n,4)*1ch)}   /* v38: --n são os algarismos do maior tempo do preparo; o que o relógio ganha aos 10:00 já tem lugar, e os traços ao lado não andam */
+.brew-nome{display:block;flex-shrink:99;margin-right:0;white-space:nowrap;text-overflow:ellipsis;line-height:20px}   /* numa linha só; na falta de espaço, é o nome que cede */
 .timer-clock,.next-countdown{font-size:var(--t-28)}
-.timer-meta{display:block;font-size:var(--t-14);line-height:20px;white-space:normal}
+.timer-meta{display:block;text-align:left;font-size:var(--t-14);line-height:20px;white-space:normal}
+.timer-meta::after{content:"";display:block;width:calc(6.5em + var(--n,4)*1.39em);max-width:100%}   /* v38: reserva a largura do texto mais longo («alvo 3:30 · faltam 3:30»), e nada muda de lugar no preparo */
 .tm-sep{display:inline}
 .tm-dif{font-size:var(--t-16);line-height:20px}
 @media (max-width:339.98px){   /* o computador com zoom de 400 %: os dois não cabem numa linha, e a altura é do anel */
-.timer-meta{display:grid;line-height:17px;white-space:nowrap}
+.timer-meta{display:grid;text-align:right;line-height:17px;white-space:nowrap}
+.timer-meta::after{content:none}
 .tm-sep{display:none}
 .tm-dif{line-height:17px}
 }
-.progress-dots{flex:1 1 0%;min-width:48px;margin-top:0}
+.progress-dots{flex:1 1 0%;min-width:96px;margin-top:0}
+.aperta .progress-dots{min-width:48px}   /* v38: com a letra do aparelho grande os traços cedem lugar ao nome; se nem assim ele cabe, ele sai */
 .next-bar{padding-top:0;padding-bottom:0}
 .next-content{--r1:0px;--r2:max(32px,2em);grid-template:minmax(var(--r2),auto)/auto minmax(0,1fr) auto auto}
 .next-label{grid-area:1/1}
@@ -828,6 +844,8 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 .step-accum-big .step-foot{display:flex;flex-basis:var(--s1);flex-wrap:wrap;align-content:flex-start;gap:0 var(--s2)}
 .step-progress{flex:0 0 100%}
 .accum-total{margin-left:auto}
+.step-accum-big .pe-peso{flex-flow:column;align-items:center}   /* v38: sem a barra não há pontas: uma frase embaixo da outra, no centro do número */
+.pe-peso>:is(*,:first-child){margin:0}
 .countdown-ring,.serve-icon{grid-area:1/2/-1;justify-self:center}
 .serve-txt{justify-self:stretch}
 /* com a letra grande o texto passa da janela: o anel fica preso nela */
@@ -1108,7 +1126,7 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 .timer-clock{font-size:var(--t-22)}   /* do tamanho da contagem; o topo cabe numa linha */
 }
 @container (max-width:30em){
-.next-content,.next-content.is-fim{grid-template:minmax(var(--r2),auto) auto/minmax(0,1fr) auto auto;row-gap:0;padding-bottom:0}
+.next-content,.next-content.is-fim{grid-template:minmax(var(--r2),auto) auto/minmax(0,1fr) auto auto;row-gap:0;min-height:0;padding-bottom:0}
 .next-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .next-action{grid-area:1/1;line-height:15px}
 .next-content.is-fim .next-action{grid-area:1/1/auto/-1;font-size:var(--t-12);line-height:15px}
@@ -1172,7 +1190,7 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 </head>
 <body>
 <!-- ★ v27 · design (06/12): os ícones da interface, de traço, na cor do texto -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-cronometro" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M18.5 6.5 20 5"/></symbol><symbol id="i-xicara" viewBox="0 0 24 24"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.5 1.5 1.5 1.5 3M12 3.5c0 1.5 1.5 1.5 1.5 3"/></symbol><symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 2.9 17.2 10.65A6.26 6.26 0 1 1 6.8 10.65z"/><circle cx="12" cy="14.1" r="1.7" fill="currentColor" stroke="none"/></symbol><symbol id="i-gelo" viewBox="0 0 24 24"><path d="M12 3 19.5 7.25v9.5L12 21l-7.5-4.25v-9.5z"/><path d="M4.5 7.25 12 11.5l7.5-4.25M12 11.5V21"/></symbol><symbol id="i-ampulheta" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 2.5 4.5 4 4.5 6.5s-4.5 4-4.5 6.5V21M16.5 3v2.5c0 2.5-4.5 4-4.5 6.5s4.5 4 4.5 6.5V21"/></symbol><symbol id="i-frasco" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-colher" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M12 2.6C14.7 2.6 15.9 5 15.7 7.3 15.5 9.7 13.7 11.5 12 12.4 10.3 11.5 8.5 9.7 8.3 7.3 8.1 5 9.3 2.6 12 2.6Z"/><path d="M12 12.4V21.4"/></g></symbol><symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol><symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.8"/><circle cx="6" cy="17" r="2.8"/><path d="M8.3 8.6 20 18M8.3 15.4 20 6"/></symbol><symbol id="i-provar" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M14 11.5 17.5 3.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol><symbol id="i-reiniciar" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5V9H9"/></symbol><symbol id="i-nota" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol><symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/></symbol><symbol id="i-disquete" viewBox="0 0 24 24"><path d="M5 3.5h11.5l3 3v14H5z"/><path d="M8 3.5v5h7v-5M8 20.5V14h8v6.5"/></symbol><symbol id="i-entrada" viewBox="0 0 24 24"><path d="M12 3.5v10M8 9.5l4 4 4-4"/><path d="M4 14.5v5h16v-5"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol><symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol><symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-sino-off" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 9-4.2M17.5 11v5.5l1.5 1.5H5"/><path d="M10 20.5h4M3.5 3.5l17 17"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.5"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></symbol><symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-menos" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M5.5 12h13M12 5.5v13"/></symbol>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-cronometro" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M18.5 6.5 20 5"/></symbol><symbol id="i-xicara" viewBox="0 0 24 24"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.5 1.5 1.5 1.5 3M12 3.5c0 1.5 1.5 1.5 1.5 3"/></symbol><symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 2.9 17.2 10.65A6.26 6.26 0 1 1 6.8 10.65z"/><circle cx="12" cy="14.1" r="1.7" fill="currentColor" stroke="none"/></symbol><symbol id="i-gelo" viewBox="0 0 24 24"><path d="M12 3 19.5 7.25v9.5L12 21l-7.5-4.25v-9.5z"/><path d="M4.5 7.25 12 11.5l7.5-4.25M12 11.5V21"/></symbol><symbol id="i-ampulheta" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11M7.5 3v2.5c0 2.5 4.5 4 4.5 6.5s-4.5 4-4.5 6.5V21M16.5 3v2.5c0 2.5-4.5 4-4.5 6.5s4.5 4 4.5 6.5V21"/></symbol><symbol id="i-frasco" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-colher" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M12 2.6C14.7 2.6 15.9 5 15.7 7.3 15.5 9.7 13.7 11.5 12 12.4 10.3 11.5 8.5 9.7 8.3 7.3 8.1 5 9.3 2.6 12 2.6Z"/><path d="M12 12.4V21.4"/></g></symbol><symbol id="i-fechada" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 12h9"/></symbol><symbol id="i-fora" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5l-9 9M17.5 14v5.5h-13v-13H10"/></symbol><symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol><symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.8"/><circle cx="6" cy="17" r="2.8"/><path d="M8.3 8.6 20 18M8.3 15.4 20 6"/></symbol><symbol id="i-provar" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M14 11.5 17.5 3.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol><symbol id="i-reiniciar" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5V9H9"/></symbol><symbol id="i-nota" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol><symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/></symbol><symbol id="i-disquete" viewBox="0 0 24 24"><path d="M5 3.5h11.5l3 3v14H5z"/><path d="M8 3.5v5h7v-5M8 20.5V14h8v6.5"/></symbol><symbol id="i-entrada" viewBox="0 0 24 24"><path d="M12 3.5v10M8 9.5l4 4 4-4"/><path d="M4 14.5v5h16v-5"/></symbol><symbol id="i-planilha" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol><symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol><symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-sino-off" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 9-4.2M17.5 11v5.5l1.5 1.5H5"/><path d="M10 20.5h4M3.5 3.5l17 17"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.5"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></symbol><symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-menos" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol><symbol id="i-mais" viewBox="0 0 24 24"><path d="M5.5 12h13M12 5.5v13"/></symbol>
 <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-seguir" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol><symbol id="i-editar" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.2L16.2 4.6l3.2 3.2L8.7 18.5z"/><path d="M13.7 7.1l3.2 3.2"/></symbol>
 <symbol id="i-desfazer" viewBox="0 0 24 24"><path d="M8.5 5 4.5 9l4 4"/><path d="M4.5 9H14a5 5 0 0 1 0 10H9"/></symbol><symbol id="i-repetir" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5V9H15"/></symbol>
 <symbol id="i-instalar" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7.5v7M9 12l3 3 3-3"/></symbol><symbol id="i-compartilhar" viewBox="0 0 24 24"><path d="M12 14.5V3.5M8.7 6.5 12 3.2l3.3 3.3"/><path d="M8.5 10H6v10.5h12V10h-2.5"/></symbol></defs></svg>
@@ -1417,6 +1435,11 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <span class="cc-s">Cópia editável em Minhas receitas, com a dose e os tempos da tela</span></span>
 </button>
 </div>
+<div class="recipe-note" id="recipe-src" hidden>
+<h3 class="rn-label">De onde vem</h3>
+<span class="rn-text" id="recipe-src-text"></span>
+<div class="src-links" id="recipe-src-links"></div>
+</div>
 </div>
 </div>
 <div class="act-bar"><button class="start-btn" type="button" onclick="beginCountdown()">Iniciar timer</button></div>
@@ -1499,6 +1522,7 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <div class="s3-top" id="s3-top">
 <div class="clock-block">
 <div class="timer-clock" id="brew-clock" role="timer" aria-label="Tempo decorrido">0:00</div>
+<div class="brew-nome" id="brew-nome"></div>
 <div class="timer-meta" id="brew-meta"><span class="tm-alvo" id="bm-alvo">—</span><span class="tm-sep"> · </span><span class="tm-dif" id="bm-dif"></span></div>
 </div>
 <div class="progress-dots" id="prog-dots" role="progressbar" aria-label="Progresso das etapas"></div>
@@ -1536,9 +1560,9 @@ if(!(window.CSS&&CSS.supports&&CSS.supports('container-type','size'))){const e=d
 /* ★ v27 · design (06/12) — ícones e marcas. Os emojis que estão nos DADOS (ícones das etapas de imersão,
    dicas da avaliação, bandeiras) não mudam; a troca acontece só na hora de mostrar. */
 function ico(n,c){return `<svg class="ico${c?' '+c:''}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;}
-const EMO_ICO={'☕':'xicara','⏱':'cronometro','🥄':'colher','⬇':'baixo','✂':'tesoura','👅':'provar','✓':'check','⏳':'ampulheta','🧊':'gelo','💧':'gota','⚠':'alerta','🔒':'cadeado','🕘':'relogio','💾':'disquete','📥':'entrada','📊':'planilha','🗑':'lixeira','📅':'calendario','📝':'nota','✨':'brilho','🔕':'sino-off','⟲':'reiniciar','⏸':'pausa','▶':'play','🔬':'frasco',
+const EMO_ICO={'☕':'xicara','⏱':'cronometro','🥄':'colher','⬇':'baixo','✂':'tesoura','👅':'provar','✓':'check','⏳':'ampulheta','🧊':'gelo','💧':'gota','⚠':'alerta','🔒':'cadeado','🕘':'relogio','💾':'disquete','📥':'entrada','📊':'planilha','🗑':'lixeira','📅':'calendario','📝':'nota','✨':'brilho','🔕':'sino-off','⟲':'reiniciar','⏸':'pausa','▶':'play','🔬':'frasco','⊖':'fechada',
 '←':'voltar','✎':'editar','⤓':'instalar','↶':'desfazer','↻':'repetir','＋':'mais','✕':'fechar'};   // v34: só por ico(), nunca no texto das receitas
-const EMO_RE=/(☕|⏱|🥄|⬇|✂|👅|✓|⏳|🧊|💧|⚠|🔒|🕘|💾|📥|📊|🗑|📅|📝|✨|🔕|⟲|⏸|▶|🔬)️?/gu;
+const EMO_RE=/(☕|⏱|🥄|⬇|✂|👅|✓|⏳|🧊|💧|⚠|🔒|🕘|💾|📥|📊|🗑|📅|📝|✨|🔕|⟲|⏸|▶|🔬|⊖)️?/gu;
 /* para HTML: cada emoji conhecido vira o ícone; o resto do texto fica como estava (o escape é de quem chama) */
 function iconize(t){return String(t==null?'':t).replace(EMO_RE,(m,k)=>ico(EMO_ICO[k]));}
 /* para texto puro (textContent): tira os pictogramas e o espaço depois deles; ✓ ✗ ✕ e as setas ficam */
@@ -1559,31 +1583,58 @@ function textoIco(el,t){t=String(t==null?'':t);if(el.dataset.t===t)return;el.dat
 /* ═══════════════════════════════════════════
    RECIPES — frac-based, ratio as number
    ═══════════════════════════════════════════ */
+/* v38 · de onde vem cada receita. As 31 foram conferidas em 25/12/2026, uma a uma, contra a apresentação ou quem a publicou (o registro, com o que
+   cada fonte diz, está em rodadas/2026-12-25_v38_receitas-com-fonte/pesquisa-receitas.md). Os campos:
+     fonte     [rótulo, endereço] do que foi lido
+     sobre     o equipamento, e o que o app completou porque não foi publicado
+     desc      o que é preciso saber antes de começar
+     semFonte  a receita da apresentação não foi publicada: o que está aqui é um roteiro do app, e a tela diz isso
+     rev, era  a versão em que a receita foi corrigida; a dose e a proporção que ela tinha antes (restoreDose)
+     fixo      passo com a válvula fechada: é imersão, e dura o mesmo em qualquer dose (applyTimeScale)
+     xicara    o passo acaba pelo peso do que saiu, nesta parte da água, e não pelo relógio (`descarte`: não se bebe)
+   Pelas mãos, a válvula é passo de ação, como nas AeroPress: verde, com o verbo no imperativo. */
+const YT='https://www.youtube.com/watch?v=',N26='https://note.com/baristatrainer/n/naf6cb3255b9c?hl=en',
+SP15='https://sprudge.com/?p=80081',SP16='https://sprudge.com/world-brewers-cup-102370.html',SP17='https://sprudge.com/6-recipes-from-the-2017-world-brewers-cup-123165.html';
+const ABRE={act:true,icon:'⬇',cue:'⬇ AGORA'},FECHA={act:true,icon:'⊖',cue:'⊖ AGORA'};
+const palco=v=>['Vídeo da apresentação',YT+v];
 const RECIPES=[
 // ═══ 2026 Bruxelas (World of Coffee) ═══
-/* Pódio: 1º Nas Jaafar (MY, 469), 2º Simon Gautherin (AU, 461), 3º Bavis Kwong (HK, 459).
-   O 2º lugar NÃO entra: a receita final dele não tem tempo publicado — ele encerra
-   pelo rendimento (140 g, descartando os 10 g iniciais), não pelo relógio. Entra
-   quando sair completa. Fontes: note.com/brewers (Fujisaki, rodada 1 e final),
-   gota.cafe (UFO V3 · Jaafar), Zest Coffee e Roastopedia (classificação e notas). */
+/* Pódio: 1º Nas Jaafar (MY, 469), 2º Simon Gautherin (AU, 461), 3º Bavis Kwong (HK, 459). */
 /* Jaafar · UFO V3 sobre base Hario Switch · 15 g / 200 g · 92 °C. Duas fases:
    percolação com a Switch aberta até 100 g; fecha em 0:58; imersão com os outros
    100 g a partir de 1:00 (~15 s de despejo); abre em 2:00 e drena até 2:10.
    Mesmo valor na rodada 1 e na final. */
 {id:'jaafar2026',year:2026,place:1,flag:'🇲🇾',champion:'Nas Jaafar',country:'Malásia',
 dripper:'UFO V3 + Hario Switch',ratio:200/15,
+sobre:'UFO V3 encaixado na base da Hario Switch. A mesma receita na primeira rodada e na final.',fonte:[['Receitas dos finalistas de 2026',N26]],
 designDose:15,steps:[
 {atSec:0,type:'pour',label:'1ª Fase · Percolação',frac:100/200,temp:92,note:'Switch aberta · espiral até {ate} ml'},
-{atSec:58,type:'wait',label:'Fechar a Switch',dur:2},
+{atSec:58,type:'wait',...FECHA,label:'Feche a Switch',dur:2},
 {atSec:60,type:'pour',label:'2ª Fase · Imersão',frac:100/200,temp:92,note:'Switch fechada · espiral até {ate} ml'},
-{atSec:75,type:'wait',label:'Imersão com a Switch fechada',dur:45},
-{atSec:120,type:'drain',label:'Abrir a Switch e drenar',dur:10},
+{atSec:75,type:'wait',fixo:true,label:'Imersão com a Switch fechada',dur:45},
+{atSec:120,type:'drain',...ABRE,label:'Abra a Switch',note:'deixe escorrer',dur:10},
 {atSec:130,type:'serve',label:'Servir'}]},
+/* Gautherin · NextLevel Pulsar · 14 g / 200 g · 89 °C. 100 g com a válvula fechada; aos 0:40 saem 10 g, que vão fora; 100 g a partir de 1:20,
+   em uns 8 s; abre a válvula e fecha com 140 g na xícara. O fim é o peso: 1:28 e 1:50 são as horas medidas no vídeo de quem criou a receita,
+   que mostra o preparo em tempo real (na final, o fechamento ficou entre 1:47 e 1:57). A balança é de duas leituras: água e xícara. */
+{id:'gautherin2026',year:2026,place:2,flag:'🇦🇺',champion:'Simon Gautherin',country:'Austrália',
+dripper:'NextLevel Pulsar',ratio:200/14,
+desc:'Quem manda no fim é o peso, não o relógio: feche a válvula com {agua:.7} g na xícara, e o resto da água fica no leito. O Pulsar vai num suporte, com a xícara na balança embaixo; a água se mede à parte, pela chaleira ou numa balança de duas leituras. Moagem muito grossa e filtro de plástico em disco. Foi feita para clareza em Geishas naturais de torra média.',
+sobre:'Dose, água, temperatura e pesos ditos na final e no vídeo da receita. As horas de abrir e de fechar a válvula no fim foram medidas nesse vídeo. No campeonato, minerais entraram na xícara depois.',
+fonte:[['A receita, por Simon Gautherin',YT+'ARptJ-BJ79I'],['Vídeo da final de 2026',YT+'lLVC2gYA89g']],
+designDose:14,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:100/200,temp:89,note:'válvula fechada · em círculos, sobre a tela'},
+{atSec:40,type:'wait',...ABRE,label:'Abra a válvula',xicara:10/200,descarte:true,note:'num copinho, e feche',dur:10},
+{atSec:50,type:'wait',act:true,icon:'⊖',cue:'⊖ VÁLVULA FECHADA',label:'Descarte e zere a balança',note:'com a xícara de volta embaixo',dur:30},
+{atSec:80,type:'pour',label:'2º Despejo',frac:100/200,temp:89,note:'válvula fechada · em círculos, sobre a tela'},
+{atSec:88,type:'drain',...ABRE,label:'Abra a válvula',xicara:140/200,note:'e feche quando chegar ao peso',dur:22},
+{atSec:110,type:'serve',icon:'⊖',cue:'⊖ CONFIRA A BALANÇA',label:'Feche a válvula'}]},
 /* Kwong · Contour Dripper · 16 g (2 g finos embaixo + 14 g grossos em cima,
    peneira de 900 µ, dois filtros Sibarist Fast em sanduíche) / 215 ml · 95 °C na
    final (94 °C na rodada 1). Bloom de 15 g e 4 × 50 g a cada 40 s; termina em 3:25. */
 {id:'kwong2026',year:2026,place:3,flag:'🇭🇰',champion:'Bavis Kwong',country:'Hong Kong',
 dripper:'Contour Dripper',ratio:215/16,
+sobre:'Dois filtros Sibarist Fast, com o café em sanduíche entre eles. Na primeira rodada, a água foi a 94 °C.',fonte:[['Receitas dos finalistas de 2026',N26]],
 designDose:16,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:15/215,temp:95,note:'leito em sanduíche: {g:.125} fino · filtro · {resto:.125} grosso'},
 {atSec:40,type:'pour',label:'2º Despejo',frac:50/215,temp:95},
@@ -1593,67 +1644,75 @@ designDose:16,steps:[
 {atSec:205,type:'serve',label:'Servir'}]},
 // ═══ 2025 Jakarta ═══
 {id:'peng2025',year:2025,place:1,flag:'🇨🇳',champion:'George Jinyang Peng',country:'China',
-dripper:'Solo Dripper + Melodrip',ratio:14,
+dripper:'Solo Dripper + Melodrip',ratio:14,rev:38,
+sobre:'O Melodrip entra só no último despejo, com a água mais fria.',fonte:[palco('qmCtGAODMdg')],
 designDose:15,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:30/210,temp:96},
-{atSec:30,type:'wait',label:'Aguardar bloom',dur:30},
-{atSec:60,type:'pour',label:'Despejo Melodrip',frac:180/210,temp:80},
-{atSec:150,type:'wait',label:'Aguardar escoamento',dur:30},
-{atSec:180,type:'drain',label:'Repouso final',dur:30},
-{atSec:210,type:'serve',label:'Servir'}]},
+{atSec:30,type:'pour',label:'2º Despejo',frac:90/210,temp:96},
+{atSec:70,type:'pour',label:'Despejo Melodrip',frac:90/210,temp:80},
+{atSec:105,type:'serve',label:'Servir'}]},
 {id:'prawiro2025',year:2025,place:2,flag:'🇮🇩',champion:'Bayu Prawiro',country:'Indonésia',
-dripper:'Origami',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'1º Despejo',frac:50/300,temp:92},
-{atSec:45,type:'pour',label:'2º Despejo',frac:75/300,temp:92},
-{atSec:90,type:'pour',label:'3º Despejo',frac:75/300,temp:92},
-{atSec:135,type:'pour',label:'4º Despejo',frac:100/300,temp:92},
-{atSec:200,type:'serve',label:'Servir'}]},
+dripper:'Hario Switch',ratio:220/15,rev:38,era:[20,15],
+sobre:'Filtro Sibarist Fast e Drip Assist. As horas da válvula foram medidas no vídeo.',fonte:[palco('XTYsX63rgLo')],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:40/220,temp:93,note:'Switch aberta'},
+{atSec:38,type:'wait',...FECHA,label:'Feche a Switch',dur:2},
+{atSec:40,type:'pour',fixo:true,label:'2º Despejo',frac:80/220,temp:88,note:'Switch fechada'},
+{atSec:80,type:'pour',fixo:true,label:'3º Despejo',frac:100/220,temp:88,note:'Switch fechada'},
+{atSec:120,type:'drain',...ABRE,label:'Abra a Switch',note:'deixe escorrer',dur:20},
+{atSec:140,type:'serve',label:'Servir'}]},
 {id:'escobar2025',year:2025,place:3,flag:'🇨🇴',champion:'Carlos Escobar',country:'Colômbia',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:45,type:'pour',label:'2º Despejo',frac:100/300,temp:93},
-{atSec:90,type:'pour',label:'3º Despejo',frac:75/300,temp:93},
-{atSec:135,type:'pour',label:'4º Despejo',frac:75/300,temp:93},
-{atSec:180,type:'serve',label:'Servir'}]},
+dripper:'Hario Switch',ratio:200/14.5,rev:38,era:[20,15],
+desc:'Quem manda no fim é o peso, não o relógio: pare com {agua:.8} g na xícara. A Switch vai num suporte, com a xícara na balança embaixo; a água se mede à parte, pela chaleira. Moagem grossa.',
+sobre:'Quantos gramas saem no descarte não foi dito: os 3 s, e o fim em 2:45, foram medidos no vídeo. A hora em que o segundo despejo acaba é estimativa do app.',fonte:[palco('80Csl3s6K1A')],
+designDose:14.5,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:100/200,temp:90,note:'Switch fechada'},
+{atSec:77,type:'wait',...ABRE,label:'Abra e descarte',note:'só o que sair nestes 3 s',dur:3},
+{atSec:80,type:'pour',label:'2º Despejo',frac:100/200,temp:90,note:'Switch aberta · já sobre a xícara'},
+{atSec:100,type:'drain',icon:'⬇',cue:'⬇ DRENAGEM',label:'Escoamento',xicara:160/200,note:'pare quando chegar ao peso',dur:65},
+{atSec:165,type:'serve',icon:'✂',cue:'✂ CONFIRA A BALANÇA',label:'Pare a extração'}]},
 // ═══ 2024 Chicago ═══
 {id:'wolfl2024',year:2024,place:1,flag:'🇦🇹',champion:'Martin Wölfl',country:'Áustria',
-dripper:'OREA V4',ratio:270/17,
+dripper:'OREA V4',ratio:270/17,rev:38,
+sobre:'O fim em 2:50 foi medido no vídeo.',fonte:[palco('xbFpaEboy_g')],
 designDose:17,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:60/270,temp:93},
 {atSec:40,type:'pour',label:'2º Despejo',frac:60/270,temp:93},
 {atSec:80,type:'pour',label:'3º Despejo',frac:50/270,temp:93},
 {atSec:120,type:'pour',label:'4º Despejo',frac:100/270,temp:93},
-{atSec:200,type:'serve',label:'Servir'}]},
+{atSec:170,type:'serve',label:'Servir'}]},
 {id:'iidaka2024',year:2024,place:2,flag:'🇯🇵',champion:'Wataru Iidaka',country:'Japão',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:45,type:'pour',label:'2º Despejo',frac:100/300,temp:93},
-{atSec:90,type:'pour',label:'3º Despejo',frac:75/300,temp:93},
-{atSec:135,type:'pour',label:'4º Despejo',frac:75/300,temp:93},
-{atSec:180,type:'serve',label:'Servir'}]},
+dripper:'UFO + Melodrip',ratio:240/15,rev:38,era:[20,15],
+sobre:'UFO com filtro Sibarist, café em três camadas (6, 5 e 4 g), Melodrip e um bloco de gelo. O fim em 2:50 foi medido no vídeo.',fonte:[palco('t7tlUKvqZec')],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:60/240,temp:92,note:'pelo Melodrip'},
+{atSec:60,type:'pour',label:'2º Despejo',frac:80/240,temp:92,note:'pelo Melodrip'},
+{atSec:120,type:'pour',label:'3º Despejo',frac:100/240,temp:82,note:'pelo Melodrip'},
+{atSec:170,type:'serve',label:'Servir'}]},
 {id:'wibawa2024',year:2024,place:3,flag:'🇮🇩',champion:'Ryan Wibawa',country:'Indonésia',
-dripper:'Origami',ratio:16,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'1º Despejo',frac:60/320,temp:92},
-{atSec:40,type:'pour',label:'2º Despejo',frac:80/320,temp:92},
-{atSec:85,type:'pour',label:'3º Despejo',frac:80/320,temp:92},
-{atSec:130,type:'pour',label:'4º Despejo',frac:100/320,temp:92},
-{atSec:200,type:'serve',label:'Servir'}]},
+dripper:'Hario Switch',ratio:220/15,rev:38,era:[20,16],
+sobre:'Filtro Sibarist e moagem média. Gire a jarra de leve antes de servir.',fonte:[palco('0Q_vq83w04w'),['Entrevista na Hario Europe','https://www.hario-europe.com/blogs/hario-community/interview-with-ryan-wibawa-switch-recipe']],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:100/220,temp:86,note:'Switch fechada'},
+{atSec:40,type:'wait',...ABRE,label:'Abra a Switch',note:'até escorrer tudo',dur:23},
+{atSec:63,type:'wait',...FECHA,label:'Feche a Switch',dur:2},
+{atSec:65,type:'pour',fixo:true,label:'2º Despejo',frac:120/220,temp:92,note:'Switch fechada'},
+{atSec:130,type:'drain',...ABRE,label:'Abra a Switch',note:'deixe escorrer',dur:15},
+{atSec:145,type:'serve',label:'Servir'}]},
 // ═══ 2023 Athens ═══
 {id:'medina2023',year:2023,place:1,flag:'🇨🇱',champion:'Carlos Medina',country:'Chile',
-dripper:'Origami Air S',ratio:250/15.5,
+dripper:'Origami Air S',ratio:250/15.5,rev:38,
+fonte:[palco('ZiSL3NmIcqs')],
 designDose:15.5,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:50/250,temp:91},
 {atSec:30,type:'pour',label:'2º Despejo',frac:50/250,temp:91},
 {atSec:60,type:'pour',label:'3º Despejo',frac:50/250,temp:91},
 {atSec:90,type:'pour',label:'4º Despejo',frac:50/250,temp:91},
 {atSec:120,type:'pour',label:'5º Despejo',frac:50/250,temp:91},
-{atSec:170,type:'serve',label:'Servir'}]},
+{atSec:160,type:'serve',label:'Servir'}]},
 {id:'giachgia2023',year:2023,place:2,flag:'🇬🇷',champion:'Savina Giachgia',country:'Grécia',
-dripper:'Hario V60',ratio:15,
+dripper:'Hario V60',ratio:15,semFonte:true,
+sobre:'O que está aqui é um roteiro de V60 do próprio app, e não a receita de Savina Giachgia.',
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
 {atSec:40,type:'pour',label:'2º Despejo',frac:70/300,temp:93},
@@ -1662,16 +1721,18 @@ designDose:20,steps:[
 {atSec:160,type:'pour',label:'5º Despejo',frac:50/300,temp:93},
 {atSec:210,type:'serve',label:'Servir'}]},
 {id:'um2023',year:2023,place:3,flag:'🇧🇷',champion:'Garam Victor Um',country:'Brasil',
-dripper:'Hario V60',ratio:15,
+dripper:'Dripper de metal + tela',ratio:280/20,rev:38,era:[20,15],
+sobre:'Dripper de metal com a tela da Hario; o papel entra sob a tela entre o primeiro e o segundo despejo. A hora de pôr o papel não foi dita (1:10 é do app), e a do terceiro despejo foi medida no vídeo.',fonte:[palco('Q4Njn07-uhM')],
 designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:190,type:'serve',label:'Servir'}]},
+{atSec:0,type:'pour',label:'1º Despejo',frac:100/280,temp:96},
+{atSec:70,type:'wait',act:true,icon:'📥',cue:'📥 AGORA',label:'Ponha o papel sob a tela',dur:10},
+{atSec:80,type:'pour',label:'2º Despejo',frac:100/280,temp:96},
+{atSec:140,type:'pour',label:'3º Despejo',frac:80/280,temp:94,note:'no centro, uns 6 g/s'},
+{atSec:165,type:'serve',label:'Servir'}]},
 // ═══ 2022 Melbourne ═══
 {id:'hsu2022',year:2022,place:1,flag:'🇹🇼',champion:'Sherry Hsu',country:'Taiwan',
 dripper:'OREA V3',ratio:200/14,
+fonte:[palco('sTroaHo5zsk')],
 designDose:14,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:50/200,temp:70},
 {atSec:30,type:'pour',label:'2º Despejo',frac:50/200,temp:95},
@@ -1679,25 +1740,28 @@ designDose:14,steps:[
 {atSec:90,type:'pour',label:'4º Despejo',frac:50/200,temp:95},
 {atSec:150,type:'serve',label:'Servir'}]},
 {id:'liftee2022',year:2022,place:2,flag:'🇺🇸',champion:'Elika Liftee',country:'EUA',
-dripper:'Hario V60',ratio:15,
+dripper:'MK Dripper + Melodrip',ratio:250/20,rev:38,era:[20,15],
+sobre:'Café em duas camadas de 10 g. O tempo final não foi dito: 3:30 é estimativa do app.',fonte:[palco('4EGd-qSUoro')],
 designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:190,type:'serve',label:'Servir'}]},
+{atSec:0,type:'pour',label:'1º Despejo',frac:50/250,temp:93,note:'pelo Melodrip'},
+{atSec:45,type:'pour',label:'2º Despejo',frac:50/250,temp:93,note:'pelo Melodrip'},
+{atSec:90,type:'pour',label:'3º Despejo',frac:50/250,temp:93,note:'pelo Melodrip'},
+{atSec:135,type:'pour',label:'4º Despejo',frac:50/250,temp:93,note:'pelo Melodrip'},
+{atSec:180,type:'pour',label:'5º Despejo',frac:50/250,temp:93,note:'pelo Melodrip'},
+{atSec:210,type:'serve',label:'Servir'}]},
 {id:'tan2022',year:2022,place:3,flag:'🇸🇬',champion:'Elysia Tan',country:'Singapura',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:70/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:70/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:60/300,temp:93},
-{atSec:160,type:'pour',label:'5º Despejo',frac:50/300,temp:93},
-{atSec:200,type:'serve',label:'Servir'}]},
+dripper:'Origami Air M',ratio:240/15,rev:38,era:[20,15],
+sobre:'Filtro Cafec TH-3. As horas de cada despejo e do fim foram medidas no vídeo da apresentação.',fonte:[['A receita, por Elysia Tan',YT+'dagxgOdRRLA'],palco('6uLL2Uf7fqQ')],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:60/240,temp:91},
+{atSec:35,type:'pour',label:'2º Despejo',frac:70/240,temp:91},
+{atSec:70,type:'pour',label:'3º Despejo',frac:50/240,temp:70},
+{atSec:110,type:'pour',label:'4º Despejo',frac:60/240,temp:70},
+{atSec:150,type:'serve',label:'Servir'}]},
 // ═══ 2021 Milan ═══
 {id:'winton2021',year:2021,place:1,flag:'🇨🇭',champion:'Matt Winton',country:'Suíça',
 dripper:'Hario V60 Metal',ratio:15,
+fonte:[palco('AgwO0iLY1UU')],
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:60/300,temp:93},
 {atSec:30,type:'wait',label:'Aguardar',dur:30},
@@ -1707,42 +1771,46 @@ designDose:20,steps:[
 {atSec:150,type:'pour',label:'5º Despejo',frac:60/300,temp:88},
 {atSec:210,type:'serve',label:'Servir'}]},
 {id:'hatakeyama2021',year:2021,place:2,flag:'🇯🇵',champion:'Daiki Hatakeyama',country:'Japão',
-dripper:'Hario V60',ratio:15,
+dripper:'Flower Dripper',ratio:260/20,rev:38,era:[20,15],
+sobre:'Filtro de abacá e café sem os finos (abaixo de 500 µm).',fonte:[palco('jl2igAtIeJw'),['Brewence','https://brewence.com/hatakeyama-brew-recipe/']],
 designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:30,type:'wait',label:'Aguardar bloom',dur:25},
-{atSec:55,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:90,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:125,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:195,type:'serve',label:'Servir'}]},
+{atSec:0,type:'pour',label:'Bloom',frac:40/260,temp:90},
+{atSec:40,type:'pour',label:'2º Despejo',frac:90/260,temp:90},
+{atSec:75,type:'pour',label:'3º Despejo',frac:52/260,temp:90},
+{atSec:110,type:'pour',label:'4º Despejo',frac:39/260,temp:60},
+{atSec:140,type:'pour',label:'5º Despejo',frac:39/260,temp:60},
+{atSec:180,type:'serve',label:'Servir'}]},
 {id:'liftee2021',year:2021,place:3,flag:'🇺🇸',champion:'Elika Liftee',country:'EUA',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:190,type:'serve',label:'Servir'}]},
+dripper:'Kalita Wave + Melodrip',ratio:160/10,rev:38,era:[20,15],
+sobre:'A receita da primeira rodada.',fonte:[palco('EpVlKvSA2S8')],
+designDose:10,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:30/160,temp:99,note:'pelo Melodrip'},
+{atSec:20,type:'pour',label:'2º Despejo',frac:30/160,temp:99,note:'pelo Melodrip'},
+{atSec:50,type:'pour',label:'3º Despejo',frac:50/160,temp:99,note:'pelo Melodrip'},
+{atSec:80,type:'pour',label:'4º Despejo',frac:50/160,temp:99,note:'pelo Melodrip'},
+{atSec:120,type:'serve',label:'Servir'}]},
 // ═══ 2019 Boston ═══
 {id:'du2019',year:2019,place:1,flag:'🇨🇳',champion:'Jia Ning Du',country:'China',
-dripper:'Origami',ratio:194/16,
+dripper:'Origami',ratio:240/16,rev:38,era:[16,194/16],
+sobre:'A cada despejo, a sua vazão. Na apresentação, foram 190 g de café na xícara. As horas foram medidas no vídeo.',fonte:[palco('HNDnngFhZMU')],
 designDose:16,steps:[
-{atSec:0,type:'pour',label:'1º Despejo Rápido',frac:60/194,temp:94},
-{atSec:30,type:'wait',label:'Aguardar',dur:25},
-{atSec:55,type:'pour',label:'2º Despejo Lento',frac:80/194,temp:94},
-{atSec:90,type:'wait',label:'Aguardar',dur:10},
-{atSec:100,type:'pour',label:'3º Despejo',frac:54/194,temp:94},
-{atSec:120,type:'serve',label:'Servir'}]},
+{atSec:0,type:'pour',label:'1º Despejo',frac:60/240,temp:94,note:'rápido, uns 6 g/s'},
+{atSec:20,type:'pour',label:'2º Despejo',frac:80/240,temp:94,note:'lento, uns 4 g/s'},
+{atSec:60,type:'pour',label:'3º Despejo',frac:50/240,temp:94,note:'uns 5 g/s'},
+{atSec:80,type:'pour',label:'4º Despejo',frac:50/240,temp:94,note:'uns 5 g/s'},
+{atSec:100,type:'serve',label:'Servir'}]},
 {id:'rolf2019',year:2019,place:2,flag:'🇸🇪',champion:'Patrik Rolf',country:'Suécia',
-dripper:'April Brewer',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:70,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:110,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
+dripper:'April Brewer',ratio:200/14,rev:38,era:[20,15],
+sobre:'A temperatura vem de Tetsu Kasuya, que refez a receita; as horas dos dois últimos despejos foram medidas no vídeo.',fonte:[['A receita, por Patrik Rolf',YT+'fi5MZE-4HDQ'],['A temperatura, por Tetsu Kasuya',YT+'zhz2kwEIHvw']],
+designDose:14,steps:[
+{atSec:0,type:'pour',label:'1º Despejo',frac:30/200,temp:91,note:'em círculos'},
+{atSec:30,type:'pour',label:'2º Despejo',frac:70/200,temp:91,note:'no centro'},
+{atSec:65,type:'pour',label:'3º Despejo',frac:30/200,temp:91,note:'em círculos'},
+{atSec:100,type:'pour',label:'4º Despejo',frac:70/200,temp:91,note:'no centro'},
 {atSec:180,type:'serve',label:'Servir'}]},
 {id:'galtieri2019',year:2019,place:3,flag:'🇮🇹',champion:'Alessandro Galtieri',country:'Itália',
-dripper:'Hario V60',ratio:15,
+dripper:'Hario V60',ratio:15,semFonte:true,
+sobre:'O que está aqui é um roteiro de V60 do próprio app, e não a receita de Alessandro Galtieri.',
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
 {atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
@@ -1752,14 +1820,18 @@ designDose:20,steps:[
 // ═══ 2018 Brazil ═══
 {id:'fukahori2018',year:2018,place:1,flag:'🇨🇭',champion:'Emi Fukahori',country:'Suíça',
 dripper:'GINA',ratio:220/17,
+sobre:'A GINA tem uma válvula: imersão na primeira e na terceira fase, percolação na segunda.',fonte:[palco('2H9gvo4Zma4')],
 designDose:17,steps:[
-{atSec:0,type:'pour',label:'1ª Fase · Imersão',frac:50/220,temp:80},
-{atSec:45,type:'pour',label:'2ª Fase · Drip',frac:100/220,temp:95},
-{atSec:105,type:'pour',label:'3ª Fase · Final',frac:70/220,temp:80},
-{atSec:150,type:'drain',label:'Percolação final',dur:25},
+{atSec:0,type:'pour',label:'1ª Fase · Imersão',frac:50/220,temp:80,note:'válvula fechada'},
+{atSec:43,type:'wait',...ABRE,label:'Abra a válvula',dur:2},
+{atSec:45,type:'pour',label:'2ª Fase · Drip',frac:100/220,temp:95,note:'válvula aberta'},
+{atSec:103,type:'wait',...FECHA,label:'Feche a válvula',dur:2},
+{atSec:105,type:'pour',fixo:true,label:'3ª Fase · Final',frac:70/220,temp:80,note:'válvula fechada'},
+{atSec:150,type:'drain',...ABRE,label:'Abra a válvula',note:'deixe escorrer',dur:25},
 {atSec:175,type:'serve',label:'Servir'}]},
 {id:'beng2018',year:2018,place:2,flag:'🇲🇾',champion:'Regine Wai Yee Beng',country:'Malásia',
-dripper:'Hario V60',ratio:15,
+dripper:'Hario V60',ratio:15,semFonte:true,
+sobre:'A apresentação foi num sifão: 200 g de água, 1:14,7 e 2:30, sem dizer a temperatura nem a agitação. O que está aqui é um roteiro de V60 do próprio app, e não a receita de Regine Wai Yee Beng.',fonte:[palco('DOnNXeR4PKQ')],
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
 {atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
@@ -1767,7 +1839,8 @@ designDose:20,steps:[
 {atSec:110,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
 {atSec:180,type:'serve',label:'Servir'}]},
 {id:'koremtas2018',year:2018,place:3,flag:'🇬🇷',champion:'Stathis Koremtas',country:'Grécia',
-dripper:'Hario V60',ratio:15,
+dripper:'Hario V60',ratio:15,semFonte:true,
+sobre:'O que está aqui é um roteiro de V60 do próprio app, e não a receita de Stathis Koremtas em 2018.',
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
 {atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
@@ -1776,75 +1849,75 @@ designDose:20,steps:[
 {atSec:185,type:'serve',label:'Servir'}]},
 // ═══ 2017 Budapest ═══
 {id:'wang2017',year:2017,place:1,flag:'🇹🇼',champion:'Chad Wang',country:'Taiwan',
-dripper:'Hario V60',ratio:250/15,
+dripper:'Hario V60',ratio:250/15,rev:38,
+sobre:'V60 de cerâmica.',fonte:[palco('rXdhzy2piMk'),['Sprudge, 2017',SP17]],
 designDose:15,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:30/250,temp:92},
-{atSec:30,type:'pour',label:'Despejo Principal',frac:220/250,temp:92},
-{atSec:110,type:'serve',label:'Servir'}]},
+{atSec:30,type:'pour',label:'Despejo Principal',frac:220/250,temp:92,note:'contínuo, no centro'},
+{atSec:120,type:'serve',label:'Servir'}]},
 {id:'corra2017',year:2017,place:2,flag:'🇦🇺',champion:'Sam Corra',country:'Austrália',
-dripper:'Hario V60',ratio:15,
+dripper:'Hario V60 Metal',ratio:15,rev:38,
+sobre:'Moagem grossa. Cinco despejos, um a cada 30 s; que sejam iguais é leitura do app.',fonte:[['Sprudge, 2017',SP17]],
 designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:75,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:115,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:185,type:'serve',label:'Servir'}]},
+{atSec:0,type:'pour',label:'Bloom',frac:60/300,temp:93},
+{atSec:30,type:'pour',label:'2º Despejo',frac:60/300,temp:93},
+{atSec:60,type:'pour',label:'3º Despejo',frac:60/300,temp:93},
+{atSec:90,type:'pour',label:'4º Despejo',frac:60/300,temp:93},
+{atSec:120,type:'pour',label:'5º Despejo',frac:60/300,temp:93},
+{atSec:160,type:'serve',label:'Servir'}]},
 {id:'koremtas2017',year:2017,place:3,flag:'🇬🇷',champion:'Stathis Koremtas',country:'Grécia',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:70/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:70/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:60/300,temp:93},
-{atSec:160,type:'pour',label:'5º Despejo',frac:50/300,temp:93},
-{atSec:200,type:'serve',label:'Servir'}]},
+dripper:'Hario V60',ratio:250/15,rev:38,era:[20,15],
+sobre:'V60 de cerâmica. A água do bloom não foi dita: 2 ml por grama é do app.',fonte:[palco('f_vYYIu2ji0'),['Sprudge, 2017',SP17]],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'Bloom',frac:30/250,temp:92},
+{atSec:30,type:'pour',label:'Despejo Principal',frac:220/250,temp:92,note:'contínuo, no centro'},
+{atSec:130,type:'serve',label:'Servir'}]},
 // ═══ 2016 Dublin — Kasuya as variant group + 2nd/3rd ═══
 {id:'kasuya2016',year:2016,place:1,flag:'🇯🇵',champion:'Tetsu Kasuya',country:'Japão',
 isVariantGroup:true,dripper:'V60 · Método 4:6'},
 {id:'wallgren2016',year:2016,place:2,flag:'🇫🇮',champion:'Mikaela Wallgren',country:'Finlândia',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:190,type:'serve',label:'Servir'}]},
+dripper:'Kalita Wave',ratio:250/15,rev:38,era:[20,15],
+sobre:'Kalita Wave de metal e café peneirado. A água do bloom não foi dita: 2 ml por grama é do app.',fonte:[palco('k__bfjcAsVQ'),['Sprudge, 2016',SP16]],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'Bloom',frac:30/250,temp:96},
+{atSec:30,type:'pour',label:'Despejo Contínuo',frac:220/250,temp:96,note:'em círculos, sem parar'},
+{atSec:105,type:'drain',label:'Drenagem final',dur:50},
+{atSec:155,type:'serve',label:'Servir'}]},
 {id:'wang2016',year:2016,place:3,flag:'🇹🇼',champion:'Chad Wang',country:'Taiwan',
-dripper:'Hario V60',ratio:250/15,
+dripper:'Hario V60',ratio:250/15,rev:38,
+sobre:'A água (250 ml, 2 ml por grama no bloom) é a da receita de 2017. O tempo final é estimativa do app.',fonte:[['Sprudge, 2016',SP16]],
 designDose:15,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:30/250,temp:92},
-{atSec:30,type:'pour',label:'Despejo Principal',frac:220/250,temp:92},
-{atSec:110,type:'serve',label:'Servir'}]},
+{atSec:30,type:'pour',label:'Despejo Principal',frac:220/250,temp:92,note:'contínuo, no centro'},
+{atSec:130,type:'serve',label:'Servir'}]},
 // ═══ 2015 Gothenburg ═══
 {id:'tollefsen2015',year:2015,place:1,flag:'🇳🇴',champion:'Odd-Steinar Tøllefsen',country:'Noruega',
-dripper:'Hario V60 Glass',ratio:15,
+dripper:'Hario V60 Glass',ratio:15,rev:38,
+sobre:'A água do bloom não foi dita: 2 ml por grama é do app.',fonte:[palco('RZI_7ktTZ-U'),['Sprudge, 2015',SP15]],
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:40/300,temp:92},
-{atSec:35,type:'pour',label:'Despejo Contínuo',frac:260/300,temp:92},
+{atSec:45,type:'pour',label:'Despejo Contínuo',frac:260/300,temp:92},
 {atSec:200,type:'drain',label:'Drenagem final',dur:10},
 {atSec:210,type:'serve',label:'Servir'}]},
 {id:'iatridis2015',year:2015,place:2,flag:'🇬🇷',champion:'Konstantinos Iatridis',country:'Grécia',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:92},
-{atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:92},
-{atSec:75,type:'pour',label:'3º Despejo',frac:80/300,temp:92},
-{atSec:115,type:'pour',label:'4º Despejo',frac:90/300,temp:92},
-{atSec:185,type:'serve',label:'Servir'}]},
+dripper:'Hario V60',ratio:250/15,rev:38,era:[20,15],
+sobre:'Publicada em parte. São da fonte: 15 g, 250 ml, 30 s de pré-infusão a 96 °C e outra água depois. São do app: a água do bloom, os 92 °C da segunda água e o tempo final.',fonte:[['Sprudge, 2015',SP15]],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'Pré-infusão',frac:30/250,temp:96},
+{atSec:30,type:'pour',label:'Despejo Principal',frac:220/250,temp:92,note:'com a outra água'},
+{atSec:130,type:'serve',label:'Servir'}]},
 {id:'prager2015',year:2015,place:3,flag:'🇨🇭',champion:'Benjamin Prager',country:'Suíça',
-dripper:'Hario V60',ratio:15,
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:70/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:70/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:60/300,temp:93},
-{atSec:160,type:'pour',label:'5º Despejo',frac:50/300,temp:93},
-{atSec:200,type:'serve',label:'Servir'}]},
+dripper:'Hario V60',ratio:236/14,rev:38,era:[20,15],
+sobre:'Publicada em parte. São da fonte: 14 g peneirados, 236 g, bloom de 30 g e o resto de uma vez. São do app: a temperatura e os tempos.',fonte:[['Sprudge, 2015',SP15]],
+designDose:14,steps:[
+{atSec:0,type:'pour',label:'Bloom',frac:30/236,temp:93},
+{atSec:30,type:'pour',label:'Despejo Principal',frac:206/236,temp:93,note:'de uma vez'},
+{atSec:130,type:'serve',label:'Servir'}]},
 ];
 
 /* ═══ KASUYA VARIANTS (separate array) ═══ */
 const KASUYA=[
-{variantName:"Balanceado",emoji:"⚖️",desc:"Receita original WBrC 2016",pourFormula:"60+60 | 60+60+60",
+{variantName:"Balanceado",emoji:"⚖️",desc:"Dois primeiros despejos iguais = equilíbrio",pourFormula:"60+60 | 60+60+60",
 ratio:15,designDose:20,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:60/300,temp:92,note:'40% · balanceado'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:60/300,temp:92,note:'40% · balanceado'},
@@ -1852,7 +1925,7 @@ ratio:15,designDose:20,steps:[
 {atSec:135,type:'pour',label:'4º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:180,type:'pour',label:'5º Despejo',frac:60/300,temp:92,note:'60% · corpo médio'},
 {atSec:210,type:'serve',label:'Servir'}]},
-{variantName:"Doce",emoji:"🍯",desc:"Menos água no 1º despejo = mais doçura",pourFormula:"50+70 | 60+60+60",
+{variantName:"Doce",emoji:"🍯",desc:"A receita da final de 2016: menos água no 1º despejo = mais doçura",pourFormula:"50+70 | 60+60+60",
 ratio:15,designDose:20,steps:[
 {atSec:0,type:'pour',label:'1º Despejo',frac:50/300,temp:92,note:'40% · mais doçura'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:70/300,temp:92,note:'40% · mais doçura'},
@@ -1893,6 +1966,7 @@ year:2026,isExtra:true,defaultDose:20,title:'Método 10 Despejos',
 dripper:'V60 / V60 Neo · 10 despejos',dripperShort:'V60 / Neo',ratio:15,
 tagline:'A receita nova do Kasuya — dez despejos iguais, moagem super grossa.',
 desc:'Dez despejos de 30 ml: bloom de 30 s e depois cadência fixa de 15 s. Moagem super grossa (40–45 clicks no C40) com água a 96 °C — o grão grosso compensa a agitação constante, entregando doçura e textura sedosa sem amargor.',
+fonte:[['A receita, por Tetsu Kasuya',YT+'k0nsShguOsU']],
 designDose:20,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:30/300,temp:96,note:'1/10 · bloom de 30s'},
 {atSec:30,type:'pour',label:'2º Despejo',frac:30/300,temp:96,note:'2/10 · cadência 15s'},
@@ -1912,17 +1986,38 @@ designDose:20,steps:[
    Fontes: gota.cafe (V60-03) e transcrição do vídeo "Ultimate V60 Technique". */
 {id:'hoffmannv60',key:'hoffmannv60',badge:'CLÁSSICO',badgeKind:'classic',
 flag:'🇬🇧',champion:'James Hoffmann',country:'Reino Unido',
-year:2020,isExtra:true,defaultDose:30,title:'Ultimate V60',
+year:2019,isExtra:true,defaultDose:30,title:'Ultimate V60',
 dripper:'Hario V60-03',dripperShort:'V60-03',ratio:500/30,
-tagline:'A receita de V60 mais preparada do mundo — bloom generoso e dois despejos.',
+tagline:'O V60 de James Hoffmann: bloom generoso e dois despejos.',
 desc:'Bloom com o dobro da dose e swirl suave para eliminar bolsões secos, depois dois despejos em espiral: 60% da água até 1:15 e o restante até 1:45. Fecha com uma mexida (1× horário, 1× anti-horário) para soltar o café das paredes e um swirl leve que nivela o leito. A drenagem deve terminar por volta de 3:30 — até 4:00 é normal em torras claras.',
+fonte:[['A receita, por James Hoffmann',YT+'AI4ynXzkSQo']],
 designDose:30,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:60/500,temp:95,note:'bloom generoso · swirl suave logo após'},
 {atSec:45,type:'pour',label:'2º Despejo',frac:240/500,temp:95,note:'espiral · até 60% da água em ~30s'},
 {atSec:75,type:'pour',label:'3º Despejo',frac:200/500,temp:95,note:'espiral · completa a água em ~30s'},
-{atSec:105,type:'wait',label:'Mexer 1×↻ e 1×↺, depois swirl',dur:25},
+{atSec:105,type:'wait',act:true,icon:'🥄',cue:'🥄 AGORA',label:'Mexer 1×↻ e 1×↺, depois swirl',dur:25},
 {atSec:130,type:'drain',label:'Drenagem final',dur:80},
 {atSec:210,type:'serve',label:'Servir'}]},
+
+/* v38 · Hoffmann · V60 para uma xícara — 15 g/250 g, cinco despejos de 50 g. Não é a Ultimate pela metade: com 15 g, a água solta o calor
+   mais depressa, e o autor publicou outra técnica (22/11/2022). A temperatura da fonte é por torra; os 95 °C são escolha do app, dita na tela.
+   Nota da curadoria: 92 de 100 (rodada de 25/12/2026). */
+{id:'hoffmannum',key:'hoffmannum',badge:'DIA A DIA',flag:'🇬🇧',champion:'James Hoffmann',country:'Reino Unido',
+year:2022,isExtra:true,defaultDose:15,title:'V60 para Uma Xícara',
+dripper:'Hario V60',dripperShort:'V60',ratio:250/15,
+tagline:'Cinco despejos iguais, para 15 g: o V60 de uma pessoa só.',
+desc:'Cinco despejos de {agua:.2} ml, em círculos, com o bico baixo e uns 5 g/s. Dois giros suaves no dripper: um aos 0:10, para molhar todo o pó, e outro depois do último despejo, para nivelar o leito. Água recém-fervida para torras claras, 90 a 95 °C para médias e 80 a 90 °C para escuras. Moagem de média para fina.',
+sobre:'Os 95 °C dos despejos são escolha do app: a fonte dá a temperatura pela torra, como está na nota.',
+fonte:[['A receita, por James Hoffmann',YT+'1oB1oDrDkHM']],
+designDose:15,steps:[
+{atSec:0,type:'pour',label:'Bloom',frac:50/250,temp:95,note:'giro suave aos 0:10'},
+{atSec:45,type:'pour',label:'2º Despejo',frac:50/250,temp:95,note:'em círculos, uns 5 g/s'},
+{atSec:70,type:'pour',label:'3º Despejo',frac:50/250,temp:95,note:'em círculos, uns 5 g/s'},
+{atSec:90,type:'pour',label:'4º Despejo',frac:50/250,temp:95,note:'em círculos, uns 5 g/s'},
+{atSec:110,type:'pour',label:'5º Despejo',frac:50/250,temp:95,note:'em círculos, uns 5 g/s'},
+{atSec:120,type:'wait',act:true,icon:'⟲',cue:'⟲ AGORA',label:'Gire o dripper de leve',dur:5},
+{atSec:125,type:'drain',label:'Drenagem final',dur:55},
+{atSec:180,type:'serve',label:'Servir'}]},
 
 /* Flash Brew (café gelado japonês) — o gelo entra no ORÇAMENTO de água, não além dele.
    40% do líquido é gelo pesado na jarra; os 60% restantes são a água quente dos despejos,
@@ -1933,11 +2028,12 @@ year:2026,isExtra:true,defaultDose:15,title:'Flash Brew',byline:'Técnica tradic
 dripper:'V60 + gelo na jarra',dripperShort:'V60 + gelo',ratio:250/15,iceFrac:0.4,
 tagline:'Extração quente caindo direto no gelo — aroma de coado, servido gelado.',
 desc:'O gelo entra no orçamento de água, não além dele: 40% do total é gelo pesado na jarra antes de começar, e os 60% restantes são a água quente dos despejos. A extração roda concentrada (~1:10) e a diluição acontece no instante em que o café toca o gelo, travando os aromáticos que o resfriamento lento perde. O gelo nunca vai no cone — fica embaixo, depois da extração. Moa um pouco mais fino que o normal.',
+sobre:'Técnica tradicional, sem autor. As proporções seguem as receitas publicadas em gota.cafe e dabov.us.',
 designDose:15,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:30/250,temp:94,note:'gelo já na jarra · swirl para saturar'},
 {atSec:40,type:'pour',label:'Despejo principal',frac:120/250,temp:94,note:'espiral contínua · completa a água quente'},
 {atSec:90,type:'drain',label:'Drenagem sobre o gelo',dur:60},
-{atSec:150,type:'wait',label:'Girar a jarra até derreter o gelo',dur:30},
+{atSec:150,type:'wait',act:true,icon:'⟲',cue:'⟲ AGORA',label:'Girar a jarra até derreter o gelo',dur:30},
 {atSec:180,type:'serve',label:'Servir sobre gelo fresco'}]},
 
 /* AeroPress · infusão longa — receita da casa (Pedro, 2026-11-09).
@@ -1948,7 +2044,7 @@ designDose:15,steps:[
    de 4:00 e sem escala do tempo pela dose (flag `steep`). Agenda em steepSteps(). */
 {id:'aeropresslonga',key:'aeropresslonga',badge:'IMERSÃO',flag:'⏳',
 champion:'Receita da casa',country:'Brasil',year:2026,isExtra:true,defaultDose:18,
-title:'AeroPress Infusão Longa',byline:'Receita da casa',
+title:'AeroPress Infusão Longa',curto:'AeroPress Longa',byline:'Receita da casa',
 dripper:'AeroPress XL',dripperShort:'AeroPress XL',ratio:300/18,
 steep:{min:420,max:540,step:30,def:480,temp:85},
 tagline:'Imersão de 7 a 9 min. O tempo total inclui a descida do êmbolo e termina no corte.',
@@ -1986,10 +2082,11 @@ designDose:10,steps:[
    Fontes: worldaeropresschampionship.com/pages/1st-nemo-pop-australia-2025 e
    aeropress.com/blogs/w-a-c-aeropress-recipes/1st-nemo-pop-australia-2025 (abertas em 04/12/2026). */
 {id:'wac2025',key:'wac2025',badge:'CAMPEÃ',flag:'🇦🇺',champion:'Némo Pop',country:'Austrália',
-year:2025,isExtra:true,imm:true,defaultDose:18,title:'AeroPress Campeã 2025',byline:'Némo Pop · Mundial de AeroPress',
+year:2025,isExtra:true,imm:true,defaultDose:18,title:'AeroPress Campeã 2025',curto:'AeroPress 2025',byline:'Némo Pop · Mundial de AeroPress',
 dripper:'AeroPress + água na jarra',dripperShort:'AeroPress',ratio:170/18,iceFrac:70/170,jarTemp:50,
 tagline:'Concentrado sobre água morna na jarra: a receita do mundial de AeroPress de 2025.',
 desc:'A receita campeã do Campeonato Mundial de AeroPress de 2025 (Némo Pop, Austrália; final de 6/12/2025, em Seul). Antes de começar, pese a água morna na jarra: 70 ml a 50 °C para 18 g de café, 41% do total. A AeroPress vai em pé sobre a jarra, com a tampa Flow Control e dois filtros de papel; sem a Flow Control, ela pinga na jarra durante a infusão. Os 100 ml a 84 °C molham todo o pó; aos 0:25, mexa em cruz (norte–sul duas vezes, depois oeste–leste duas vezes); aos 0:50, pressione devagar por uns 20 s, e o concentrado cai sobre a água da jarra. Na receita: Comandante Trailmaster X25 (mós Tigershark) em 31 cliques, sem os finos (peneira de 200 µm), e água de 125 ppm.',
+fonte:[['Página do campeonato','https://worldaeropresschampionship.com/pages/1st-nemo-pop-australia-2025']],
 designDose:18,steps:[
 {atSec:0,type:'pour',label:'Água no café',frac:100/170,temp:84,note:'a água da jarra já está embaixo · molhe todo o pó'},
 {atSec:10,type:'wait',label:'Infusão',dur:15},
@@ -2008,10 +2105,11 @@ designDose:18,steps:[
    Fontes: worldaeropresschampionship.com/pages/recipes e pourist.app/en/recipes/derlin-roa-wac-2026-winning
    (abertas em 12/12/2026); proposta de 12/12/2026, opção B, aprovada pelo Pedro. */
 {id:'wac2026',key:'wac2026',badge:'CAMPEÃ',flag:'🇨🇴',champion:'Derlin Roa',country:'Colômbia',
-year:2026,isExtra:true,imm:true,defaultDose:19,title:'AeroPress Campeã 2026',byline:'Derlin Roa · Mundial de AeroPress',
+year:2026,isExtra:true,imm:true,defaultDose:19,title:'AeroPress Campeã 2026',curto:'AeroPress 2026',byline:'Derlin Roa · Mundial de AeroPress',
 dripper:'AeroPress + água no fim',dripperShort:'AeroPress',ratio:180/19,iceFrac:60/180,jarTemp:70,jarAfter:true,
 tagline:'Dois despejos e a água a 70 °C no fim: a receita do mundial de AeroPress de 2026.',
 desc:'A receita campeã do Campeonato Mundial de AeroPress de 2026 (Derlin Roa, Colômbia; final de 6/12/2026, na Cidade do México). Antes de começar, separe a água do fim: 60 ml a 70 °C para 19 g de café, um terço do total. A AeroPress vai em pé, com a tampa Flow Control, um filtro de papel e o Hario Drip Assist por cima, para espalhar a água. Dois despejos de 60 ml a 90 °C, aos 0:00 e aos 0:30, do centro para fora, em 15 s cada; aos 1:30, gire a AeroPress de leve; aos 1:45, encaixe o êmbolo e pressione de leve, por uns 10 s. Depois, junte a água separada direto no café. Na receita: Comandante C40 em 35 cliques, sem a palha, filtro Sibarist FAST e água de 56 ppm.',
+fonte:[['Receitas do campeonato','https://worldaeropresschampionship.com/pages/recipes'],['Pourist','https://pourist.app/en/recipes/derlin-roa-wac-2026-winning']],
 designDose:19,steps:[
 {atSec:0,type:'pour',label:'Primeiro despejo',frac:60/180,temp:90,note:'sobre o Drip Assist, do centro para fora · 15 s'},
 {atSec:15,type:'wait',label:'Infusão',dur:15},
@@ -2152,8 +2250,16 @@ return p.length?p.join(' · '):'✓ Equilibrado. Da próxima, repita igual.';
 function coachingTip(a,sg){return coachingTipFor(a,sg,R&&R.cup?'cup':!!(R&&(R.steep||R.imm)));}   // v25 · v26
 
 /* Restaura a dose memorizada desta receita (fallback: última dose da sessão) */
+/* v38 · receitas corrigidas (`rev`). O que a pessoa escolheu continua valendo; a dose e a proporção que eram as de fábrica (`era`) passam
+   para as de hoje. Nada é apagado: a memória e o histórico ficam como estão, e a tela diz que a receita mudou */
+const corrigida=rev=>!!(R&&R.rev)&&!(rev>=R.rev);
+const CORRIGIDA='A receita foi corrigida depois deste preparo: os números de agora são outros.';
 function restoreDose(){
-const rec=loadStore().recipes&&loadStore().recipes[recipeKey()];
+let rec=loadStore().recipes&&loadStore().recipes[recipeKey()];
+if(rec&&R&&R.era&&corrigida(rec.rev)){
+const fabrica=(v,k)=>Math.abs(Number(v)-R.era[k])<1e-6;
+rec={...rec};if(fabrica(rec.dose,0))delete rec.dose;if(fabrica(rec.ratio,1))delete rec.ratio;
+}
 /* baseRatio = proporção original da receita; serve de âncora para o ajuste
    fino e para o botão "voltar ao ...". R é sempre um clone, nunca a fonte. */
 if(R&&R.baseRatio==null)R.baseRatio=R.ratio;
@@ -2212,7 +2318,7 @@ const s=loadStore();
 s.recipes=s.recipes||{};
 /* v21: a moagem lembrada sobrevive ao preparo novo; o resto da memória é refeito aqui */
 const g0=noteTxt((s.recipes[key]||{}).grind,GRIND_MAX);
-s.recipes[key]={dose:dose,ratio:R.ratio,...(R.steep?{steep:R.steepSec}:{}),...(g0?{grind:g0}:{}),ts:Date.now()};   // avaliação é anexada depois por rateBrew
+s.recipes[key]={dose:dose,ratio:R.ratio,...(R.steep?{steep:R.steepSec}:{}),...(g0?{grind:g0}:{}),...(R.rev?{rev:R.rev}:{}),ts:Date.now()};   // avaliação é anexada depois por rateBrew
 if(s.log&&!Array.isArray(s.log)){saveStore(s);return;}   // v34 · loja estragada: o que não é lista fica como está; antes, dava erro e a tela final não abria
 s.log=s.log||[];
 /* `water` é a água que PASSOU no café (no Flash Brew o rendimento inclui 40% de
@@ -2221,7 +2327,7 @@ s.log=s.log||[];
 noteLogTs=autoFinished?Math.round(t0+finalMs):Date.now();     // v21: o preparo que a tela final mostra · v36: encerrado sozinho, a hora é a do alvo
 s.log.push({key,champion:R.champion,year:R.year,dose:dose,water:pourTotalDisp(),
 yield:rnd(totalW()),ratio:R.ratio,target:targetSec(),
-ms:finalMs,auto:autoFinished,ts:noteLogTs,...(R.imm?{imm:true}:{})});   // v26: a imersão do usuário fica marcada
+ms:finalMs,auto:autoFinished,ts:noteLogTs,...(R.imm?{imm:true}:{}),...(R.rev?{rev:R.rev}:{})});   // v26: a imersão do usuário fica marcada
 if(s.log.length>300)s.log=s.log.slice(-300);
 saveStore(s);
 }
@@ -2320,15 +2426,15 @@ const rec=recs[recipeKey()];
 const gl=rec?noteTxt(rec.grind,GRIND_MAX):'';   // v21: texto do usuário, escapado abaixo
 /* v29: a dose só aparece se for número. Uma cópia restaurada de fora podia trazer texto aqui, e o
    texto ia direto para o HTML (ou aparecia «undefined g» quando a dose faltava). */
-const dn=rec&&typeof rec.dose==='number'?rec.dose:NaN,dOk=isFinite(dn)&&dn>0;
+const dn=rec&&typeof rec.dose==='number'?rec.dose:NaN,dOk=isFinite(dn)&&dn>0,mudou=dOk&&corrigida(rec.rev)?`<span class="sm-tip">${CORRIGIDA}</span>`:'';
 if(rec&&rec.acid!=null&&rec.strength!=null&&dOk){
 const rl=(typeof rec.ratio==='number'&&isFinite(rec.ratio))?' · '+ratioLabel(rec.ratio):'';
 const sl=(R&&R.steep&&isFinite(Number(rec.steep)))?' · '+fmtShort(Number(rec.steep)):'';
-el.innerHTML=`<h3 class="sm-label">${ico('repetir')} Da última vez (${fmtDose(dn)}${rl}${sl}${gl?' · moagem '+esc(gl):''})</h3><span class="sm-tip">${esc(rec.tip)}</span>`;
+el.innerHTML=`<h3 class="sm-label">${ico('repetir')} Da última vez (${fmtDose(dn)}${rl}${sl}${gl?' · moagem '+esc(gl):''})</h3><span class="sm-tip">${esc(rec.tip)}</span>${mudou}`;
 el.classList.add('show');
 }else if(rec&&dOk){
 const sl=(R&&R.steep&&isFinite(Number(rec.steep)))?' e '+fmtShort(Number(rec.steep)):'';
-el.innerHTML=`<h3 class="sm-label">${ico('repetir')} Última vez</h3><span class="sm-tip">${liga(`você usou ${fmtDose(dn)}${sl} nesta receita${gl?', moagem '+esc(gl):''}.`)}</span>`;
+el.innerHTML=`<h3 class="sm-label">${ico('repetir')} Última vez</h3><span class="sm-tip">${liga(`você usou ${fmtDose(dn)}${sl} nesta receita${gl?', moagem '+esc(gl):''}.`)}</span>${mudou}`;
 el.classList.add('show');
 }else{el.classList.remove('show');el.innerHTML='';}
 }
@@ -2361,7 +2467,7 @@ const key=row.key,q=receitaDe(key);
 if(!q){renderHistory();return;}
 abreComo(q,row);
 cameFromHistory=true;   // o «voltar» olha esta marca antes da das variantes
-redo={key,ts:row.ts,dose:row.dose,ratio:row.ratio,grind:row.grind,acid:row.acid,strength:row.strength,steep:!!R.steep,cup:!!R.cup,imm:!!R.imm,target:row.target};
+redo={key,ts:row.ts,dose:row.dose,ratio:row.ratio,grind:row.grind,acid:row.acid,strength:row.strength,steep:!!R.steep,cup:!!R.cup,imm:!!R.imm,target:row.target,rev:row.rev};
 recompute();
 }
 /* O aviso «↻ De novo», com os números gravados daquele preparo. Devolve true quando vale. */
@@ -2373,7 +2479,7 @@ if(redo.ratio!=null)parts.push(ratioLabel(redo.ratio));
 if(redo.steep&&redo.target!=null)parts.push(fmtShort(redo.target));
 if(redo.grind)parts.push('moagem '+esc(redo.grind));
 const tip=(redo.acid!=null&&redo.strength!=null)?esc(coachingTipFor(redo.acid,redo.strength,redo.cup?'cup':(redo.steep||redo.imm))):'Aquele preparo ficou sem avaliação.';
-el.innerHTML=`<h3 class="sm-label">${ico('repetir')} De novo · ${histDayLabel(redo.ts,Date.now())} às ${p2(d.getHours())}:${p2(d.getMinutes())}${parts.length?' ('+parts.join(' · ')+')':''}</h3><span class="sm-tip">${tip}</span>`;
+el.innerHTML=`<h3 class="sm-label">${ico('repetir')} De novo · ${histDayLabel(redo.ts,Date.now())} às ${p2(d.getHours())}:${p2(d.getMinutes())}${parts.length?' ('+parts.join(' · ')+')':''}</h3><span class="sm-tip">${tip}</span>${corrigida(redo.rev)?`<span class="sm-tip">${CORRIGIDA}</span>`:''}`;
 el.classList.add('show');
 return true;
 }
@@ -2500,10 +2606,11 @@ let filterMode='all',searchQ='';
    A escolha vale só na sessão (não vai para a loja). Com filtro ou busca, abertos. */
 let extrasOpen=false;
 const FILTERS=[{k:'all',label:'Todas'},{k:'new',label:'Extras'},
-{k:'v60',label:'V60'},{k:'origami',label:'Origami'},{k:'orea',label:'OREA'},{k:'other',label:'Outros'}];
+{k:'v60',label:'V60'},{k:'origami',label:'Origami'},{k:'orea',label:'OREA'},{k:'switch',label:'Switch'},{k:'other',label:'Outros'}];   // v38: Switch, que ficava em Outros
 
 function dripperFamily(d){d=(d||'').toLowerCase();
 if(d.indexOf('v60')>=0)return'v60';
+if(d.indexOf('switch')>=0)return'switch';
 if(d.indexOf('origami')>=0)return'origami';
 if(d.indexOf('orea')>=0)return'orea';
 return'other';}
@@ -2644,12 +2751,12 @@ aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}, ${r.dri
 </button>`;
 }
 return `<button type="button" class="recipe-card place-${r.place}" onclick="pickRecipe('${r.id}')"
-aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.dripper}, proporção ${ratioLabel(r.ratio).replace(':',' para ')}. ${metaSpoken(m)}">
+aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.semFonte?'Receita não publicada; roteiro do app em ':''}${r.dripper}, proporção ${ratioLabel(r.ratio).replace(':',' para ')}. ${metaSpoken(m)}">
 <span class="rc-top">
 <span class="rc-place" aria-hidden="true">${marcaHTML(medals[r.place])}</span>
 <span class="rc-info">
 <span class="rc-name">${r.champion}</span>
-<span class="rc-method">${r.dripper}&nbsp;· ${r.country}</span>
+<span class="rc-method">${r.semFonte?'Receita não publicada':r.dripper}&nbsp;· ${r.country}</span>
 </span>
 <span class="rc-side"><span class="rc-ratio" aria-hidden="true">${ratioLabel(r.ratio)}</span>
 <span class="rc-flag" aria-hidden="true">${r.flag}</span></span>
@@ -2751,7 +2858,7 @@ aria-label="Perfil ${v.variantName}. ${v.desc}. Despejos: ${v.pourFormula}.">
 <span class="var-name">${v.variantName}</span>
 </span>
 <span class="var-formula">${v.pourFormula}</span>
-<span class="var-desc">${v.desc}</span>
+<span class="var-desc">${liga(v.desc)}</span>
 </button>`).join('');
 show('s-variants');
 }
@@ -2762,6 +2869,8 @@ ensureAudio();wakeLockOn();
 const v=KASUYA[i];
 R={...v,champion:'Tetsu Kasuya',country:'Japão',flag:'🇯🇵',year:2016,place:1,
 dripper:'V60 · 4:6 '+v.variantName+' '+v.emoji,
+sobre:'Os 40 % do começo dizem se a xícara puxa para o doce ou para o ácido; os 60 % do fim, o corpo. Na final de 2016, num V60 de cerâmica, a receita foi a do perfil Doce.',
+fonte:[['O método 4:6, por Tetsu Kasuya',YT+'wmCW8xSWGZY'],['Sprudge, 2016',SP16]],
 steps:JSON.parse(JSON.stringify(v.steps))};
 R.key='kasuya_'+v.variantName;
 cameFromVariants=true;restoreDose();
@@ -2850,9 +2959,9 @@ recompute();vib(15);
    altura proporcional à raiz cúbica do volume e área proporcional ao quadrado dessa
    altura. Pela lei de Darcy, a vazão cresce com a área e cai com a altura da cama, e o
    tempo fica entre dose^(1/3) (a altura da água acompanha a cama) e dose^(2/3) (altura
-   da água constante): 2/3 é o limite de cima. O ajuste log-log das 39 receitas de
-   percolação do app dá 0,75 (margem de 95 %: 0,44 a 1,06; R² 0,38) e, sem a Hoffmann
-   (a única de 30 g), 0,94: as receitas de hoje não excluem 1. O número fica em 2/3 até
+   da água constante): 2/3 é o limite de cima. O ajuste log-log das 37 receitas de
+   percolação com fonte dá 0,80 (margem de 95 %: 0,51 a 1,10; R² 0,46) e, sem a Hoffmann
+   de 30 g, 0,94: as receitas de hoje não excluem 1. (v38: refeito com os dados corrigidos.) O número fica em 2/3 até
    um teste de bancada (15, 20, 25 e 30 g, mesma moagem) dizer outro. (v27: revisão da
    rodada 2 do plano até a volta, que refez a conta e o ajuste.)
 
@@ -2882,19 +2991,24 @@ const scaleIsClamped=()=>Math.abs(rawTimeFactor()-timeFactor())>1e-9;
 const scaleIsActive=()=>!!(R&&R.designDose&&!isImmersion()&&dose!==R.designDose);   // v25
 const fmtDose=g=>String(g).replace('.',',')+' g';
 /* v36 · o peso escrito na nota de uma receita do app acompanha a dose, como o alvo da balança: {ate} é o que ela marca no
-   fim daquele despejo; {g:.125} e {resto:.125}, essa parte da dose e o que sobra dela. Nota de quem criou a receita não
-   passa por aqui: sai como foi escrita */
-function notaDe(i){
-const n=R.steps[i].note;
-if(!n||R.isCustom)return n;
+   fim daquele despejo; {g:.125} e {resto:.125}, essa parte da dose e o que sobra dela; {agua:.7}, essa parte da água (v38). Texto
+   de quem criou a receita não passa por aqui: sai como foi escrito */
+function marcas(t,i){
 const d1=v=>Math.round(v*10)/10;
-return n.replace(/\{(ate|g|resto)(?::([\d.]+))?\}/g,(_,q,f)=>q==='ate'?accumDispAt(i):fmtDose(q==='g'?d1(dose*f):d1(dose-d1(dose*f))));
+return !t||R.isCustom?t:t.replace(/\{(ate|g|resto|agua)(?::([\d.]+))?\}/g,(_,q,f)=>q==='ate'?accumDispAt(i):q==='agua'?parteDaAgua(f):fmtDose(q==='g'?d1(dose*f):d1(dose-d1(dose*f))));
 }
+const notaDe=i=>marcas(R.steps[i].note,i);
+/* ═══ v38 · O FIM PELO PESO ═══
+   Há receitas que acabam quando a balança embaixo da xícara chega a um número, e não quando dá a hora: o resto da água fica no leito. O
+   passo `xicara` traz essa parte da água, e o cartão mostra o número dela no lugar do alvo, no mesmo tamanho. A hora do plano vira estimativa.
+   O peso acompanha a dose e a proporção na mesma parte da água; é a conta da receita, e não uma medida em outras doses */
+const parteDaAgua=f=>rnd(f*totalW());
+const fimPeso=s=>{const p=s.length>1?s[s.length-2]:null;return p&&p.xicara&&!p.descarte?p:null;};
 
 /* Fim do bloom = instante do SEGUNDO despejo. Não dá para usar base[1]:
-   em peng2025, winton2021, hatakeyama2021 e du2019 o passo 1 é o `wait` do
-   bloom, ou seja, o seu INÍCIO — congelar ali esticava a própria espera de
-   degasagem com a dose (a 80 g, os 30 s do Peng viravam 92 s). */
+   onde o passo 1 é uma espera ou a válvula (a Winton, a Jaafar), ele é um
+   instante de dentro do bloom — congelar ali esticava a própria espera de
+   degasagem com a dose (a 80 g, 30 s viravam 92 s). */
 function bloomEndOf(base){
 for(let i=1;i<base.length;i++)if(base[i].type==='pour')return base[i].atSec;
 return base.length>1?base[1].atSec:0;
@@ -2903,8 +3017,14 @@ function applyTimeScale(){
 if(!R||!R.baseSteps)return;
 const f=timeFactor(),base=R.baseSteps;
 const bloomEnd=bloomEndOf(base);
-R.steps=base.map(st=>({...st,
-atSec:st.atSec<=bloomEnd?st.atSec:Math.round(bloomEnd+(st.atSec-bloomEnd)*f)}));
+/* v38 · `fixo` é imersão com a válvula fechada: o tempo de contato é da receita e não da dose, como o do bloom. O passo guarda a duração,
+   e só o que escoa estica. `fech`: os segundos de válvula fechada até aqui */
+let fech=0;
+R.steps=base.map((st,i)=>{
+const at=st.atSec<=bloomEnd?st.atSec:Math.round(bloomEnd+fech+(st.atSec-bloomEnd-fech)*f);
+if(st.fixo&&st.atSec>=bloomEnd&&base[i+1])fech+=base[i+1].atSec-st.atSec;
+return{...st,atSec:at};
+});
 /* monotonicidade + intervalo mínimo entre despejos consecutivos */
 for(let i=1;i<R.steps.length;i++){
 const need=(R.steps[i].type==='pour'&&R.steps[i-1].type==='pour')?MIN_POUR_GAP:1;
@@ -2928,7 +3048,7 @@ const now=R.steps[R.steps.length-1].atSec;
 document.getElementById('tscale-detail').innerHTML=liga(timeScaleOn&&orig===now
 ?`Receita desenhada para ${fmtDose(R.designDose)}. Em ${fmtDose(dose)}, os tempos não mudam: <b>${fmtShort(orig)}</b>.`
 :timeScaleOn
-?`Receita desenhada para ${fmtDose(R.designDose)}. Depois do bloom, tudo desloca: <b>${fmtShort(orig)} → ${fmtShort(now)}</b>. Assume o mesmo dripper.${scaleIsClamped()?' <b>Dose fora da faixa validada do modelo</b> — o fator foi limitado.':''}`
+?`Receita desenhada para ${fmtDose(R.designDose)}. ${R.baseSteps.some(s=>s.fixo)?'O bloom e a imersão com a válvula fechada não mudam; o resto desloca':'Depois do bloom, tudo desloca'}: <b>${fmtShort(orig)} → ${fmtShort(now)}</b>. Assume o mesmo dripper.${scaleIsClamped()?' <b>Dose fora da faixa validada do modelo</b> — o fator foi limitado.':''}`
 :`Receita desenhada para ${fmtDose(R.designDose)}. Usando os tempos originais (<b>${fmtShort(orig)}</b>) em ${fmtDose(dose)}.`);
 }
 
@@ -3036,13 +3156,18 @@ if(ed){ed.hidden=!R.isCustom;if(sp)sp.hidden=!!R.isCustom;}
 /* imersão: o construtor não tem esse modelo (a cópia ganharia alerta de 4:00) */
 const cpb=document.getElementById('setup-copy');if(cpb)cpb.hidden=!!R.isCustom||!!R.cup||!!R.jarTemp;   // v31: nem na jarra com água (o construtor não tem a jarra)   // v26: a AeroPress ganha cópia; a prova continua sem
 const nl=document.getElementById('recipe-note-label');
-if(nl)nl.textContent=R.isCustom?'Suas notas':'Sobre a receita';
+if(nl)nl.textContent=R.isCustom?'Suas notas':R.semFonte?'Receita não publicada':'Sobre a receita';
 /* nota descritiva (só aparece quando a receita traz uma) */
 const note=document.getElementById('recipe-note');
 if(note){
-if(R.desc){document.getElementById('recipe-note-text').innerHTML=liga(esc(R.desc));note.hidden=false;}
+const d=marcas(R.semFonte?R.sobre:R.desc);   // v38: a receita que não foi publicada diz isso antes dos despejos
+if(d){document.getElementById('recipe-note-text').innerHTML=liga(esc(d));note.hidden=false;}
 else note.hidden=true;
 }
+/* v38 · de onde vem: o equipamento e o que o app completou, e um toque até a fonte */
+const org=document.getElementById('recipe-src'),so=R.semFonte?'':marcas(R.sobre)||'',fo=R.fonte||[],ot=document.getElementById('recipe-src-text');
+org.hidden=!so&&!fo.length;ot.innerHTML=liga(esc(so));ot.hidden=!so;
+document.getElementById('recipe-src-links').innerHTML=fo.map(([q,u])=>`<a class="src-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(q)} (abre em nova aba)"><span>${liga(esc(q))}</span>${ico('fora')}</a>`).join('');
 
 renderDosePresets();
 renderRatio();
@@ -3075,11 +3200,12 @@ return `<div class="pour-row">
 <div class="pour-amt">+${pourDispAt(i)}<span class="u">ml</span><span class="pour-acc">${accumDispAt(i)} total</span></div>
 </div>`;
 }
-return `<div class="pour-row is-wait${s.act?' is-act':''}">
-<div class="pour-time ${s.type==='drain'?'drain':'pause'}">${fmtShort(s.atSec)}</div>
-<div class="pour-name">${iconize(s.icon||STEP_ICON[s.type]||'·')} ${liga(s.label)}</div>
+/* v38 · a nota da válvula e o peso da xícara, que é o que encerra o passo */
+return `<div class="pour-row${s.xicara?'':' is-wait'}${s.act||s.xicara?' is-act':''}">
+<div class="pour-time ${s.type==='drain'&&!s.act&&!s.xicara?'drain':'pause'}">${fmtShort(s.atSec)}</div>
+<div class="pour-name">${iconize(s.icon||STEP_ICON[s.type]||'·')} ${liga(s.label)}${s.note&&!isImmersion()?`<span class="pour-note">${liga(notaDe(i))}</span>`:''}</div>
 <div class="pour-temp is-none">—</div>
-<div class="pour-amt">${s.dur?(s.dur<60?s.dur:fmtShort(s.dur))+`<span class="u">${s.dur<60?'s':'min'}</span>`:'—'}</div>
+<div class="pour-amt">${s.xicara?`${parteDaAgua(s.xicara)}<span class="u">g</span><span class="pour-acc">${s.descarte?'descarte':'na xícara'}</span>`:s.dur?(s.dur<60?s.dur:fmtShort(s.dur))+`<span class="u">${s.dur<60?'s':'min'}</span>`:'—'}</div>
 </div>`;
 }).join('');
 renderSetupMemory();
@@ -3156,6 +3282,8 @@ if(document.activeElement===document.body)focoNoTitulo(document.getElementById('
 }
 /* v35 · a tela do primeiro passo, só a apresentação: montada por baixo da contagem, para o 3-2-1 saber
    onde o número vai estar, e de novo no instante zero. Não toca no relógio do preparo (t0, ticker). */
+/* v38 · qual receita está correndo. `curto`, para quando o nome inteiro não cabe: o sobrenome e o ano (há campeões com duas receitas), ou o `curto` do Extra */
+const nomeReceita=curto=>R.isCustom?R.title:R.isExtra?(curto&&R.curto||R.title).replace(/(\d) /,'$1\u00a0'):R.variantName?`${curto?'':'Kasuya '}4:6 ${R.variantName}`:curto?`${R.champion.split(' ').pop()} ${R.year}`:`${R.champion}\u00a0${R.year}`;
 function montaPrimeiroPasso(){
 fimFase='';
 /* zera o relógio já no início: antes, o tempo final do preparo anterior (ex.: 07:45)
@@ -3323,8 +3451,8 @@ let fimFase='',fimDesde=-1e4;   // a fase na tela · quando os botões do fim ap
 /* metade do último passo, se ele for mais curto que 20 s: o que ele manda fazer ainda precisa ser lido */
 function antesSec(){const n=R.steps.length;return n<2?0:Math.min(ANTES_SEC,Math.floor((R.steps[n-1].atSec-R.steps[n-2].atSec)/2));}
 function faseDoFim(el){
-const T=targetSec(),st=timeState(el);
-return R.cup?'':st==='limite'||st==='risk'?st:el>=T+CORTE_SEC?'depois':el>=T?'corte':el>=T-antesSec()?'antes':'';
+const T=targetSec(),st=timeState(el),peso=fimPeso(R.steps);   // v38: quem para pelo peso olha a balança; não há contagem nem hora de corte
+return R.cup?'':st==='limite'||st==='risk'?st:peso?(el>=T?'depois':''):el>=T+CORTE_SEC?'depois':el>=T?'corte':el>=T-antesSec()?'antes':'';
 }
 /* o tempo que corre, no cartão e no botão «Agora». Com o foco no botão, o nome dele espera: o leitor de tela o repetiria a cada segundo */
 const nomeAgora=t=>document.getElementById('pause-btn').setAttribute('aria-label',`Agora, ${t}: gravar o tempo do toque e concluir`);
@@ -3570,17 +3698,26 @@ if(k<.9995)e.style.setProperty('--pal-k',(Math.floor(k*1000)/1000).toFixed(3));
 /* v37 · o relógio, o alvo e a diferença lado a lado do primeiro ao último segundo. Aos 10:00 o relógio ganha um algarismo e, com a letra do
    aparelho grande, não cabia: a linha quebrava e o alto crescia no meio do preparo. Cedem juntos, só o que falta, e já no começo */
 function fitTopo(){
-const c=document.getElementById('brew-clock'),d=document.getElementById('bm-dif'),m=d.parentElement,b=c.parentElement,tres=[c,m,d],T=targetSec(),era=[c.textContent,d.textContent],g=document.createRange();
+const c=document.getElementById('brew-clock'),d=document.getElementById('bm-dif'),m=d.parentElement,b=c.parentElement,tres=[c,m,d],T=targetSec(),era=[c.textContent,d.textContent],g=document.createRange(),nome=document.getElementById('brew-nome');
 for(const e of tres)e.style.fontSize='';
-if(!(b.clientWidth>0)||getComputedStyle(m).display!=='grid')return;   // deitado, o alvo e a diferença correm numa linha só
-const livre=b.clientWidth-parseFloat(getComputedStyle(b).columnGap),px=tres.map(e=>parseFloat(getComputedStyle(e).fontSize));
-let k=1;g.selectNodeContents(m);
+if(!R||!(b.clientWidth>0))return;
+b.style.setProperty('--n',fmtShort(limiteDe(T)).length);   // deitado, o CSS reserva o lugar do algarismo que o relógio ganha aos 10:00
+nome.style.cssText=R.isCustom?'overflow-wrap:anywhere':'';nome.hidden=false;b.parentElement.classList.remove('aperta');escreve('brew-nome',nomeReceita());
+/* v38 · o nome fica com o que os números deixam, na mesma largura do primeiro ao último segundo. Não cabendo inteiro, sem partir palavra
+   nem fazer o alto da tela crescer, entra o curto; depois ele aperta (em pé, a letra desce um degrau; deitado, os traços cedem); e só então sai ele, nunca os números.
+   O que a pessoa deu à receita dela não tem curto: pode acabar em «…», com quatro letras e meia ou mais */
+const passa=()=>nome.scrollHeight>nome.clientHeight+1||(g.selectNodeContents(nome),g.getBoundingClientRect().width>nome.getBoundingClientRect().width+.5)||nome.offsetHeight>Math.max(c.offsetHeight,m.offsetHeight),minimo=4.5*parseFloat(getComputedStyle(nome).fontSize),fica=()=>{if(passa())escreve('brew-nome',nomeReceita(true));if(passa())b.parentElement.classList.add('aperta');return !passa()||R.isCustom&&nome.clientWidth>=minimo;};
+if(getComputedStyle(m).display!=='grid'){nome.hidden=!fica();if(nome.hidden)b.style.setProperty('--n',4);return;}   // deitado, tudo corre numa linha só; sem lugar para o nome, também não há para reservar
+const vao=parseFloat(getComputedStyle(b).columnGap),livre=b.clientWidth-vao,px=tres.map(e=>parseFloat(getComputedStyle(e).fontSize));
+let usa=0;g.selectNodeContents(m);
 for(let s=0;s<=limiteDe(T);s=s*10||600){   // 0:00, 10:00, 100:00: onde o relógio ganha um algarismo
 c.textContent=fmtShort(s);d.textContent=difText(s,T,true);
-k=Math.min(k,livre/(c.getBoundingClientRect().width+g.getBoundingClientRect().width));
+usa=Math.max(usa,c.getBoundingClientRect().width+g.getBoundingClientRect().width);
 }
 c.textContent=era[0];d.textContent=era[1];
+const k=livre/usa;
 if(k<1)tres.forEach((e,i)=>{e.style.fontSize=Math.floor(px[i]*k*10)/10+'px';});
+const cabe=Math.floor(livre-usa-vao);nome.style.width=Math.max(0,cabe)+'px';nome.hidden=!fica();
 }
 function fitCartao(){fitTopo();fitPourCard();fitRingCard();fitPalavra();}
 /* a área muda de tamanho com a rotação da tela, a faixa de aviso e a 2ª linha
@@ -3604,6 +3741,21 @@ stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
 <div class="ring-time${grande?' grande':''}" id="ring-time" aria-hidden="true">${txt}</div>
 </div>`;
 }
+/* v38 · o cartão do peso da xícara: `p` é o passo que traz o peso, e no fim o mesmo número fica no lugar até a pessoa dizer quando parou */
+function pesoHTML(s,p,pe){
+return `<div class="step-pour">
+<div class="step-head">
+<div class="step-type">${iconize(s.cue)}</div>
+<div class="step-name">${liga(s.label)}</div>${s.note?`
+<div class="step-sub">${liga(marcas(s.note))}</div>`:''}
+</div>
+<div class="step-accum-big">
+<div class="accum-label">${p.descarte?'DEIXE SAIR':'XÍCARA ATÉ'}</div>
+<div class="accum-row"><span class="accum-val">${parteDaAgua(p.xicara)}</span><span class="accum-unit">g</span></div>
+<div class="step-foot pe-peso">${pe}</div>
+</div>
+</div>`;
+}
 function renderStep(idx){
 const s=R.steps[idx];
 const tw=pourTotalDisp();
@@ -3617,7 +3769,7 @@ area.innerHTML=`<div class="step-wait step-act">
 <div class="step-head">
 <div class="step-type">${iconize(filtro?'✂ PREPARE O CORTE':'⏱ PREPARE-SE')}</div>
 <div class="step-name">${filtro?'Retire o filtro no zero':`${liga(R.steps[idx+1].label)} no zero`}</div>
-<div class="step-sub">${liga(s.type==='pour'?`balança em ${accumDispAt(idx)} ml`:s.label)}</div>
+<div class="step-sub">${liga(s.type==='pour'?`balança em ${accumDispAt(idx)} ml`:s.act&&s.note?notaDe(idx):s.label)}</div>
 </div>
 ${anelHTML(antesSec(),s.type==='pour'||curta(s),true)}
 </div>`;
@@ -3641,10 +3793,10 @@ ${s.note?`<div class="step-sub">${liga(notaDe(idx))}</div>`:''}
 ${tempChipHTML(idx,false)}
 </div>
 <div class="step-accum-big">
-<div class="accum-label">BALANÇA ATÉ</div>
+<div class="accum-label">${fimPeso(R.steps)?'ÁGUA ATÉ':'BALANÇA ATÉ'}</div>
 <div class="accum-row"><span class="accum-val">${acc}</span><span class="accum-unit">ml</span></div>
 <div class="step-foot">
-<div class="step-progress" role="img" aria-label="${before} de ${tw} ml na jarra; este despejo leva a ${acc}">
+<div class="step-progress" role="img" aria-label="${before} de ${tw} ml de água; este despejo leva a ${acc}">
 <div class="step-progress-add" style="width:${pctNow}%"></div>
 <div class="step-progress-fill" style="width:${pctBefore}%"></div>
 </div>
@@ -3654,7 +3806,8 @@ ${before>0?`<div class="accum-add"><b>+${ml} ml</b> neste despejo</div>`:''}
 </div>
 </div>`;
 }
-else if(s.type==='wait'){
+else if(s.xicara)area.innerHTML=pesoHTML(s,s,`<div class="accum-add">perto de <b>${fmtShort(R.steps[idx+1].atSec)}</b></div><div class="accum-total">o peso manda, não o relógio</div>`);
+else if(s.type==='wait'||s.act){   // v38: a válvula que se abre para drenar também é ação
 const dur=s.dur||0;
 /* passo de ação (imersão: agitar, encaixar, pressionar): verbo no cabeçalho,
    instrução embaixo e o verde de ação; espera comum segue igual */
@@ -3677,6 +3830,7 @@ area.innerHTML=`<div class="step-drain">
 ${anelHTML(antes?antesSec():dur>0?fmtShort(dur):'—',curta(s),antes)}
 </div>`;
 }
+else if(fimPeso(R.steps)&&fimFase==='depois')area.innerHTML=pesoHTML(s,fimPeso(R.steps),'<div class="step-sub pergunta">Quando você parou?</div>');
 else if(s.type==='serve'){
 /* v36 · no zero, uma palavra que se lê de longe; depois, o tempo que corre e a pergunta que os botões respondem.
    Onde o fim não é um corte (imersão do usuário, Flash Brew), as palavras são neutras */
@@ -3723,7 +3877,7 @@ const bar=document.getElementById('next-bar');
 const ns=R.steps[curIdx+1];
 if(!ns){
 bar.className='next-bar';
-bar.innerHTML=`<div class="next-content is-fim"><span class="next-action">${iconize(overtime?(R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':fimFase==='risk'?'✂ Ainda escoa? Retire o filtro':cortaFiltro()||R.steps[curIdx].icon==='✂'?'✓ Sirva com calma\u00a0· depois você diz quando cortou':'✓ Sem pressa\u00a0· depois você diz quando terminou'):'Última etapa')}</span></div>`;
+bar.innerHTML=`<div class="next-content is-fim"><span class="next-action">${iconize(overtime?(R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':fimFase==='risk'?'✂ Ainda escoa? Retire o filtro':fimPeso(R.steps)?'✓ Pare no peso, não no relógio':cortaFiltro()||R.steps[curIdx].icon==='✂'?'✓ Sirva com calma\u00a0· depois você diz quando cortou':'✓ Sem pressa\u00a0· depois você diz quando terminou'):'Última etapa')}</span></div>`;
 return;
 }
 let txt='',cls='next-action',chip='';
@@ -3732,12 +3886,14 @@ if(ns.type==='pour'){
    temperatura só aparece quando vai mudar */
 cls+=' na-pour';
 txt=`<span class="na-name"><span class="na-ic" aria-hidden="true">${ico('gota')} </span>${liga(ns.label)}</span><span class="na-amt"><span class="na-sep"> · </span>até ${accumDispAt(curIdx+1)} ml</span>`;
-chip=tempChipHTML(curIdx+1,true);
 }
-else if(ns.type==='serve')txt=iconize((R.steep||R.cup||R.imm)?`${ns.icon||'✓'} ${ns.label}`:'✓ Servir');   // v25 · v26
+else if(ns.type==='serve')txt=iconize((R.steep||R.cup||R.imm||fimPeso(R.steps))?`${ns.icon||'✓'} ${ns.label}`:'✓ Servir');   // v25 · v26
 else if(ns.type==='wait')txt=iconize(`${ns.icon||'⏱'} ${liga(ns.label)}`);
-else if(ns.type==='drain')txt=`${ico('baixo')} ${liga(ns.label)}`;
+else if(ns.type==='drain')txt=iconize(`${ns.icon||'⬇'} ${liga(ns.label)}`);
 else txt=ns.label;
+/* v38 · entre dois despejos pode haver um passo de ação de poucos segundos (a válvula): a troca da água continua anunciada antes dele */
+const d2=R.steps[curIdx+2],dp=ns.type==='pour'?curIdx+1:ns.act&&d2&&d2.type==='pour'&&d2.atSec-ns.atSec<10?curIdx+2:0;
+if(dp)chip=tempChipHTML(dp,true);
 bar.className='next-bar';
 bar.innerHTML=`<div class="next-content${ns.type==='pour'?' is-pour':''}${chip?' has-temp':''}">
 <span class="next-label">A seguir</span>
@@ -3752,10 +3908,12 @@ const secsLeft=ns.atSec-elapsed;
 const bar=document.getElementById('next-bar');
 const cd=document.getElementById('next-cd');
 let cls='next-bar';
-if(secsLeft<=8&&secsLeft>3)cls='next-bar urgent';
+const mais=R.steps[curIdx].xicara?'~':'';   // v38: o passo acaba pelo peso, e a contagem é só uma ideia; sem o âmbar da pressa
+if(mais);
+else if(secsLeft<=8&&secsLeft>3)cls='next-bar urgent';
 else if(secsLeft<=3&&secsLeft>0)cls='next-bar critical';
 if(bar.className!==cls)bar.className=cls;   // só toca no DOM quando a classe muda
-if(cd)cd.textContent=secsLeft>0?fmtShort(Math.ceil(secsLeft)):'agora';
+if(cd)cd.textContent=secsLeft>0?mais+fmtShort(Math.ceil(secsLeft)):'agora';
 }
 
 /* ═══ FINISH ═══ */
@@ -4016,6 +4174,13 @@ return trySaveStore(s);
    barra «A seguir», a tabela do setup e o aviso de relógio parado montam HTML com
    eles. As receitas do app não têm caractere especial (um teste garante); o texto
    digitado no construtor sai escapado aqui. */
+/* v38: o nome diz se a pausa é uma ação. «Feche a Switch», «Girar a jarra»: cartão AGORA, como nas receitas do app; o resto é espera */
+const ESCORRE='deixe escorrer';
+const VERBO_ICONE=[['abra|abrir','⬇'],['feche|fechar','⊖'],['gire|girar','⟲'],['mexa|mexer|agite|agitar','🥄'],['ponha|coloque|colocar','📥']];
+function acaoPeloNome(nome,dreno){
+const n=String(nome||'').trim().toLowerCase(),v=VERBO_ICONE.find(x=>new RegExp(`^(${x[0]})(?![a-zà-ú])`).test(n));
+return!v?{}:{act:true,icon:v[1],cue:v[1]+' AGORA',...(dreno&&v[1]==='⬇'&&!/ até /.test(n)?{note:ESCORRE}:{})};
+}
 function customSteps(c){
 const n=c.pours.length,total=sumMl(c.pours)||1,steps=[];
 let t=0;
@@ -4024,7 +4189,7 @@ const st={atSec:t,type:'pour',label:p.name?esc(p.name):pourLabel(i,n),frac:p.ml/
 if(p.note)st.note=esc(p.note);
 steps.push(st);
 /* a pausa ocupa o fim do intervalo, até o passo seguinte */
-if(p.wait)steps.push({atSec:t+p.gap-p.wait.dur,type:'wait',label:esc(p.wait.label),dur:p.wait.dur});
+if(p.wait)steps.push({atSec:t+p.gap-p.wait.dur,type:'wait',...acaoPeloNome(p.wait.label),label:esc(p.wait.label),dur:p.wait.dur});
 t+=p.gap;
 });
 /* v26: as etapas da imersão vêm depois da água — espera, ou ação com o cartão verde */
@@ -4036,8 +4201,8 @@ steps.push(st);t+=e.dur;
 });
 if(c.drain>0){
 const dw=c.drainWait;
-steps.push({atSec:t,type:'drain',label:c.drainName?esc(c.drainName):'Drenagem final',dur:dw?c.drain-dw.dur:c.drain});
-if(dw)steps.push({atSec:t+c.drain-dw.dur,type:'wait',label:esc(dw.label),dur:dw.dur});
+steps.push({atSec:t,type:'drain',...acaoPeloNome(c.drainName,true),label:c.drainName?esc(c.drainName):'Drenagem final',dur:dw?c.drain-dw.dur:c.drain});
+if(dw)steps.push({atSec:t+c.drain-dw.dur,type:'wait',...acaoPeloNome(dw.label),label:esc(dw.label),dur:dw.dur});
 t+=c.drain;
 }
 const sv={atSec:t,type:'serve',label:c.imm&&c.endName?esc(c.endName):'Servir'};
@@ -4120,7 +4285,7 @@ return p;
 let drain=0,drainName='',drainWait=null;
 if(drainStart!=null){const d=serve-drainStart;drain=clampTo('drain',d);if(drain!==d)adj.drain=true;
 const ds=steps[dI];usado.add(ds);
-if(ds.label&&ds.label!=='Drenagem final')drainName=String(ds.label).slice(0,WAIT_MAX);
+if(ds.label&&ds.label!=='Drenagem final')drainName=(ds.label+(ds.xicara?' até o peso':'')).slice(0,WAIT_MAX);   // v38: sem o número, que não acompanharia a dose da cópia
 const w=steps.slice(dI+1,steps.length-1).find(x=>x.type==='wait');
 if(w&&drain>=2){drainWait={dur:Math.min(drain-1,Math.max(1,serve-w.atSec)),label:String(w.label).slice(0,WAIT_MAX)};usado.add(w);}
 }
@@ -4135,10 +4300,15 @@ const src=R.isExtra?`${R.title} · ${R.champion}`:kas?`Kasuya 4:6 ${R.variantNam
    num intervalo e o nome do passo final («Servir sobre gelo fresco») */
 const lines=[];
 if(R.iceFrac)lines.push(`gelo na jarra: ${jarraDisp()} g (o construtor não conta o gelo)`);
-steps.forEach(st=>{if((st.type==='wait'||st.type==='drain')&&!usado.has(st))lines.push(`${fmtShort(st.atSec)} ${st.label}`);});
+/* v38: a nota de uma espera e o peso na xícara também não cabem no construtor; «deixe escorrer» volta sozinha com a válvula */
+steps.forEach((st,i)=>{
+if(st.type!=='wait'&&st.type!=='drain')return;
+const mais=[st.xicara?`${st.descarte?'deixe sair':'xícara até'} ${parteDaAgua(st.xicara)} g`:'',st.note&&st.note!==ESCORRE?notaDe(i):''].filter(Boolean).join(', ');
+if(mais||!usado.has(st))lines.push(`${fmtShort(st.atSec)} ${st.label}${mais?': '+mais:''}`);
+});
 const sv=steps[steps.length-1];
 if(sv.type==='serve'&&sv.label&&sv.label!=='Servir')lines.push(`${fmtShort(sv.atSec)} ${sv.label}`);
-const sobra=steps.some(st=>(st.type==='wait'||st.type==='drain')&&!usado.has(st));
+const sobra=steps.some(st=>st.xicara||(st.type==='wait'||st.type==='drain')&&!usado.has(st));
 let notes=`Cópia de ${src}.`+(lines.length?' '+lines.join(' · '):'');
 if(notes.length>NOTES_MAX)notes=notes.slice(0,NOTES_MAX-1).trimEnd()+'…';
 const d=clampTo('dose',dose);
@@ -5032,7 +5202,7 @@ dose:histNum(e.dose),water:histNum(e.water),ratio:histRatio(e.ratio),auto:e.auto
 total:histNum(e.yield)||histNum(e.dose*histRatio(e.ratio)),   // v37: o total que a tela mostrou; nas linhas antigas, pela proporção
 acid:rated?acid:null,strength:rated?strength:null,
 name0:typeof e.champion==='string'?e.champion.trim().slice(0,NAME_MAX):'',
-grind:noteTxt(e.grind,GRIND_MAX),coffee:noteTxt(e.coffee,COFFEE_MAX),imm:e.imm===true});   // v26: imm
+grind:noteTxt(e.grind,GRIND_MAX),coffee:noteTxt(e.coffee,COFFEE_MAX),imm:e.imm===true,rev:histNum(e.rev)});   // v26: imm · v38: rev
 });
 return rows.sort((a,b)=>b.ts-a.ts||b.i-a.i);
 }
@@ -5339,6 +5509,7 @@ if((o.acid===0||o.acid===1||o.acid===2)&&(o.strength===0||o.strength===1||o.stre
 const tip=noteTxt(o.tip,200);if(tip)m.tip=tip;}
 const g=noteTxt(o.grind,GRIND_MAX);if(g)m.grind=g;
 if(num(o.ts,1,8.64e15))m.ts=o.ts;
+if(num(o.rev,1,9999))m.rev=o.rev;   // v38
 return(m.dose!=null||m.grind)?m:null;
 }
 /* Junta em `s` (um objeto recém-lido do armazenamento) só o que falta. Devolve o resultado e as
@@ -5412,16 +5583,35 @@ const passosDe=r=>r.steep?'':JSON.stringify(r.baseSteps||r.steps);
 function guardaPreparo(){
 if(finalMs!=null||!(ticker||paused))return;
 const visto=paused?pausedElapsed:(Date.now()-t0)/1000;
-guarda(PREPARO_KEY,{key:recipeKey(),dose,ratio:R.ratio,alvo:targetSec(),passos:passosDe(R),t0,pausa:paused?pausedElapsed:null,visto,ts:Date.now()});
+guarda(PREPARO_KEY,{key:recipeKey(),dose,ratio:R.ratio,alvo:targetSec(),passos:passosDe(R),rev:R.rev,t0,pausa:paused?pausedElapsed:null,visto,ts:Date.now()});
+}
+/* v38 · o preparo começou, e uma versão nova do app mudou os passos da receita antes do fim: ele segue com os que tinha, e não some.
+   O texto vem do armazenamento: só entra o que o app conhece, do tipo certo e sem HTML */
+function passosDeAntes(t){
+const texto=(s,n)=>esc(s.replace(/&(amp|lt|gt|quot|#39);/g,(m,e)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[e])).slice(0,n));   // o do construtor já veio escapado
+let a;try{a=JSON.parse(t);}catch(e){return null;}
+if(!Array.isArray(a)||a.length<2||a.length>40)return null;
+const num=(v,lo,hi)=>typeof v==='number'&&v>=lo&&v<=hi,o=[];
+for(const s of a){
+if(!isPlain(s)||!['pour','wait','drain','serve'].includes(s.type)||!num(s.atSec,0,3600)||typeof s.label!=='string')return null;
+if(s.type==='pour'&&!(num(s.frac,0,1)&&num(s.temp,1,100)))return null;
+const q={atSec:s.atSec,type:s.type,label:texto(s.label,80)};
+for(const k of['frac','temp','dur','xicara'])if(num(s[k],0,3600))q[k]=s[k];
+for(const k of['note','icon','cue'])if(typeof s[k]==='string')q[k]=texto(s[k],160);
+for(const k of['act','fixo','descarte'])if(s[k]===true)q[k]=true;
+o.push(q);
+}
+return o[0].type==='pour'&&!o[0].atSec&&o[o.length-1].type==='serve'&&o.every((s,i)=>!i||s.atSec>=o[i-1].atSec)?o:null;
 }
 /* só volta o que ainda é a mesma receita, com um relógio possível e de até 12 horas atrás */
 function lePreparo(){
 const d=guardado(PREPARO_KEY);
 if(!d||typeof d.key!=='string'||![d.dose,d.ratio,d.alvo,d.t0,d.visto,d.ts,d.pausa==null?0:d.pausa].every(Number.isFinite))return null;
-const q=receitaDe(d.key),agora=Date.now(),el=d.pausa==null?(agora-d.t0)/1000:d.pausa;
-return q&&passosDe(q.r)===d.passos&&el>=0&&agora-d.ts<432e5?{...d,q,el}:null;
+const q=receitaDe(d.key),agora=Date.now(),el=d.pausa==null?(agora-d.t0)/1000:d.pausa,igual=q&&passosDe(q.r)===d.passos,antes=q&&!igual&&!(q.r.updated>d.t0)?passosDeAntes(d.passos):null;   // a receita que a pessoa editou depois de começar não volta (v36)
+return q&&(igual||antes)&&el>=0&&agora-d.ts<432e5?{...d,q,el,antes}:null;
 }
 function retomaPreparo(d){
+if(d.antes){const q=d.q;d={...d,q:{abre:()=>{q.abre();R.baseSteps=d.antes;if(R.era&&d.rev!==R.rev)[R.designDose,R.baseRatio]=R.era;if(d.rev)R.rev=d.rev;else delete R.rev;}}};}   // v38: a dose e a proporção de fábrica são as de quando ele começou
 abreComo(d.q,{dose:d.dose,ratio:d.ratio,target:d.alvo});recompute();
 if(targetSec()!==d.alvo){guarda(PREPARO_KEY,null);return;}   // a receita mudou com o app: fica no ajuste dela
 show('s-brew');startBrew();
