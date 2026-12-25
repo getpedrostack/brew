@@ -39,7 +39,7 @@
 --on-green:#04181b;--on-red:#1a0e06;--on-yellow:#1a1200;--on-cream:#14100c;
 /* letra */
 --sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
---t-12:12px;--t-14:14px;--t-16:16px;--t-18:18px;--t-22:22px;--t-28:28px;--t-36:36px;--t-56:56px;--t-72:72px;--t-160:160px;
+--t-12:12px;--t-14:14px;--t-16:16px;--t-18:18px;--t-22:22px;--t-28:28px;--t-36:36px;--t-44:44px;--t-56:56px;--t-72:72px;--t-160:160px;
 --lh-num:1;--lh-tit:1.15;--lh-ctl:1.25;--lh-nota:1.35;--lh-texto:1.5;--ls-cap:.08em;--ls-tit:-.02em;
 /* espaço · o número é o múltiplo de 4 px */
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
@@ -349,19 +349,27 @@ b,strong{font-weight:700}
 
 /* ═══ 7 · PREPARO ═══ o relógio em cima, o que vem a seguir, o passo de agora e a barra de ação.
    Nada aqui muda de lugar nem de altura enquanto o relógio corre: só a cor diz o estado. */
-/* relógio · «alvo · faltam» na mesma linha, à direita, e o progresso embaixo, na largura toda */
-.s3-top{flex:0 0 auto;padding:max(var(--s3),env(safe-area-inset-top)) var(--gutter) var(--s3);border-bottom:1px solid var(--border)}
-.clock-block{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:36px;transition:opacity var(--d2) var(--ease)}
-.timer-clock{flex:0 0 auto;font-family:var(--mono);font-size:var(--t-36);font-weight:700;line-height:var(--lh-num);font-variant-numeric:tabular-nums;transition:color var(--d2) var(--ease)}
-.timer-meta{min-width:0;text-align:right;text-wrap:balance;font-size:var(--t-14);font-weight:600;line-height:var(--lh-ctl);font-variant-numeric:tabular-nums;color:var(--text-dim);transition:color var(--d2) var(--ease)}
+/* relógio · à direita, o alvo e, maior, quanto falta ou quanto passou; o progresso embaixo, na largura toda. v37: o relógio é maior que a
+   contagem da faixa, no espaço que era do zero à esquerda (03:42) */
+.s3-top{flex:0 0 auto;padding:max(var(--s2),env(safe-area-inset-top)) var(--gutter) var(--s2);border-bottom:1px solid var(--border);transition:background-color var(--d1) var(--ease)}
+.clock-block{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;transition:opacity var(--d2) var(--ease)}
+.timer-clock{flex:0 0 auto;font-family:var(--mono);font-size:var(--t-44);font-weight:700;line-height:var(--lh-num);font-variant-numeric:tabular-nums;transition:color var(--d2) var(--ease)}
+.timer-meta{display:grid;justify-items:end;min-width:0;text-align:right;white-space:nowrap;font-size:var(--t-14);font-weight:600;line-height:18px;font-variant-numeric:tabular-nums;color:var(--text-dim);transition:color var(--d2) var(--ease)}
+.tm-sep{display:none}   /* o ponto só aparece onde os dois ficam na mesma linha */
+.tm-dif{font-size:var(--t-18);font-weight:700;line-height:24px;color:var(--text);transition:color var(--d2) var(--ease)}
 .progress-dots{display:flex;align-items:center;gap:3px;height:8px;margin-top:var(--s2)}
 .pdot{flex:1 1 0%;min-width:3px;height:4px;border-radius:var(--r-pill);background:var(--border);transition:background var(--d2) var(--ease)}
 .pdot.done{background:var(--green-dim)}
 .pdot.active{height:8px;background:var(--green)}
-#s3-top[data-tstate=draining] :is(.timer-clock,.timer-meta){color:var(--cream)}
-#s3-top[data-tstate=over] :is(.timer-clock,.timer-meta){color:var(--yellow)}
-#s3-top[data-tstate=risk]{background:var(--red-bg)}
-#s3-top[data-tstate=risk] :is(.timer-clock,.timer-meta){color:var(--red-text)}
+#s3-top[data-tstate=draining] :is(.timer-clock,.tm-dif){color:var(--cream)}
+#s3-top[data-tstate=over] :is(.timer-clock,.tm-dif){color:var(--yellow)}
+/* v37 · aos 4:00 o topo se enche: âmbar no segundo do limite, vermelho depois dele. Só aqui o vermelho aparece no preparo */
+#s3-top[data-tstate=limite]{--cheio:var(--yellow);--sobre:var(--on-yellow)}
+#s3-top[data-tstate=risk]{--cheio:var(--red);--sobre:var(--on-red)}
+#s3-top:is([data-tstate=limite],[data-tstate=risk]){background:var(--cheio);border-color:var(--cheio)}
+#s3-top:is([data-tstate=limite],[data-tstate=risk]) :is(.timer-clock,.timer-meta,.tm-dif){color:var(--sobre);transition-duration:0s}
+#s3-top:is([data-tstate=limite],[data-tstate=risk]) .pdot{background:var(--sobre)}
+#s3-top:is([data-tstate=limite],[data-tstate=risk]) .pdot:not(.active){opacity:.4}
 /* aviso de que o app ficou parado */
 .gap-notice{display:flex;align-items:center;gap:var(--s2);flex:0 0 auto;padding:0 calc(var(--gutter) - var(--s4)) 0 var(--gutter);background:var(--yellow-bg);border-bottom:1px solid var(--yellow);color:var(--yellow);font-size:var(--t-14);font-weight:600;line-height:var(--lh-nota);cursor:pointer}
 .gap-txt{flex:1 1 auto;min-width:0;padding:var(--s2) 0}
@@ -391,12 +399,12 @@ b,strong{font-weight:700}
 .temp-chip.next-temp{grid-area:1/1/auto/-1;justify-self:end;margin:0}   /* na linha de cima inteira: não alarga a coluna da contagem */
 .next-content.is-fim{grid-template:minmax(calc(var(--r1) + var(--r2)),auto)/minmax(0,1fr)}
 .next-content.is-fim .next-action{grid-area:1/1;display:block;padding-left:0;text-indent:0;text-align:center;text-wrap:balance;font-size:var(--t-14);color:var(--text-dim)}
-.next-bar.urgent{background:var(--yellow-bg)}
-.next-bar.critical{background:var(--red-bg)}
-.next-bar.urgent :is(.next-action,.next-countdown){color:var(--yellow)}
-.next-bar.critical :is(.next-action,.next-countdown){color:var(--red-text)}
-.next-bar.urgent::after{background:var(--yellow)}
-.next-bar.critical::after{background:var(--red)}
+/* v37 · nos 3 s finais, a contagem fica cheia. A faixa ficava vermelha, e o vermelho que aparecia a cada troca de passo já não
+   dizia nada quando passava de 4:00 */
+.next-bar:is(.urgent,.critical){background:var(--yellow-bg)}
+.next-bar:is(.urgent,.critical) :is(.next-action,.next-countdown){color:var(--yellow)}
+.next-bar:is(.urgent,.critical)::after{background:var(--yellow)}
+.next-bar.critical .next-countdown{margin-inline:calc(0px - var(--s2));padding-inline:var(--s2);border-radius:var(--r-sm);background:var(--yellow);color:var(--on-yellow)}
 /* o passo · o cartão ocupa a área inteira e tem a mesma moldura em todos os passos */
 .step-wrap{position:relative;flex:1 1 0%;display:flex;flex-direction:column;min-height:0}
 .step-area{flex:1 1 0%;min-height:0;display:flex;flex-direction:column;align-items:center;padding:var(--s4) var(--gutter);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -440,8 +448,8 @@ b,strong{font-weight:700}
 .accum-add,.accum-total{font-size:var(--t-16);line-height:var(--lh-nota);color:var(--text-dim);font-variant-numeric:tabular-nums}
 .accum-add b{color:var(--text)}
 .accum-total{font-size:var(--t-14)}
-/* anel da espera e da drenagem · encolhe para caber: fitRingCard(). O número é 23 % do anel, ou o que couber no furo */
-.countdown-ring{--ring:clamp(126px,max(min(78vw,40vh),min(70vw,42vh,280px)),360px);position:relative;width:calc(var(--ring)*var(--ring-k,1));aspect-ratio:1;flex:0 0 auto;font-size:calc(var(--ring)*var(--ring-k,1)*var(--num-k,1)*.23)}
+/* anel da espera e da drenagem · encolhe para caber: fitRingCard(). O número é 28 % do anel, ou o que couber no furo */
+.countdown-ring{--ring:clamp(126px,max(min(78vw,40vh),min(70vw,42vh,280px)),360px);position:relative;width:calc(var(--ring)*var(--ring-k,1));aspect-ratio:1;flex:0 0 auto;font-size:calc(var(--ring)*var(--ring-k,1)*var(--num-k,1)*.28)}
 .countdown-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg);will-change:transform}   /* camada só dele: o arco anda sem repintar o cartão */
 .ring-bg,.ring-fill{fill:none;stroke:var(--blue);stroke-width:12}
 .ring-bg{stroke-opacity:.35}
@@ -459,7 +467,7 @@ b,strong{font-weight:700}
 .step-serve .step-sub{margin:0}
 /* o corte (v36) · quem corta está com as mãos ocupadas e só olha: nos últimos segundos a contagem ocupa o furo do anel; no zero o cartão
    fica cheio e diz uma palavra; depois, o tempo que corre fica no lugar dela, na cor da escada. A palavra e o tempo têm o tamanho do número da balança e encolhem para caber: fitPalavra() */
-.ring-time.grande{font-size:2.2em}
+.ring-time.grande{font-size:1.8em}
 .serve-txt{align-self:stretch;justify-self:stretch;align-items:center;justify-content:center;font-size:calc(var(--accum-fs)*var(--pal-k,1));font-weight:800;line-height:var(--lh-num);letter-spacing:var(--ls-tit);white-space:nowrap}
 .serve-rel{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums}
 .step-serve.is-corte{background-color:var(--green)}
@@ -467,7 +475,13 @@ b,strong{font-weight:700}
 .step-sub.pergunta{font-weight:600;color:var(--text)}
 #s3-top[data-tstate=draining]~.s3-main .serve-rel{color:var(--cream)}
 #s3-top[data-tstate=over]~.s3-main .serve-rel{color:var(--yellow)}
-#s3-top[data-tstate=risk]~.s3-main .serve-rel{color:var(--red-text)}
+/* v37 · o limite e o risco tingem o cartão com a cor que enche o topo: a frase em cima do tempo, e o tempo continua o maior da tela */
+#s3-top[data-tstate=limite]~.s3-main .step-serve{background-color:var(--yellow-bg);border-color:var(--yellow)}
+#s3-top[data-tstate=limite]~.s3-main :is(.step-serve .step-type,.serve-rel){color:var(--yellow)}
+#s3-top[data-tstate=risk]~.s3-main .step-serve{background-color:var(--red-bg);border-color:var(--red)}
+#s3-top[data-tstate=risk]~.s3-main :is(.step-serve .step-type,.serve-rel){color:var(--red-text)}
+.step-serve .step-head .step-sub{order:0;margin-top:var(--s2);font-weight:600;color:var(--text)}   /* junto do título, também com a letra grande */
+#s3-top[data-tstate=risk]~.s3-main .is-fim .next-action{color:var(--text)}
 /* pausado · o selo mora no meio da borda de baixo do cartão, fora do que se lê. Em janela baixa ou com a letra do aparelho
    grande o cartão rola, e não há borda livre: aí ele toma o lugar da chamada («DESPEJE AGORA»), que na pausa não vale (em 13) */
 .paused-badge{position:absolute;left:50%;bottom:max(2px,calc(50% - var(--card)*4/7 - var(--s4) + 2px));z-index:var(--z-aviso);transform:translateX(-50%);display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s4);border-radius:var(--r-pill);background:var(--yellow);color:var(--on-yellow);font-size:var(--t-14);font-weight:700;line-height:20px}
@@ -487,7 +501,8 @@ b,strong{font-weight:700}
 .bb-pause{background:var(--surface-2);font-weight:700}
 .bb-reset{color:var(--text-dim)}
 .bb-done,.bb-done:active,#s-brew.paused .bb-pause{background:var(--green);border-color:var(--green);color:var(--on-green)}
-/* no fim (v36) · os dois tempos que se podem gravar, e «Reiniciar» só com o ícone. Onde falta largura, os dois tempos descem para a segunda linha */
+/* no fim (v36) · os dois tempos que se podem gravar, e «Reiniciar» só com o ícone. Onde falta largura (24 letras num celular em pé; 19 deitado, que tem menos margem
+   por letra), os dois tempos descem para a segunda linha */
 .brew-actions.is-fim{grid-template-columns:repeat(2,minmax(min-content,1fr)) var(--h-ctl)}
 #alvo-btn{font-weight:700}
 .is-fim .brew-btn{padding-block:0}
@@ -495,7 +510,7 @@ b,strong{font-weight:700}
 .is-fim .bb-reset .bb-ic{display:inline-flex}
 .is-fim .bb-reset .bb-ic+span,.bb-ic:empty{display:none}
 .bb-t{font-family:var(--mono);font-variant-numeric:tabular-nums}
-@container tela (max-width:24em){
+@container tela ((max-width:24em) and (max-width:479.98px)) or (max-width:19em){
 .bb-t{display:block}
 }
 /* contagem 3-2-1 e clarão */
@@ -528,7 +543,7 @@ b,strong{font-weight:700}
 .finish-title{font-size:var(--t-22);font-weight:700;line-height:var(--lh-ctl)}
 .finish-time{min-width:0;white-space:nowrap;font-family:var(--mono);font-size:calc(var(--t-56)*var(--pal-k,1));font-weight:700;line-height:var(--lh-tit);letter-spacing:var(--ls-tit);font-variant-numeric:tabular-nums;color:var(--green)}
 .finish-time[data-tstate=draining]{color:var(--cream)}
-.finish-time[data-tstate=over]{color:var(--yellow)}
+.finish-time:is([data-tstate=over],[data-tstate=limite]){color:var(--yellow)}
 .finish-time[data-tstate=risk]{color:var(--red)}
 .finish-time[data-tstate=auto]{color:var(--text)}   /* ninguém confirmou: ainda não é bom nem ruim */
 /* − e + dos dois lados do tempo: quem cortou antes ou depois acerta aqui (v36). O tempo cede para a linha caber: fitPalavra() */
@@ -537,7 +552,7 @@ b,strong{font-weight:700}
 .finish-sub{display:flex;flex-direction:column;align-items:center;font-size:var(--t-14);line-height:var(--lh-texto);color:var(--text-dim);overflow-wrap:anywhere}
 .fin-cmp{display:inline-block;padding:2px var(--s3);border-radius:var(--r-pill);background:var(--surface-2);color:var(--text-dim);font-family:var(--mono);font-size:var(--t-12);font-weight:700;line-height:20px}
 .fin-cmp[data-tstate=draining]{color:var(--cream)}
-.fin-cmp[data-tstate=over]{background:var(--yellow-bg);color:var(--yellow)}
+.fin-cmp:is([data-tstate=over],[data-tstate=limite]){background:var(--yellow-bg);color:var(--yellow)}
 .fin-cmp[data-tstate=risk]{background:var(--red-bg);color:var(--red-text)}
 .fin-cmp .ico{margin-right:var(--s1)}
 .fin-tempo{display:flex;align-items:center;justify-content:center;gap:var(--s3);margin-bottom:var(--s3)}
@@ -680,10 +695,11 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 /* ═══ 13 · TAMANHOS DE TELA ═══ */
 /* tela baixa: menos respiro, os mesmos lugares */
 @media (max-height:700px){
-.s3-top{padding-top:max(var(--s2),env(safe-area-inset-top));padding-bottom:6px}
+.s3-top{padding-bottom:6px}
 .clock-block{min-height:34px}
-.timer-clock{font-size:var(--t-28)}
-.timer-meta{line-height:17px}
+.timer-clock{font-size:var(--t-36);line-height:.92}   /* só algarismos, como o número da balança */
+.timer-meta{line-height:16px}
+.tm-dif{font-size:var(--t-16);line-height:18px}
 .progress-dots{margin-top:6px}
 .next-bar{padding-top:2px}
 .next-content{--r2:max(32px,2em)}
@@ -719,13 +735,17 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 }
 /* tablet e computador, lidos de mais longe: os dois tempos do preparo crescem */
 @media (min-width:700px) and (min-height:521px){
-.timer-clock,.next-countdown{font-size:var(--t-36)}
+.clock-block{min-height:44px}
+.timer-clock{font-size:var(--t-44)}
+.next-countdown{font-size:var(--t-36)}
 .next-content{--r2:max(36px,2.572em)}
 }
 @media (min-width:700px) and (min-height:701px){
 @container tela (min-height:42em){   /* com a letra grande falta altura: os 20 px de cada tempo são do número da balança */
-.timer-clock,.next-countdown{font-size:var(--t-56)}
+.timer-clock{font-size:var(--t-72)}
+.next-countdown{font-size:var(--t-56)}
 .timer-meta,.next-action{font-size:var(--t-18);line-height:24px}
+.tm-dif{font-size:var(--t-28);line-height:36px}
 .next-content{--r2:max(56px,4em)}
 .next-content.is-fim .next-action{font-size:var(--t-18)}
 }
@@ -771,7 +791,14 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 .s3-top{display:flex;align-items:center;gap:var(--s4);padding-top:max(var(--s1),env(safe-area-inset-top));padding-bottom:var(--s1)}
 .clock-block{flex:0 1 21em;min-height:28px;justify-content:flex-start}
 .timer-clock,.next-countdown{font-size:var(--t-28)}
-.timer-meta{font-size:var(--t-14);line-height:17px}
+.timer-meta{display:block;font-size:var(--t-14);line-height:20px;white-space:normal}
+.tm-sep{display:inline}
+.tm-dif{font-size:var(--t-16);line-height:20px}
+@media (max-width:339.98px){   /* o computador com zoom de 400 %: os dois não cabem numa linha, e a altura é do anel */
+.timer-meta{display:grid;line-height:17px;white-space:nowrap}
+.tm-sep{display:none}
+.tm-dif{line-height:17px}
+}
 .progress-dots{flex:1 1 0%;min-width:48px;margin-top:0}
 .next-bar{padding-top:0;padding-bottom:0}
 .next-content{--r1:0px;--r2:max(32px,2em);grid-template:minmax(var(--r2),auto)/auto minmax(0,1fr) auto auto}
@@ -1046,11 +1073,17 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 .accum-add,.accum-total{order:2;font-size:var(--t-14)}
 :is(.step-wait,.step-drain)::after{order:3}
 .serve-icon{margin-block:auto}
+/* v37 · o relógio não passa do menor tamanho do número da balança (36), e a contagem fica um degrau abaixo dele: como no celular baixo */
+.timer-clock{font-size:var(--t-36)}
+.next-countdown{font-size:var(--t-28)}
+.timer-meta{line-height:16px}
+.tm-dif{line-height:18px}
 .step-serve .step-foot{flex:none}   /* a xícara no meio do espaço que sobra entre o nome e a nota */
 }
 /* os dois tempos e o nome só cedem quando falta também largura */
 @container tela (orientation:portrait) and ((max-width:15em) or ((max-width:22em) and (max-height:28em))){
-.timer-clock{font-size:var(--t-22)}
+.timer-clock{font-size:var(--t-28)}
+.tm-dif{font-size:1em;line-height:16px}
 .next-countdown,.step-name{font-size:var(--t-18)}
 .next-content{--cont:1.286em}
 .next-action{font-size:var(--t-14)}
@@ -1099,6 +1132,16 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 }
 }
 }
+/* v37 · no risco, quando a altura não dá para tudo, o espaço é da frase: «Depois de 4:00» fica só para o leitor de tela (o alto da tela já diz a hora
+   e quanto passou). Medida em letras, é a letra do aparelho grande, e a frase também desce um degrau; os 420 px são a tela dividida, e os 340, o computador
+   com zoom de 400 % */
+@container tela ((orientation:landscape) and (max-height:13.5em)) or ((orientation:portrait) and (max-height:16.5em)) or ((orientation:portrait) and (max-height:420px)) or ((orientation:landscape) and (max-width:339.98px)){
+#s3-top[data-tstate=risk]~.s3-main .step-serve .step-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#s3-top[data-tstate=risk]~.s3-main .step-serve .step-name{margin-top:0}
+}
+@container tela (max-height:13.5em) or ((orientation:portrait) and (max-height:16.5em)){
+#s3-top[data-tstate=risk]~.s3-main .step-serve .step-head .step-sub{font-size:var(--t-12)}
+}
 
 /* ═══ 15 · CORES FORÇADAS ═══ alto contraste do Windows: o sistema troca as cores de fundo e apaga as sombras.
    O que só o fundo ou a sombra dizia ganha contorno, ou uma cor do sistema */
@@ -1146,7 +1189,7 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 <h2 class="finish-title" id="finish-title" tabindex="-1">Pronto!</h2>
 <div class="fin-linha">
 <button class="dose-btn" id="fin-menos" type="button" aria-label="Um segundo a menos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menos"/></svg></button>
-<div class="finish-time" id="finish-time" aria-live="polite">00:00</div>
+<div class="finish-time" id="finish-time" aria-live="polite">0:00</div>
 <button class="dose-btn" id="fin-mais" type="button" aria-label="Um segundo a mais"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mais"/></svg></button>
 </div>
 <div class="finish-sub" id="finish-sub"></div>
@@ -1349,7 +1392,7 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 </div>
 <div class="stat-box" id="time-box" data-tstate="ok">
 <div class="stat-label">Tempo total</div>
-<div><span class="stat-val" id="time-val">00:00</span></div>
+<div><span class="stat-val" id="time-val">0:00</span></div>
 </div>
 </div>
 </div>
@@ -1455,8 +1498,8 @@ aria-labelledby="tscale-label" onclick="toggleTimeScale()"><span class="ts-track
 <h2 class="sr-only">Preparo</h2>
 <div class="s3-top" id="s3-top">
 <div class="clock-block">
-<div class="timer-clock" id="brew-clock" role="timer" aria-label="Tempo decorrido">00:00</div>
-<div class="timer-meta" id="brew-meta">—</div>
+<div class="timer-clock" id="brew-clock" role="timer" aria-label="Tempo decorrido">0:00</div>
+<div class="timer-meta" id="brew-meta"><span class="tm-alvo" id="bm-alvo">—</span><span class="tm-sep"> · </span><span class="tm-dif" id="bm-dif"></span></div>
 </div>
 <div class="progress-dots" id="prog-dots" role="progressbar" aria-label="Progresso das etapas"></div>
 </div>
@@ -1530,9 +1573,9 @@ const RECIPES=[
 {id:'jaafar2026',year:2026,place:1,flag:'🇲🇾',champion:'Nas Jaafar',country:'Malásia',
 dripper:'UFO V3 + Hario Switch',ratio:200/15,
 designDose:15,steps:[
-{atSec:0,type:'pour',label:'1ª Fase · Percolação',frac:100/200,temp:92,note:'Switch aberta · espiral até {ate} g'},
+{atSec:0,type:'pour',label:'1ª Fase · Percolação',frac:100/200,temp:92,note:'Switch aberta · espiral até {ate} ml'},
 {atSec:58,type:'wait',label:'Fechar a Switch',dur:2},
-{atSec:60,type:'pour',label:'2ª Fase · Imersão',frac:100/200,temp:92,note:'Switch fechada · espiral até {ate} g'},
+{atSec:60,type:'pour',label:'2ª Fase · Imersão',frac:100/200,temp:92,note:'Switch fechada · espiral até {ate} ml'},
 {atSec:75,type:'wait',label:'Imersão com a Switch fechada',dur:45},
 {atSec:120,type:'drain',label:'Abrir a Switch e drenar',dur:10},
 {atSec:130,type:'serve',label:'Servir'}]},
@@ -1889,7 +1932,7 @@ flag:'🧊',champion:'Café gelado japonês',country:'Japão',
 year:2026,isExtra:true,defaultDose:15,title:'Flash Brew',byline:'Técnica tradicional japonesa',
 dripper:'V60 + gelo na jarra',dripperShort:'V60 + gelo',ratio:250/15,iceFrac:0.4,
 tagline:'Extração quente caindo direto no gelo — aroma de coado, servido gelado.',
-desc:'O gelo entra no orçamento de água, não além dele: 40% do rendimento é gelo pesado na jarra antes de começar, e os 60% restantes são a água quente dos despejos. A extração roda concentrada (~1:10) e a diluição acontece no instante em que o café toca o gelo, travando os aromáticos que o resfriamento lento perde. O gelo nunca vai no cone — fica embaixo, depois da extração. Moa um pouco mais fino que o normal.',
+desc:'O gelo entra no orçamento de água, não além dele: 40% do total é gelo pesado na jarra antes de começar, e os 60% restantes são a água quente dos despejos. A extração roda concentrada (~1:10) e a diluição acontece no instante em que o café toca o gelo, travando os aromáticos que o resfriamento lento perde. O gelo nunca vai no cone — fica embaixo, depois da extração. Moa um pouco mais fino que o normal.',
 designDose:15,steps:[
 {atSec:0,type:'pour',label:'Bloom',frac:30/250,temp:94,note:'gelo já na jarra · swirl para saturar'},
 {atSec:40,type:'pour',label:'Despejo principal',frac:120/250,temp:94,note:'espiral contínua · completa a água quente'},
@@ -1924,9 +1967,9 @@ champion:'Scott Rao',country:'protocolo de cupping',year:2026,isExtra:true,cup:t
 title:'Prova de Torra',byline:'Protocolo de cupping · Scott Rao',
 dripper:'Xícaras de cupping',dripperShort:'Cupping',ratio:17,
 tagline:'Protocolo fixo para comparar torras: mesma dose, mesma água e os mesmos tempos.',
-desc:'Protocolo de cupping de Scott Rao (The Coffee Roaster’s Best Practices, 2020): 10 g para 170 g de água por xícara (1:17), água a ~97 °C e moagem médio-fina (EK43 em 11:00–11:30). Quebre a crosta aos 4:00, prove entre 11:00 e 13:00 e de novo em 30–60 min, já frio. Para comparar torras, não mude dose, proporção nem moagem, e prove às cegas: assim a diferença na xícara é da torra. Alternativa: o protocolo da SCA usa 8,25 g para 150 ml, água a 93 °C e prova a partir de 71 °C (8–10 min).',
+desc:'Protocolo de cupping de Scott Rao (The Coffee Roaster’s Best Practices, 2020): 10 g para 170 ml de água por xícara (1:17), água a ~97 °C e moagem médio-fina (EK43 em 11:00–11:30). Quebre a crosta aos 4:00, prove entre 11:00 e 13:00 e de novo em 30–60 min, já frio. Para comparar torras, não mude dose, proporção nem moagem, e prove às cegas: assim a diferença na xícara é da torra. Alternativa: o protocolo da SCA usa 8,25 g para 150 ml, água a 93 °C e prova a partir de 71 °C (8–10 min).',
 designDose:10,steps:[
-{atSec:0,type:'pour',label:'Água em todas as xícaras',frac:1,temp:97,note:'{ate} g em cada xícara, na ordem · o tempo conta da primeira'},
+{atSec:0,type:'pour',label:'Água em todas as xícaras',frac:1,temp:97,note:'{ate} ml por xícara, na ordem · o tempo conta da primeira'},
 {atSec:30,type:'wait',label:'Crosta: cheire sem mexer',dur:210},
 {atSec:240,type:'wait',act:true,icon:'🥄',cue:'🥄 QUEBRE A CROSTA',label:'Quebre a crosta e retire a espuma',note:'3 mexidas por xícara, com o nariz junto · depois, duas colheres tiram a espuma, na mesma ordem',dur:60},
 {atSec:300,type:'wait',label:'Esfriando até a prova',dur:360},
@@ -1946,7 +1989,7 @@ designDose:10,steps:[
 year:2025,isExtra:true,imm:true,defaultDose:18,title:'AeroPress Campeã 2025',byline:'Némo Pop · Mundial de AeroPress',
 dripper:'AeroPress + água na jarra',dripperShort:'AeroPress',ratio:170/18,iceFrac:70/170,jarTemp:50,
 tagline:'Concentrado sobre água morna na jarra: a receita do mundial de AeroPress de 2025.',
-desc:'A receita campeã do Campeonato Mundial de AeroPress de 2025 (Némo Pop, Austrália; final de 6/12/2025, em Seul). Antes de começar, pese a água morna na jarra: 70 g a 50 °C para 18 g de café, 41% do rendimento. A AeroPress vai em pé sobre a jarra, com a tampa Flow Control e dois filtros de papel; sem a Flow Control, ela pinga na jarra durante a infusão. Os 100 g a 84 °C molham todo o pó; aos 0:25, mexa em cruz (norte–sul duas vezes, depois oeste–leste duas vezes); aos 0:50, pressione devagar por uns 20 s, e o concentrado cai sobre a água da jarra. Na receita: Comandante Trailmaster X25 (mós Tigershark) em 31 cliques, sem os finos (peneira de 200 µm), e água de 125 ppm.',
+desc:'A receita campeã do Campeonato Mundial de AeroPress de 2025 (Némo Pop, Austrália; final de 6/12/2025, em Seul). Antes de começar, pese a água morna na jarra: 70 ml a 50 °C para 18 g de café, 41% do total. A AeroPress vai em pé sobre a jarra, com a tampa Flow Control e dois filtros de papel; sem a Flow Control, ela pinga na jarra durante a infusão. Os 100 ml a 84 °C molham todo o pó; aos 0:25, mexa em cruz (norte–sul duas vezes, depois oeste–leste duas vezes); aos 0:50, pressione devagar por uns 20 s, e o concentrado cai sobre a água da jarra. Na receita: Comandante Trailmaster X25 (mós Tigershark) em 31 cliques, sem os finos (peneira de 200 µm), e água de 125 ppm.',
 designDose:18,steps:[
 {atSec:0,type:'pour',label:'Água no café',frac:100/170,temp:84,note:'a água da jarra já está embaixo · molhe todo o pó'},
 {atSec:10,type:'wait',label:'Infusão',dur:15},
@@ -1968,7 +2011,7 @@ designDose:18,steps:[
 year:2026,isExtra:true,imm:true,defaultDose:19,title:'AeroPress Campeã 2026',byline:'Derlin Roa · Mundial de AeroPress',
 dripper:'AeroPress + água no fim',dripperShort:'AeroPress',ratio:180/19,iceFrac:60/180,jarTemp:70,jarAfter:true,
 tagline:'Dois despejos e a água a 70 °C no fim: a receita do mundial de AeroPress de 2026.',
-desc:'A receita campeã do Campeonato Mundial de AeroPress de 2026 (Derlin Roa, Colômbia; final de 6/12/2026, na Cidade do México). Antes de começar, separe a água do fim: 60 g a 70 °C para 19 g de café, um terço do total. A AeroPress vai em pé, com a tampa Flow Control, um filtro de papel e o Hario Drip Assist por cima, para espalhar a água. Dois despejos de 60 g a 90 °C, aos 0:00 e aos 0:30, do centro para fora, em 15 s cada; aos 1:30, gire a AeroPress de leve; aos 1:45, encaixe o êmbolo e pressione de leve, por uns 10 s. Depois, junte a água separada direto no café. Na receita: Comandante C40 em 35 cliques, sem a palha, filtro Sibarist FAST e água de 56 ppm.',
+desc:'A receita campeã do Campeonato Mundial de AeroPress de 2026 (Derlin Roa, Colômbia; final de 6/12/2026, na Cidade do México). Antes de começar, separe a água do fim: 60 ml a 70 °C para 19 g de café, um terço do total. A AeroPress vai em pé, com a tampa Flow Control, um filtro de papel e o Hario Drip Assist por cima, para espalhar a água. Dois despejos de 60 ml a 90 °C, aos 0:00 e aos 0:30, do centro para fora, em 15 s cada; aos 1:30, gire a AeroPress de leve; aos 1:45, encaixe o êmbolo e pressione de leve, por uns 10 s. Depois, junte a água separada direto no café. Na receita: Comandante C40 em 35 cliques, sem a palha, filtro Sibarist FAST e água de 56 ppm.',
 designDose:19,steps:[
 {atSec:0,type:'pour',label:'Primeiro despejo',frac:60/180,temp:90,note:'sobre o Drip Assist, do centro para fora · 15 s'},
 {atSec:15,type:'wait',label:'Infusão',dur:15},
@@ -2038,7 +2081,11 @@ const pourTotalDisp=()=>accumDisp.length?accumDisp[accumDisp.length-1]:rnd(total
 const pourTotal=()=>accumCache.length?accumCache[accumCache.length-1]:totalW();
 /* v33 · a água do fim (a AeroPress campeã de 2026, `jarAfter`): separada antes, entra depois de prensar, no
    passo `jarAdd`. A quantidade acompanha a dose e a proporção, como a da jarra, e é a mesma do ajuste. */
-const jarAddNote=()=>`${rnd(totalW()*R.iceFrac)} g a ${R.jarTemp} °C · direto no café`;
+/* v37 · o que fica na jarra (gelo ou água) é o total menos a água do café, os dois como a tela mostra: arredondado à parte, a soma dava
+   1 a mais ou a menos que o total (163 + 109 para 273). Uma conta só para o ajuste, o preparo, a cópia, o histórico e a planilha.
+   Água sempre em ml (na balança, 1 ml = 1 g), café e gelo em g */
+const jarraDe=(total,agua)=>rnd(total)-rnd(agua),jarraDisp=()=>jarraDe(totalW(),pourTotalDisp());
+const jarAddNote=()=>`${jarraDisp()} ml a ${R.jarTemp} °C · direto no café`;
 /* ε de 1e-6, não 0,15: com a tolerância antiga a Wölfl (270/17 = 15,88) exibia
    "1:16" e usava 15,88 — 2 ml de diferença a 17 g, 9 ml a 80 g, e Wölfl e Medina
    (16,13) mostravam o MESMO rótulo com águas diferentes. Uma casa decimal limita
@@ -2048,10 +2095,9 @@ function ratioLabel(r){
 const round=Math.round(r);
 return Math.abs(r-round)<RATIO_EPS?`1:${round}`:`1:${r.toFixed(1).replace('.',',')}`;
 }
-const fmtMs=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return`${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
-const fmtS=s=>{s=Math.max(0,s);return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`};
-/* floor em todos os formatadores: com round, fmtS(59,6)="00:59" e
-   fmtShort(59,6)="1:00" — o mesmo valor exibido com 1 minuto de diferença */
+/* v37 · um formato só (3:42) e uma função só, do relógio à planilha: o relógio escrevia «03:42» ao lado de «alvo 3:30». Sempre para
+   baixo (com round, 59,6 s seria 1:00 num lugar e 0:59 no outro) e nunca abaixo de zero (a hora do aparelho pode ser acertada para
+   trás no meio do preparo) */
 const fmtShort=s=>{s=Math.max(0,Math.floor(s));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 /* R2: pré-computa o volume acumulado em cada índice ao carregar a receita (O(n) uma vez, não por render) */
 function buildAccumCache(){
@@ -2170,7 +2216,7 @@ s.recipes[key]={dose:dose,ratio:R.ratio,...(R.steep?{steep:R.steepSec}:{}),...(g
 if(s.log&&!Array.isArray(s.log)){saveStore(s);return;}   // v34 · loja estragada: o que não é lista fica como está; antes, dava erro e a tela final não abria
 s.log=s.log||[];
 /* `water` é a água que PASSOU no café (no Flash Brew o rendimento inclui 40% de
-   gelo que nunca toca a cama); `yield` guarda o rendimento quando difere.
+   gelo que nunca toca a cama); `yield` guarda o total, com o gelo.
    `ratio` é sempre número — antes era string aqui e number em s.recipes. */
 noteLogTs=autoFinished?Math.round(t0+finalMs):Date.now();     // v21: o preparo que a tela final mostra · v36: encerrado sozinho, a hora é a do alvo
 s.log.push({key,champion:R.champion,year:R.year,dose:dose,water:pourTotalDisp(),
@@ -2211,7 +2257,7 @@ const tip=coachingTip(a,sg);
 const s=loadStore();
 s.recipes=s.recipes||{};
 s.recipes[key]={...(s.recipes[key]||{}),dose:dose,ratio:R.ratio,acid:a,strength:sg,tip:tip,ts:Date.now()};
-if(s.log&&s.log.length){const L=s.log[s.log.length-1];if(L.key===key){L.acid=a;L.strength=sg;}}
+if(Array.isArray(s.log)&&s.log.length){const L=s.log[s.log.length-1];if(L&&L.key===key&&L.ts===noteLogTs){L.acid=a;L.strength=sg;}}   // v37: só o preparo desta tela, como a moagem e o tempo
 saveStore(s);
 saveFinishNote();     // v21: avaliar confirma a moagem e o café que estão na tela
 document.querySelectorAll('#finish-rate .rate-cell').forEach(c=>{c.classList.remove('sel');c.setAttribute('aria-pressed','false');});
@@ -2417,8 +2463,8 @@ if(document.visibilityState==='visible'&&wlActive) wakeLockOn();
 });
 function flash(kind){const el=document.getElementById('flash');
 el.classList.toggle('flash-risk',kind==='risk');
-el.classList.add('show');
-setTimeout(()=>{el.classList.remove('show');},kind==='risk'?260:100);}
+el.classList.add('show');clearTimeout(flash.t);   // v37: o relógio do clarão anterior não apaga este
+flash.t=setTimeout(()=>{el.classList.remove('show');},kind==='risk'?260:100);}
 
 /* ═══ NAVIGATION ═══ */
 /* v34 · o foco acompanha a tela: antes ele ficava num botão da tela escondida, e quem usa teclado ou
@@ -2786,6 +2832,7 @@ aria-pressed="${g===dose}" aria-label="Usar ${fmtDose(g)}${g===base?', dose de p
 if(dose!==dosePresetShown){dosePresetShown=dose;revealDose();}
 }
 function setDose(g){
+if(!isFinite(g))return;   // v37
 dose=Math.max(1,Math.min(80,g));lastDose=dose;
 recompute();vib(15);
 }
@@ -2831,8 +2878,8 @@ const MIN_POUR_GAP=6;   // s · um humano não despeja e reposiciona a chaleira 
 const rawTimeFactor=()=>(R&&R.designDose&&timeScaleOn&&!isImmersion())?Math.pow(doseFactor(),TIME_EXP):1;   // v25
 const timeFactor=()=>Math.min(SCALE_MAX,Math.max(SCALE_MIN,rawTimeFactor()));
 const scaleIsClamped=()=>Math.abs(rawTimeFactor()-timeFactor())>1e-9;
-/* só vale falar em escala quando a dose realmente saiu do projeto */
-const scaleIsActive=()=>!!(R&&R.designDose&&!isImmersion()&&Math.abs(doseFactor()-1)>0.02);   // v25
+/* v37: em qualquer dose diferente da de projeto. Com a folga de 2 % de antes, 61 g numa receita de 60 g mudava os tempos sem a tela dizer */
+const scaleIsActive=()=>!!(R&&R.designDose&&!isImmersion()&&dose!==R.designDose);   // v25
 const fmtDose=g=>String(g).replace('.',',')+' g';
 /* v36 · o peso escrito na nota de uma receita do app acompanha a dose, como o alvo da balança: {ate} é o que ela marca no
    fim daquele despejo; {g:.125} e {resto:.125}, essa parte da dose e o que sobra dela. Nota de quem criou a receita não
@@ -2876,22 +2923,25 @@ row.hidden=false;
 document.getElementById('tscale-sw').setAttribute('aria-checked',String(timeScaleOn));
 const orig=R.baseSteps[R.baseSteps.length-1].atSec;
 const now=R.steps[R.steps.length-1].atSec;
-/* receita de um despejo só e sem drenagem: não há etapa depois do bloom para
-   deslocar — dizer "tudo desloca: 2:30 → 2:30" se contradizia */
+/* receita de um despejo só e sem drenagem (nada depois do bloom para deslocar), ou diferença
+   de dose pequena demais: dizer "tudo desloca: 2:30 → 2:30" se contradizia */
 document.getElementById('tscale-detail').innerHTML=liga(timeScaleOn&&orig===now
-?`Receita desenhada para ${fmtDose(R.designDose)}. Não há etapa depois do bloom para deslocar: os tempos ficam em <b>${fmtShort(orig)}</b>.`
+?`Receita desenhada para ${fmtDose(R.designDose)}. Em ${fmtDose(dose)}, os tempos não mudam: <b>${fmtShort(orig)}</b>.`
 :timeScaleOn
 ?`Receita desenhada para ${fmtDose(R.designDose)}. Depois do bloom, tudo desloca: <b>${fmtShort(orig)} → ${fmtShort(now)}</b>. Assume o mesmo dripper.${scaleIsClamped()?' <b>Dose fora da faixa validada do modelo</b> — o fator foi limitado.':''}`
 :`Receita desenhada para ${fmtDose(R.designDose)}. Usando os tempos originais (<b>${fmtShort(orig)}</b>) em ${fmtDose(dose)}.`);
 }
 
 /* Aviso de carga — o teto de 3:30 é META, não trava: o app não pode encurtar
-   uma percolação. Então em vez de truncar o número, ele diz o que fazer. */
+   uma percolação. Então em vez de truncar o número, ele diz o que fazer.
+   v37 · a causa é a que levou o plano até ali: a dose maior, que estica os tempos, ou a própria receita, que
+   pede mais tempo (só a de quem a criou: nenhum coado do app passa de 3:30 na dose dele). */
+const CARGA_MAX=1.35;   // água no cone, em vezes a do projeto, a partir da qual vale um dripper maior (prática, não medida)
 function renderBrewWarn(){
 const el=document.getElementById('brew-warn');if(!el)return;
 /* os dois avisos (tempo acima do teto, volume acima do dripper) são de percolação */
 if(isImmersion()){el.hidden=true;return;}   // v25
-const total=R.steps[R.steps.length-1].atSec;
+const total=fimExtracao(R.steps);
 /* Mede a água que PASSA no cone, não o rendimento: no Flash Brew 40% do
    rendimento é gelo na jarra e nunca toca a cama. E compara com o volume de
    projeto da própria receita, em vez de presumir que todo mundo usa V60-02 —
@@ -2905,12 +2955,16 @@ const m=[];
    enquanto o texto falava em 3:30 (210 s) — 15 s de faixa cega. */
 /* ação primeiro, motivo depois: sob pressão ninguém lê um parágrafo */
 const item=(acao,motivo)=>`<span class="bw-item"><b class="bw-act">${liga(acao)}</b><span class="bw-why">${liga(motivo)}</span></span>`;
-const lvRisk=total>=RISK_SEC;
-if(lvRisk)m.push(item('Moa 2–3 clicks mais grosso',
-`${fmtShort(total)} projetado passa de 4:00: sinal de moagem fina demais, que extrai demais e de forma desigual.`));
-else if(total>CEIL_SEC)m.push(item('Considere moer 1–2 clicks mais grosso',
-`${fmtShort(total)} projetado passa do teto de 3:30 que nenhuma receita do app ultrapassa no seu ponto de projeto.`));
-if(designWater&&water>designWater*1.35)m.push(item('Suba de dripper — V60-03, Chemex ou equivalente',
+const nivel=planLevel(total),lvRisk=nivel==='risk',porDose=total>fimExtracao(R.baseSteps);
+if(lvRisk)m.push(porDose?item('Moa 2–3 clicks mais grosso',
+`Com ${fmtDose(dose)}, a extração vai a ${fmtShort(total)}. Depois de 4:00, o risco de amargor aumenta.`)
+:item('Receita de mais de 4:00',
+`A extração vai a ${fmtShort(total)}, e depois de 4:00 o risco de amargor aumenta: pede moagem mais grossa.${cortaFiltro()?' No preparo, o aviso só vem depois do alvo.':''}`));
+else if(nivel==='over')m.push(porDose?item('Considere moer 1–2 clicks mais grosso',
+`Com ${fmtDose(dose)}, a extração vai a ${fmtShort(total)}. Na dose de projeto, nenhum coado do app passa de 3:30.`)
+:item('Receita longa para um coado',
+`A extração vai a ${fmtShort(total)}. Os coados do app vão até 3:30, e o limite ideal é 4:00.`));
+if(designWater&&water>designWater*CARGA_MAX)m.push(item('Use um dripper maior, ou divida em dois preparos',
 `${rnd(water)} ml no cone, ${Math.round((water/designWater-1)*100)}% acima dos ${rnd(designWater)} ml de projeto do ${esc(R.dripperShort||R.dripper)}. A geometria da cama é o que governa o escoamento.`));
 if(!m.length){el.hidden=true;avisoHTML='';return;}
 const h=m.join(''),w=document.getElementById('brew-warn-text');if(avisoHTML!==h){avisoHTML=h;w.innerHTML=h;}   // o mesmo aviso não é lido de novo
@@ -2941,27 +2995,26 @@ function focaValor(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:
 function renderSetup(){
 const tw=totalW();
 const hasIce=!!R.iceFrac;
-const iceMl=hasIce?tw*R.iceFrac:0;
-const hot=pourTotal();
+const jarra=hasIce?jarraDisp():0;   // v37
 escreve('dose-val',String(dose).replace('.',','));
-/* Com gelo, o número grande é a água QUENTE (o que se despeja); o rendimento
-   final vai na sublinha. Sem gelo, os dois são a mesma coisa. */
+/* Com gelo, o número grande é a água QUENTE (o que se despeja); o total, com o gelo, vai na
+   sublinha. Sem gelo, os dois são a mesma coisa. v37: não é «rendimento», porque o pó retém uns 2 ml por grama. */
 document.getElementById('water-label').textContent=hasIce?(R.jarTemp?'Água no café':'Água quente'):'Água total';   // v31: a água da jarra também é quente
 escreve('water-val',pourTotalDisp());   // mesma fonte da tabela nos dois ramos
 const wsub=document.getElementById('water-sub');
 if(wsub){
-if(hasIce){wsub.textContent=`rendimento ${rnd(tw)}\u00a0ml`;wsub.hidden=false;}
+if(hasIce){wsub.textContent=`${R.jarAfter?'com a do fim':R.jarTemp?'com a da jarra':'com o gelo'}, ${rnd(tw)}\u00a0ml`;wsub.hidden=false;}
 else wsub.hidden=true;
 }
 const iceRow=document.getElementById('ice-row');
 if(iceRow){
-if(hasIce){document.getElementById('ice-val').textContent=rnd(iceMl);iceRow.hidden=false;
+if(hasIce){document.getElementById('ice-val').textContent=jarra;iceRow.hidden=false;
 /* v31 · a linha da jarra: gelo (o texto de sempre) ou água, com a temperatura. Refeita a cada ajuste,
    porque a mesma linha serve às duas receitas */
 const jw=!!R.jarTemp,ja=!!R.jarAfter,im=iceRow.querySelector('.ice-main');   // v33: ja = a água entra no fim
 iceRow.querySelector('.ice-ic').innerHTML=ico(jw?'gota':'gelo');
 im.firstChild.nodeValue=ja?'Separe ':jw?'Água na jarra ':'Gelo na jarra ';
-im.lastChild.nodeValue=jw?`\u00a0g ${ja?'de água ':''}a ${R.jarTemp}\u00a0°C${ja?' para o fim':''}`:'\u00a0g';
+im.lastChild.nodeValue=jw?`\u00a0ml ${ja?'de água ':''}a ${R.jarTemp}\u00a0°C${ja?' para o fim':''}`:'\u00a0g';
 iceRow.querySelector('.ice-note').textContent=ja?'entra depois de prensar\u00a0· direto no café':`pese antes de começar\u00a0· o café cai sobre ${jw?'ela':'ele'}`;}
 else iceRow.hidden=true;
 }
@@ -2972,7 +3025,7 @@ document.getElementById('time-val').textContent=fmtShort(last.atSec);
    não o referencial: aqui compara-se o plano com o teto do corpus. */
 const tbox=document.getElementById('time-box');
 /* os tetos de 3:30/4:00 são de coado: numa imersão longa o plano é sempre neutro */
-if(tbox)tbox.setAttribute('data-tstate',isImmersion()?'ok':planLevel(last.atSec));   // v25
+if(tbox)tbox.setAttribute('data-tstate',isImmersion()?'ok':planLevel(fimExtracao(R.steps)));   // v25
 const pours=R.steps.filter(s=>s.type==='pour');
 document.getElementById('pours-count').textContent=`${pours.length}\u00a0despejo${pours.length>1?'s':''}\u00a0· ${ratioLabel(R.ratio)}`;
 
@@ -3003,7 +3056,7 @@ const prepRow=hasIce&&!R.jarAfter?`<div class="pour-row prep-row">
 <div class="pour-time">${ico(R.jarTemp?'gota':'gelo')}</div>
 <div class="pour-name">${R.jarTemp?'Água':'Gelo'} na jarra<span class="pour-note">antes de iniciar\u00a0· o café cai sobre ${R.jarTemp?'ela':'ele'}</span></div>
 ${R.jarTemp?`<div class="pour-temp">${R.jarTemp}<span class="u">°C</span></div>`:`<div class="pour-temp is-none">—</div>`}
-<div class="pour-amt">${rnd(iceMl)}<span class="u">g</span></div>
+<div class="pour-amt">${jarra}<span class="u">${R.jarTemp?'ml':'g'}</span></div>
 </div>`:'';   // v31: a jarra com água
 document.getElementById('pours-table').innerHTML=prepRow+R.steps.map((s,i)=>{
 if(s.type==='serve')return'';
@@ -3012,7 +3065,7 @@ if(s.jarAdd)return `<div class="pour-row prep-row">
 <div class="pour-time">${fmtShort(s.atSec)}</div>
 <div class="pour-name">${iconize(s.icon)} ${s.label}<span class="pour-note">depois de prensar\u00a0· direto no café</span></div>
 <div class="pour-temp">${R.jarTemp}<span class="u">°C</span></div>
-<div class="pour-amt">${rnd(iceMl)}<span class="u">g</span></div>
+<div class="pour-amt">${jarra}<span class="u">ml</span></div>
 </div>`;
 if(s.type==='pour'){
 return `<div class="pour-row">
@@ -3107,7 +3160,7 @@ function montaPrimeiroPasso(){
 fimFase='';
 /* zera o relógio já no início: antes, o tempo final do preparo anterior (ex.: 07:45)
    aparecia por até 80 ms, até o primeiro tick, bem no "DESPEJE!" */
-document.getElementById('brew-clock').textContent=fmtMs(0);
+escreve('brew-clock',fmtShort(0));
 applyTimeState(0,false);
 setPaused(false);
 buildDots();
@@ -3144,8 +3197,8 @@ alvo.hidden=!dois;
 if(dois){
 const t=fmtShort(targetSec());
 escreve('alvo-t',t);alvo.setAttribute('aria-label',`No alvo, ${t}: gravar este tempo e concluir`);
-ic.innerHTML='';tx.innerHTML=`Agora <span class="bb-t" id="agora-t" aria-hidden="true">${fmtShort((Date.now()-t0)/1000)}</span>`;
-nomeAgora(fmtShort((Date.now()-t0)/1000));
+ic.innerHTML='';tx.innerHTML=`Agora <span class="bb-t" id="agora-t" aria-hidden="true">${fmtShort(lastTickEl)}</span>`;
+nomeAgora(fmtShort(lastTickEl));
 btn.setAttribute('onclick','finishBrew()');btn.disabled=false;
 }else if(overtime){
 ic.innerHTML=ico('check');tx.textContent='Concluir';
@@ -3164,11 +3217,11 @@ btn.setAttribute('onclick','togglePause()');btn.disabled=false;
 function finishBrew(auto,sec){
 if(finalMs!=null)return;
 autoFinished=!!auto;
-finalMs=sec!=null?sec*1000:Date.now()-t0;
+finalMs=sec!=null?sec*1000:Math.max(0,Date.now()-t0);
 clearInterval(ticker);ticker=null;
 overtime=false;paused=false;
 guarda(PREPARO_KEY,null);
-document.getElementById('brew-clock').textContent=fmtMs(finalMs);
+escreve('brew-clock',fmtShort(finalMs/1000));
 frozenState=timeState(finalMs/1000);
 applyTimeState(finalMs/1000,true);
 renderBrewButtons();
@@ -3176,7 +3229,11 @@ showFinish();
 }
 function pauseBrew(){
 if(paused||!ticker)return;
-pausedElapsed=(Date.now()-t0)/1000;
+/* v37: a tela conta até este instante e para nele. O tique é de 80 em 80 ms, e na virada do segundo a tela pausava um
+   segundo atrás do tempo guardado. Se este tique já chegou ao corte, não há o que pausar */
+brewTick();
+if(!ticker||overtime)return;
+pausedElapsed=lastTickEl;
 clearInterval(ticker);ticker=null;
 paused=true;setPaused(true);
 guardaPreparo();
@@ -3197,53 +3254,67 @@ function togglePause(){paused?resumeBrew():pauseBrew();}
 /* ═══════════════════════════════════════════
    ESCADA DE ESTADOS DE TEMPO
 
-   Duas constantes, uma escada, usada IGUAL pela projeção do setup e pelo relógio
-   ao vivo — antes o aviso do setup disparava em 225 s enquanto o texto dele
-   afirmava 3:30 (210 s), deixando uma faixa cega de 15 s.
+   Uma função pura decide o estado, com três entradas: o segundo que está na tela, o alvo e se o limite não vale. O
+   relógio, o cartão do fim, a tela final e o histórico perguntam a ela, e a cor e a frase saem da resposta.
 
-   CEIL_SEC (3:30) é o teto observado no corpus, cada receita no seu ponto de
-   projeto. RISK_SEC (4:00) é o limiar do aviso de moagem fina demais (v27: o tempo em si não amarga).
+     ok        até o alvo             dentro do alvo
+     draining  depois do alvo         ainda dentro da folga de escoamento (GRACE_SEC)
+     over      depois da folga        passou do alvo
+     limite    no segundo 4:00        o limite ideal
+     risk      depois de 4:00         passou do ponto ideal: o risco de amargor aumenta
 
-   A escada é APRESENTAÇÃO: nenhum destes valores altera o cronograma calculado.
+   Vence o de baixo. 4:00 é aviso de risco, não regra da receita: enquanto o plano corre e enquanto o cartão diz
+   «CORTE!» (CORTE_SEC depois do alvo), vale o plano, e o limite e o risco só entram depois. Assim, uma receita
+   longa de propósito não recebe alarme no meio, e o verde de «CORTE!» nunca disputa a tela com o vermelho.
+   Não têm os dois últimos a imersão e a receita em que o plano já tirou o filtro (`filtroFora`): ali o tempo que
+   passa não é de extração, e o aviso seria falso.
 
-   Prioridade determinística (a primeira que casar vence):
-     risk  · decorrido >= RISK_SEC                     — vence tudo, inclusive
-                                                         receitas cujo alvo é > 4:00
-     over  · decorrido >  alvo da receita
-     ok    · caso contrário
+   CEIL_SEC (3:30) é o teto observado no corpus, cada receita no seu ponto de projeto. O tempo longo não amarga
+   sozinho: quase sempre é moagem fina ou cama entupida (v27). Por isso o ajuste, onde ainda dá para mudar,
+   fala da moagem, e o preparo fala do risco (v37).
+
+   A escada é APRESENTAÇÃO: nenhum destes valores altera o cronograma nem o tempo gravado.
    ═══════════════════════════════════════════ */
 const CEIL_SEC=210;    // 3:30 · teto do corpus no ponto de projeto
 const OVERTIME_CAP=120; // s · prorrogação máxima antes de encerrar sozinho
-const RISK_SEC=240;    // 4:00 · sinal de moagem fina demais, que extrai demais e de forma desigual (v27)
-/* Régua do PLANO: compara um cronograma com o teto do corpus. Uma só função
+const RISK_SEC=240;    // 4:00 · limite ideal de um coado; depois dele, o risco de amargor aumenta
+/* Régua do PLANO: compara o fim da extração (`fimExtracao`) com o teto do corpus. Uma só função
    para o setup (#time-box) e o construtor (#bs-time-cell). */
-function planLevel(sec){return sec>=RISK_SEC?'risk':sec>CEIL_SEC?'over':'ok';}
+function planLevel(sec){return sec>RISK_SEC?'risk':sec>CEIL_SEC?'over':'ok';}   // v37: 4:00 ainda é o limite, não passou dele
 let riskAnnounced=false, frozenState=null, lastTickEl=0, gapShown=false;
 
 const targetSec=()=>R&&R.steps?R.steps[R.steps.length-1].atSec:0;
 /* v25: imersão = a AeroPress longa (`steep`) ou a prova de torra (`cup`). As duas ficam sem o alerta de
    4:00, sem a escala de tempo pela dose e sem os avisos de percolação. */
 function isImmersion(){return !!(R&&(R.steep||R.cup||R.imm));}   // v26: + a imersão do usuário (`imm`)
-/* Escoar um pouco além do plano é normal — a própria Hoffmann diz "3:30, até
-   4:00 é normal". Sem esta faixa, como quem encerra é o barista (sempre depois
+/* o plano tira o filtro antes do fim: a drenagem acaba e o último passo é uma pausa (no Flash Brew, girar a jarra com o gelo). Dali em
+   diante a água não passa mais pelo café. Quem diz são os passos: vale também para a cópia e para a receita da pessoa */
+const filtroFora=s=>{const n=s.length;return n>2&&s[n-2].type==='wait'&&s[n-3].type==='drain';};
+/* v37 · o instante do plano em que a extração acaba. É dele que falam 3:30 e 4:00, e não do último passo */
+const fimExtracao=s=>s[s.length-(filtroFora(s)?2:1)].atSec;
+/* onde se tira o filtro no fim: só aí o tempo que passa do alvo ainda pode ser de extração */
+const cortaFiltro=()=>!!R&&!isImmersion()&&!filtroFora(R.steps);
+/* Escoar um pouco além do plano é normal: na Ultimate V60, 3:30 no plano e até
+   4:00 na prática. Sem esta faixa, como quem encerra é o barista (sempre depois
    do passo servir), TODA extração terminava em amarelo e a cor perdia sentido.
    30 s é metade da folga de drenagem mediana do corpus (~1:05). */
 const GRACE_SEC=30;
 /* A escada recebe o alvo e o tipo da receita: o histórico aplica a mesma régua a
    preparos antigos, de qualquer receita. `timeState` é ela com a receita aberta. */
-function timeStateFor(el,T,steep){
+function timeStateFor(el,T,semLimite){
 const t=Math.floor(el);                 // mesmo truncamento do relógio na tela
-if(t>=RISK_SEC&&!steep)return'risk';    // 4:00 vence tudo (menos na imersão longa)
+if(!semLimite&&t>=RISK_SEC&&t>=T+CORTE_SEC)return t>RISK_SEC?'risk':'limite';   // v37
 if(t>T+GRACE_SEC)return'over';          // passou a folga de escoamento
 if(t>T)return'draining';                // escoando dentro do esperado
 return'ok';
 }
-function timeState(el){return timeStateFor(el,targetSec(),isImmersion());}   // v25
+function timeState(el){return timeStateFor(el,targetSec(),!cortaFiltro());}   // v25
 /* ═══ v36 · O CORTE ═══
    Quem corta a extração tem o porta-filtro numa mão e a jarra na outra: a tela não pode pedir um toque naquela hora.
    Então ela conta para o corte no lugar do número («antes»), diz «CORTE!» no zero («corte») e só depois pergunta quando
-   foi («depois»). As três fases saem do tempo decorrido, como o passo: pausar, trocar de aba ou reabrir o app cai na
-   fase certa. A prova de torra não tem corte e não tem fases. */
+   foi («depois»). As fases saem do tempo decorrido, como o passo: pausar, trocar de aba ou reabrir o app cai na
+   fase certa. A prova de torra não tem corte e não tem fases. v37: «limite» e «risk» são o «depois» quando a escada
+   chega a eles, e o cartão muda com ela. */
 const ANTES_SEC=10,CORTE_SEC=6;
 /* o toque veio menos de `ms` depois de `t`? Vale a hora do próprio toque, que a página ocupada não atrasa; mas, num aparelho em
    que o relógio dos toques ande errado, o botão volta a atender em 3 s, em vez de ficar surdo */
@@ -3252,12 +3323,9 @@ let fimFase='',fimDesde=-1e4;   // a fase na tela · quando os botões do fim ap
 /* metade do último passo, se ele for mais curto que 20 s: o que ele manda fazer ainda precisa ser lido */
 function antesSec(){const n=R.steps.length;return n<2?0:Math.min(ANTES_SEC,Math.floor((R.steps[n-1].atSec-R.steps[n-2].atSec)/2));}
 function faseDoFim(el){
-const T=targetSec();
-return R.cup?'':el>=T+CORTE_SEC?'depois':el>=T?'corte':el>=T-antesSec()?'antes':'';
+const T=targetSec(),st=timeState(el);
+return R.cup?'':st==='limite'||st==='risk'?st:el>=T+CORTE_SEC?'depois':el>=T?'corte':el>=T-antesSec()?'antes':'';
 }
-/* onde se tira o filtro no fim: todo coado, menos quando a drenagem já acabou e o último passo é uma pausa (no Flash Brew,
-   girar a jarra com o gelo). Vale também para a cópia e para a receita da pessoa, que só têm os passos para dizer isso */
-const cortaFiltro=()=>{const s=R.steps,n=s.length;return !isImmersion()&&!(n>2&&s[n-2].type==='wait'&&s[n-3].type==='drain');};
 /* o tempo que corre, no cartão e no botão «Agora». Com o foco no botão, o nome dele espera: o leitor de tela o repetiria a cada segundo */
 const nomeAgora=t=>document.getElementById('pause-btn').setAttribute('aria-label',`Agora, ${t}: gravar o tempo do toque e concluir`);
 function tickFim(el){
@@ -3266,19 +3334,13 @@ const t=fmtShort(el),r=document.getElementById('serve-rel'),a=document.getElemen
 if(a&&a.textContent!==t){a.textContent=t;if(document.activeElement!==a.closest('button'))nomeAgora(t);}
 if(r&&r.textContent!==t){const n=r.textContent.length;r.textContent=t;if(n!==t.length)fitPalavra();}
 }
-/* Texto do selo "tempo × alvo": a tela final e o histórico dizem a mesma coisa. */
-function cmpText(real,alvo){
-const dif=real-alvo;
-return `alvo ${fmtShort(alvo)}\u00a0· ${dif===0?'no alvo':(dif>0?'+':'−')+fmtShort(Math.abs(dif))}`;
-}
-function timerMetaText(el,st){
-const T=targetSec(),e=Math.floor(el),d=Math.abs(e-T);
-if(st==='risk')return e>=T?'⚠ ainda escoa? moagem fina':`⚠ moagem fina demais · alvo ${fmtShort(T)}`;   // v27 · v36: depois do corte, só se ainda escoa
-if(st==='over')return `alvo ${fmtShort(T)} · +${fmtShort(d)}`;
-if(st==='draining')return `${R&&R.steep?'após o corte':R&&R.cup?'depois da prova':R&&R.imm?'depois do fim':'depois do alvo'} · +${fmtShort(d)}`;   // v36: o café pode já ter sido cortado
-if(e===T)return `alvo ${fmtShort(T)} · no alvo`;
-return `alvo ${fmtShort(T)} · faltam ${fmtShort(d)}`;
-}
+/* O tempo diante do alvo, a mesma conta no relógio, na tela final e no histórico. No preparo, o que falta vem por extenso. */
+const difText=(real,alvo,vivo)=>real===alvo?'no alvo':(real>alvo?'+':vivo?'faltam ':'−')+fmtShort(Math.abs(real-alvo));
+const cmpText=(real,alvo)=>`alvo ${fmtShort(alvo)}\u00a0· ${difText(real,alvo)}`;
+/* v37 · a frase de cada estado, uma só para todo lugar. `q`: a receita aberta, ou o que o histórico sabe dela */
+const RISCO_TXT=['Passou do ponto ideal','O risco de amargor aumenta'];
+const fraseDe=(st,q)=>st==='risk'?RISCO_TXT[0].toLowerCase():st==='limite'?'no limite ideal':st==='over'?'passou do alvo':st==='ok'?'dentro do alvo'
+:q.steep?'após o tempo de corte':q.cup?'depois do fim da prova':q.imm?'depois do fim do plano':'depois do alvo';
 /* Fonte única do estado visual do relógio. `frozen` congela o resultado da
    extração encerrada: mesma cor, sem pulsar, sem continuar reagindo. */
 function applyTimeState(el,frozen){
@@ -3286,27 +3348,17 @@ const top=document.getElementById('s3-top');if(!top)return;
 const st=frozen&&frozenState?frozenState:timeState(el);
 top.setAttribute('data-tstate',st);
 top.setAttribute('data-frozen',frozen?'1':'0');
-const m=document.getElementById('brew-meta');
-if(m)textoIco(m,frozen?`encerrado · alvo ${fmtShort(targetSec())}`:timerMetaText(el,st));
-const c=document.getElementById('brew-clock');
-const diz={risk:!frozen&&el>=targetSec()?'se ainda escoa, a moagem está fina demais':'sinal de moagem fina demais',over:'passou do alvo',draining:R&&R.steep?'após o tempo de corte':R&&R.cup?'depois do fim da prova':R&&R.imm?'depois do fim do plano':'depois do alvo',ok:'dentro do alvo'};
-if(c)c.setAttribute('aria-label',`Tempo decorrido, ${diz[st]}`);
+/* v37 · o alvo e a diferença em todos os estados: no risco, eles davam lugar ao diagnóstico */
+escreve('bm-alvo',`alvo ${fmtShort(targetSec())}`);
+escreve('bm-dif',frozen?'encerrado':difText(Math.floor(el),targetSec(),true));
+const c=document.getElementById('brew-clock'),diz=fraseDe(st,R||{});
+if(c)c.setAttribute('aria-label',`Tempo decorrido, ${diz}`);
 /* v24 · leitor de tela: o texto da meta muda a cada segundo e deixou de ser região viva; o estado
-   (alvo atingido, passou do alvo, amargor) é dito uma vez, quando muda */
-if(!frozen&&st!==srState){if(srState!=null)srSay(diz[st].charAt(0).toUpperCase()+diz[st].slice(1)+'.');srState=st;}
+   é dito uma vez, quando muda. v37: o limite e o risco quem diz é o cartão do passo, que é região viva; esta se cala, para não ficar com um estado velho */
+if(!frozen&&st!==srState){if(srState!=null)srSay(st==='limite'||st==='risk'?'':diz.charAt(0).toUpperCase()+diz.slice(1)+'.');srState=st;}
 return st;
 }
 function srSay(t){const e=document.getElementById('brew-sr');if(e&&e.textContent!==t)e.textContent=t;}
-/* marco único ao cruzar 4:00 — som e clarão distintos do beep de despejo. v36: depois do sinal do corte, só o
-   clarão — o café pode já estar na xícara, e quem serve não precisa de um alarme no bolso */
-function announceRisk(){
-if(riskAnnounced)return;riskAnnounced=true;
-flash('risk');
-if(Date.now()-t0>=targetSec()*1000)return;
-beepSeq([[330,.3,.3,0],[247,.45,.3,.28]]);
-vib([200,80,200]);
-}
-
 /* ═══ LACUNA DE RELÓGIO ═══
    Aba suspensa ou tela bloqueada fazem o relógio saltar. O café continuou a
    escoar — pausar seria mentir —, mas os despejos pulados NÃO foram anunciados
@@ -3331,16 +3383,17 @@ function dismissGap(){const el=document.getElementById('gap-notice');if(el){cons
 function passoEm(el){let n=0;R.steps.forEach((s,i)=>{if(el>=s.atSec)n=i;});return n;}
 /* rede de segurança: até quando uma sessão abandonada em prorrogação segue aberta. O encerramento automático nunca pode
    acontecer antes de os 4:00 terem ficado visíveis por um tempo — em receitas curtas o limite chegava aos 3:40 */
-const limiteDe=alvo=>Math.max(alvo+OVERTIME_CAP,RISK_SEC+60);
+const RISCO_MIN=60;   // s · o risco fica na tela pelo menos este tempo
+const limiteDe=alvo=>Math.max(alvo+OVERTIME_CAP,RISK_SEC+RISCO_MIN);
 function brewTick(){
 /* extração encerrada: o resultado está congelado e nenhum tick tardio
    (chamada direta, timer residual) pode reabri-lo */
 if(finalMs!=null)return;
-const elapsed=(Date.now()-t0)/1000;
-document.getElementById('brew-clock').textContent=fmtMs(Date.now()-t0);
+/* v37 · uma leitura da hora por tique: o relógio, o estado, o cartão, a faixa e os botões falam do mesmo instante */
+const elapsed=Math.max(0,(Date.now()-t0)/1000);
+escreve('brew-clock',fmtShort(elapsed));
 /* camada de apresentação sobre o tempo REAL — não altera nenhum cálculo */
-applyTimeState(elapsed,false);
-if(elapsed>=RISK_SEC&&!isImmersion())announceRisk();   // v25
+const st=applyTimeState(elapsed,false);
 const steps=R.steps,newIdx=passoEm(elapsed);
 /* salto de relógio: o ticker roda a 80 ms, então >3 s é suspensão do app */
 /* v29: também quando só UM passo virou durante a parada, se o aviso dele chega mais de 3 s atrasado
@@ -3348,13 +3401,16 @@ const steps=R.steps,newIdx=passoEm(elapsed);
 if(lastTickEl&&elapsed-lastTickEl>3&&(newIdx>curIdx+1||(newIdx===curIdx+1&&elapsed-steps[newIdx].atSec>3&&(steps[newIdx].type==='pour'||steps[newIdx].act))))
 showGap(curIdx,newIdx,elapsed-lastTickEl,elapsed-steps[newIdx].atSec);
 lastTickEl=elapsed;
-const fase=faseDoFim(elapsed),virou=fase!==fimFase;fimFase=fase;   // v36
+const fase=faseDoFim(elapsed),saiu=fimFase,virou=fase!==saiu;fimFase=fase;   // v36
 if(newIdx!==curIdx){curIdx=newIdx;onStepChange(curIdx);}
-else if(virou){renderStep(curIdx);fitCartao();}
+else if(virou){renderStep(curIdx);if(fase==='risk'||saiu==='risk'){buildNextBar();fitNextName();}fitCartao();}
 if(overtime&&elapsed>limiteDe(targetSec())){finishBrew(true,targetSec());return;}
 tickNextBar(elapsed);   // M1: só atualiza o número do countdown
 updateRing(elapsed);
 tickFim(elapsed);
+/* v37 · ao passar do limite, um clarão, uma vez só, sem som nem vibração (v36): o risco vem sempre depois do sinal do corte, e o café
+   pode já estar na xícara. Por último: na volta de uma tela apagada, o passo vira no mesmo tique, e o clarão dele cobria este */
+if(st==='risk'&&!riskAnnounced){riskAnnounced=true;flash('risk');}
 }
 
 function onStepChange(idx){
@@ -3381,7 +3437,7 @@ buildNextBar();
    tempo no tickNextBar do brewTick, depois do encaixe; com a letra da v27, o tempo às vezes leva a barra
    a uma linha a mais. O cartão ficava até 12 px além da área, e o ResizeObserver não refazia, porque no
    fim do tique a área voltava ao tamanho do passo anterior. Só apresentação: nada do motor muda. */
-tickNextBar((Date.now()-t0)/1000);
+tickNextBar(lastTickEl);
 fitNextName();fitCartao();   // depois da barra: a altura dela muda a área do card
 guardaPreparo();
 }
@@ -3455,14 +3511,20 @@ const cs=getComputedStyle(area);
 const avail=area.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
 const base=parseFloat(getComputedStyle(row).fontSize);
 if(!(avail>0)||!(base>0))return;   // tela ainda sem layout
-/* v34 · o mínimo acompanha a letra do aparelho: o triplo do rótulo (no tamanho normal dá 36 px, e valem os 40) */
-const min=Math.max(FIT_MIN_PX,3*parseFloat(getComputedStyle(card.querySelector('.accum-label')).fontSize));
+/* v34 · o mínimo acompanha a letra do aparelho: o triplo do rótulo (no tamanho normal dá 36 px, e valem os 40). v37 · e nunca menos que o relógio */
+const letra=e=>parseFloat(getComputedStyle(e).fontSize),min=Math.max(FIT_MIN_PX,3*letra(card.querySelector('.accum-label')),letra(document.getElementById('brew-clock')));
 const kMin=Math.min(1,Math.ceil(min/base*1000)/1000);   // ★ v32: para cima (o toFixed(3) deixava 39,98 px)
-let k=1;
-while(k>kMin&&(card.offsetHeight>avail+.5||row.scrollWidth>row.clientWidth+.5)){
-k=Math.max(kMin,k-.06);
-card.style.setProperty('--accum-k',k.toFixed(3));
-}
+/* v37 · o número só encolhe enquanto isso serve: deitado, o texto ao lado pode ser o mais alto, e aí basta o pé da coluna do número ficar à vista */
+const poe=k=>card.style.setProperty('--accum-k',k.toFixed(3));
+poe(kMin);
+const teto=Math.max(avail,card.offsetHeight),pe=card.querySelector('.accum-total')||row;
+const sobra=()=>card.offsetHeight>teto+.5||row.scrollWidth>row.clientWidth+.5||pe.getBoundingClientRect().bottom-card.getBoundingClientRect().top>avail+.5;
+card.style.removeProperty('--accum-k');
+if(!sobra())return;
+/* v37 · o maior tamanho que cabe, por metades. De 6 em 6 %, como era, 5 px de altura a menos chegavam a custar 9 do número */
+let k=kMin,nao=1;
+for(let i=0;i<7;i++){const meio=(k+nao)/2;poe(meio);if(sobra())nao=meio;else k=meio;}
+poe(k);
 }
 /* r05 · o mesmo para a espera e a drenagem: se o card não couber na área,
    só o anel (com o número dentro) encolhe, até RING_MIN_PX. Conta direta: o
@@ -3482,7 +3544,10 @@ const avail=area.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBot
 const size=ring.getBoundingClientRect().height,over=card.getBoundingClientRect().height-avail;
 if(!(avail>0)||!(size>0))return;
 if(over>0){
-const k=Math.max(Math.min(1,RING_MIN_PX/size),Math.floor((size-over)/size*1000)/1000);
+/* v37 · o que nem o menor anel resolve é do texto ao lado (deitado): esse tanto não sai do anel, que fica preso na janela */
+const kMin=Math.min(1,RING_MIN_PX/size),janela=area.clientHeight-2*(parseFloat(getComputedStyle(ring).top)||0);
+card.style.setProperty('--ring-k',kMin.toFixed(3));
+const resta=Math.max(0,card.getBoundingClientRect().height-avail),k=Math.max(kMin,Math.min(1,Math.floor(Math.min(size-over+resta,janela)/size*1000)/1000));
 card.style.setProperty('--ring-k',k.toFixed(3));
 }
 /* v34 · quando o texto de cima é comprido, quem cede é o anel (até um quarto), e o centro dele fica na linha dos outros passos */
@@ -3502,7 +3567,22 @@ const g=document.createRange();g.selectNodeContents(e);
 const k=e.getBoundingClientRect().width/g.getBoundingClientRect().width;
 if(k<.9995)e.style.setProperty('--pal-k',(Math.floor(k*1000)/1000).toFixed(3));
 }
-function fitCartao(){fitPourCard();fitRingCard();fitPalavra();}
+/* v37 · o relógio, o alvo e a diferença lado a lado do primeiro ao último segundo. Aos 10:00 o relógio ganha um algarismo e, com a letra do
+   aparelho grande, não cabia: a linha quebrava e o alto crescia no meio do preparo. Cedem juntos, só o que falta, e já no começo */
+function fitTopo(){
+const c=document.getElementById('brew-clock'),d=document.getElementById('bm-dif'),m=d.parentElement,b=c.parentElement,tres=[c,m,d],T=targetSec(),era=[c.textContent,d.textContent],g=document.createRange();
+for(const e of tres)e.style.fontSize='';
+if(!(b.clientWidth>0)||getComputedStyle(m).display!=='grid')return;   // deitado, o alvo e a diferença correm numa linha só
+const livre=b.clientWidth-parseFloat(getComputedStyle(b).columnGap),px=tres.map(e=>parseFloat(getComputedStyle(e).fontSize));
+let k=1;g.selectNodeContents(m);
+for(let s=0;s<=limiteDe(T);s=s*10||600){   // 0:00, 10:00, 100:00: onde o relógio ganha um algarismo
+c.textContent=fmtShort(s);d.textContent=difText(s,T,true);
+k=Math.min(k,livre/(c.getBoundingClientRect().width+g.getBoundingClientRect().width));
+}
+c.textContent=era[0];d.textContent=era[1];
+if(k<1)tres.forEach((e,i)=>{e.style.fontSize=Math.floor(px[i]*k*10)/10+'px';});
+}
+function fitCartao(){fitTopo();fitPourCard();fitRingCard();fitPalavra();}
 /* a área muda de tamanho com a rotação da tela, a faixa de aviso e a 2ª linha
    da barra "A seguir"; as fontes também chegam depois do primeiro desenho */
 window.addEventListener('resize',fitNextName);   // v34: ao girar o aparelho, já no primeiro quadro
@@ -3584,7 +3664,7 @@ area.innerHTML=`<div class="step-wait${s.act?' step-act':''}">
 <div class="step-name">${liga(s.label)}</div>${s.jarAdd||s.note?`
 <div class="step-sub">${liga(s.jarAdd?jarAddNote():notaDe(idx))}</div>`:''}
 </div>
-${anelHTML(antes?antesSec():fmtS(dur),curta(s),antes)}
+${anelHTML(antes?antesSec():fmtShort(dur),curta(s),antes)}
 </div>`;
 }
 else if(s.type==='drain'){
@@ -3594,21 +3674,22 @@ area.innerHTML=`<div class="step-drain">
 <div class="step-type">${ico('baixo')} DRENAGEM</div>
 <div class="step-name">${liga(s.label)}</div>
 </div>
-${anelHTML(antes?antesSec():dur>0?fmtS(dur):'—',curta(s),antes)}
+${anelHTML(antes?antesSec():dur>0?fmtShort(dur):'—',curta(s),antes)}
 </div>`;
 }
 else if(s.type==='serve'){
 /* v36 · no zero, uma palavra que se lê de longe; depois, o tempo que corre e a pergunta que os botões respondem.
    Onde o fim não é um corte (imersão do usuário, Flash Brew), as palavras são neutras */
-const zero=fimFase==='corte',corte=filtro||s.icon==='✂';
+const zero=fimFase==='corte',corte=filtro||s.icon==='✂',limite=fimFase==='limite',risco=fimFase==='risk';
 area.innerHTML=`<div class="step-serve${zero?' is-corte':''}">
 <div class="step-head">
-<div class="step-type">${iconize(zero&&filtro?'✂ AGORA':s.cue||(zero?'✓ AGORA':'✓ PRONTO'))}</div>
-<div class="step-name">${zero&&filtro?'Retire o filtro':liga(s.label)}</div>
+<div class="step-type">${iconize(risco?`⚠ Depois de ${fmtShort(Math.max(RISK_SEC,targetSec()))}`:limite?`⏱ Chegou a ${fmtShort(RISK_SEC)}`:zero&&filtro?'✂ AGORA':s.cue||(zero?'✓ AGORA':'✓ PRONTO'))}</div>
+<div class="step-name">${risco?RISCO_TXT[0]:limite?'Limite ideal':zero&&filtro?'Retire o filtro':liga(s.label)}</div>${risco?`
+<div class="step-sub">${RISCO_TXT[1]}</div>`:''}
 </div>
 ${R.cup?`<div class="serve-icon" aria-hidden="true">${ico('xicara')}</div>`
 :zero?`<div class="serve-icon serve-txt">${corte?'CORTE!':'PRONTO!'}</div>`
-:`<div class="serve-icon serve-txt serve-rel" id="serve-rel" aria-hidden="true">${fmtShort((Date.now()-t0)/1000)}</div>`}
+:`<div class="serve-icon serve-txt serve-rel" id="serve-rel" aria-hidden="true">${fmtShort(lastTickEl)}</div>`}
 <div class="step-foot">${R.cup?`<div class="step-sub">${liga('Prove de novo em 30–60 min, já frio · toque em <b>Concluir</b> quando terminar')}</div>`
 :zero?'':`<div class="step-sub pergunta">${corte?'Quando você cortou?':'Quando terminou?'}</div>`}</div>
 </div>`;
@@ -3622,10 +3703,10 @@ function updateRing(elapsed){
 const s=R.steps[curIdx],antes=fimFase==='antes',agua=antes&&s.type==='pour';   // v36: a contagem para o corte sobre um despejo tem o anel só dela
 if(!agua&&s.type!=='wait'&&s.type!=='drain')return;
 const dur=agua?antesSec():s.dur||0;
-/* dur<=0 deixava o anel cheio e o relógio em 00:00 para sempre */
+/* dur<=0 deixava o anel cheio e o relógio em 0:00 para sempre */
 if(dur<=0){const fl=document.getElementById('ring-fill');
 if(fl)fl.setAttribute('stroke-dashoffset','0');
-const tm=document.getElementById('ring-time');if(tm)tm.textContent=fmtS(0);return;}
+const tm=document.getElementById('ring-time');if(tm)tm.textContent=fmtShort(0);return;}
 const inStep=elapsed-(agua?targetSec()-dur:s.atSec);
 const remaining=Math.max(0,dur-inStep);
 const prog=Math.min(1,(inStep+(dur<=20?.12:0))/dur);   // na etapa curta, a posição de daqui a 0,12 s: é quando a transição chega lá
@@ -3633,7 +3714,7 @@ const C=2*Math.PI*78;
 const fill=document.getElementById('ring-fill');
 const time=document.getElementById('ring-time');
 if(fill)fill.style.strokeDashoffset=Math.round(C*(1-prog)*2)/2;   // v35: a posição de agora, em meias unidades (menos de 1 px): o arco fecha quando o número chega a zero
-if(time)time.textContent=antes?String(Math.ceil(remaining)):fmtS(Math.ceil(remaining));
+if(time)time.textContent=antes?String(Math.ceil(remaining)):fmtShort(Math.ceil(remaining));
 }
 
 /* ═══ NEXT BAR (M1: build 1×/passo, tick só atualiza o número) ═══ */
@@ -3642,7 +3723,7 @@ const bar=document.getElementById('next-bar');
 const ns=R.steps[curIdx+1];
 if(!ns){
 bar.className='next-bar';
-bar.innerHTML=`<div class="next-content is-fim"><span class="next-action">${iconize(overtime?(R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':cortaFiltro()||R.steps[curIdx].icon==='✂'?'✓ Sirva com calma\u00a0· depois você diz quando cortou':'✓ Sem pressa\u00a0· depois você diz quando terminou'):'Última etapa')}</span></div>`;
+bar.innerHTML=`<div class="next-content is-fim"><span class="next-action">${iconize(overtime?(R.cup?'👅 Prove de novo enquanto esfria · toque em Concluir':fimFase==='risk'?'✂ Ainda escoa? Retire o filtro':cortaFiltro()||R.steps[curIdx].icon==='✂'?'✓ Sirva com calma\u00a0· depois você diz quando cortou':'✓ Sem pressa\u00a0· depois você diz quando terminou'):'Última etapa')}</span></div>`;
 return;
 }
 let txt='',cls='next-action',chip='';
@@ -3674,7 +3755,7 @@ let cls='next-bar';
 if(secsLeft<=8&&secsLeft>3)cls='next-bar urgent';
 else if(secsLeft<=3&&secsLeft>0)cls='next-bar critical';
 if(bar.className!==cls)bar.className=cls;   // só toca no DOM quando a classe muda
-if(cd)cd.textContent=secsLeft>0?fmtS(Math.ceil(secsLeft)):'agora';
+if(cd)cd.textContent=secsLeft>0?fmtShort(Math.ceil(secsLeft)):'agora';
 }
 
 /* ═══ FINISH ═══ */
@@ -3698,11 +3779,12 @@ if(!document.querySelector('.modal-overlay.show'))focoNoTitulo(f);   // o prepar
 let conferir=false;
 function renderFinal(){
 const alvo=targetSec(),real=Math.floor(finalMs/1000),st=autoFinished?'auto':frozenState||'ok',ft=document.getElementById('finish-time');
-ft.textContent=fmtMs(finalMs);
+ft.textContent=fmtShort(real);
 ft.setAttribute('data-tstate',st);   // mesma verdade do chip abaixo
+escreve('finish-title',st==='risk'?RISCO_TXT[0]:'Pronto!');   // v37 · o resultado, parado: muda só se a pessoa acertar o tempo
 document.getElementById('finish-sub').innerHTML=`<div class="fin-tempo${conferir?' conf':''}">`+(autoFinished
 ?`<span class="fin-auto">${ico('alerta')} encerrado automaticamente — tempo não confirmado</span> <button type="button" class="fin-ok" onclick="confirmaFinal()">Confirmar ${fmtShort(real)}</button>`
-:`<span class="fin-cmp" data-tstate="${st}">${st==='risk'?ico('alerta'):''}${cmpText(real,alvo)}</span>`)+'</div>'
+:`<span class="fin-cmp" data-tstate="${st}">${st==='risk'?ico('alerta'):''}${cmpText(real,alvo)}<span class="sr-only">, ${fraseDe(st,R)}</span></span>`)+'</div>'
 +'<span class="fin-rec">'+(R.isCustom
 ?`${marcaHTML('📝')} ${esc(R.title)}<br>${esc(R.dripper)}`
 :R.isExtra
@@ -4052,7 +4134,7 @@ const src=R.isExtra?`${R.title} · ${R.champion}`:kas?`Kasuya 4:6 ${R.variantNam
 /* o que o construtor não representa vai para as notas: o gelo, uma espera a mais
    num intervalo e o nome do passo final («Servir sobre gelo fresco») */
 const lines=[];
-if(R.iceFrac)lines.push(`gelo na jarra: ${rnd(totalW()*R.iceFrac)} g (o construtor não conta o gelo)`);
+if(R.iceFrac)lines.push(`gelo na jarra: ${jarraDisp()} g (o construtor não conta o gelo)`);
 steps.forEach(st=>{if((st.type==='wait'||st.type==='drain')&&!usado.has(st))lines.push(`${fmtShort(st.atSec)} ${st.label}`);});
 const sv=steps[steps.length-1];
 if(sv.type==='serve'&&sv.label&&sv.label!=='Servir')lines.push(`${fmtShort(sv.atSec)} ${sv.label}`);
@@ -4373,7 +4455,7 @@ const issue=builderIssue(ratio);
 $('bs-ratio').textContent=ratioLabel(ratio);
 $('bs-ratio-cell').setAttribute('data-bad',issue?'1':'0');
 $('bs-ratio-sr').textContent=issue?', fora da faixa do timer':'';
-const lv=B.imm?'ok':planLevel(T);   // v26: a imersão não tem a régua de 4:00
+const fx=fimExtracao(steps),lv=B.imm?'ok':planLevel(fx);   // v26: a imersão não tem a régua de 4:00
 $('bs-time-cell').setAttribute('data-tstate',lv);
 $('bs-time').textContent=fmtShort(T);
 $('bs-time-sr').textContent=lv==='risk'?', acima de 4:00':lv==='over'?', acima de 3:30':'';
@@ -4384,7 +4466,7 @@ let pk=0;const tlLab=steps.map(s=>s.type==='pour'&&B.pours[pk]?B.pours[pk++].ml:
 const tl=timelineHTML(steps,i=>tlLab[i]);
 $('bld-timeline').innerHTML=tl.bar;$('bld-axis').innerHTML=tl.axis;
 /* mensagem: o bloqueio (proporção) vence o aviso (4:00) */
-const txt=issue||(lv==='risk'?`⚠ O plano passa de 4:00 (${fmtShort(T)}). Dá para salvar, mas o timer vai avisar aos 4:00: tempo assim costuma ser sinal de moagem fina demais.`:'');
+const txt=issue||(lv==='risk'?`⚠ A extração vai a ${fmtShort(fx)}, e depois de 4:00 o risco de amargor aumenta. Dá para salvar${filtroFora(steps)?'':': no preparo, o aviso só vem depois do alvo'}.`:'');
 const msg=$('bld-msg');
 textoIco(msg,txt);
 msg.hidden=!txt;
@@ -4788,7 +4870,7 @@ const s=document.getElementById('bld-imm');if(!s||!B)return;
 s.setAttribute('aria-checked',String(!!B.imm));
 document.getElementById('bld-imm-d').textContent=B.imm
 ?'Sem alerta de 4:00, e os tempos não mudam com a dose. Depois da água vêm as etapas: esperas e ações.'
-:'Coado: o timer avisa depois de 4:00, e os tempos acompanham a dose.';
+:'Coado: o timer avisa depois de 4:00, ou do alvo, se ele for maior, e os tempos acompanham a dose.';
 }
 function etapaHTML(i){
 const e=B.etapas[i],pd=etapaPadrao(e),k0=e.act?e.icon:'wait';
@@ -4947,6 +5029,7 @@ if(typeof e.ts!=='number'||!isFinite(e.ts)||e.ts<=0)return;
 const acid=nota(e.acid),strength=nota(e.strength),rated=acid!=null&&strength!=null;
 rows.push({i,key:e.key,ms:e.ms,sec:Math.floor(e.ms/1000),ts:e.ts,target:histNum(e.target),
 dose:histNum(e.dose),water:histNum(e.water),ratio:histRatio(e.ratio),auto:e.auto===true,
+total:histNum(e.yield)||histNum(e.dose*histRatio(e.ratio)),   // v37: o total que a tela mostrou; nas linhas antigas, pela proporção
 acid:rated?acid:null,strength:rated?strength:null,
 name0:typeof e.champion==='string'?e.champion.trim().slice(0,NAME_MAX):'',
 grind:noteTxt(e.grind,GRIND_MAX),coffee:noteTxt(e.coffee,COFFEE_MAX),imm:e.imm===true});   // v26: imm
@@ -4967,13 +5050,13 @@ b.setAttribute('aria-label',n===1?'Histórico: 1 preparo gravado':`Histórico: $
    mais, vale o nome que foi gravado junto com o preparo. */
 function histInfo(key,name0,customs,imm0){   // v26: imm0 = o que a linha gravou
 const x=EXTRAS.find(e=>(e.key||e.id)===key);
-if(x)return{ic:x.flag,name:x.title,dripper:x.dripperShort||x.dripper,steep:!!x.steep,imm:!!x.imm,jarTemp:x.jarTemp||0,jarAfter:!!x.jarAfter,cup:!!x.cup,iceFrac:x.iceFrac||0};   // v25: cup · v33: jarAfter
+if(x)return{ic:x.flag,name:x.title,dripper:x.dripperShort||x.dripper,steep:!!x.steep,imm:!!x.imm,jarTemp:x.jarTemp||0,jarAfter:!!x.jarAfter,cup:!!x.cup,fora:filtroFora(x.steps||[]),iceFrac:x.iceFrac||0};   // v25: cup · v33: jarAfter
 const v=KASUYA.find(k=>'kasuya_'+k.variantName===key);
 if(v)return{ic:medals[1],name:`Kasuya 4:6 · ${v.variantName}`,dripper:'Hario V60',steep:false,iceFrac:0};
 const r=RECIPES.find(q=>q.id===key&&!q.isVariantGroup);
 if(r)return{ic:medals[r.place],name:`${r.champion} · ${r.year}`,dripper:r.dripperShort||r.dripper,steep:!!r.steep,iceFrac:r.iceFrac||0};
 const c=customs.find(q=>'custom_'+q.id===key);
-if(c)return{ic:'📝',name:c.name,dripper:c.dripper||'Coado',steep:false,imm:!!c.imm,iceFrac:0};
+if(c)return{ic:'📝',name:c.name,dripper:c.dripper||'Coado',steep:false,imm:!!c.imm,fora:filtroFora(customSteps(c)),iceFrac:0};
 return{ic:'📝',name:name0||'Receita apagada',dripper:null,steep:false,imm:!!imm0,iceFrac:0,gone:true};
 }
 const p2=n=>String(n).padStart(2,'0');
@@ -4986,19 +5069,21 @@ if(dif===0)return'HOJE';
 if(dif===1)return'ONTEM';
 return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`+(d.getFullYear()!==new Date(now).getFullYear()?`/${d.getFullYear()}`:'');
 }
+/* v37 · o gelo ou a água da jarra de um preparo gravado (0: não tem, ou a linha é antiga e já trazia o total na água) */
+const histJarra=(r,f)=>f.iceFrac&&r.water!=null&&r.total!=null?Math.max(0,jarraDe(r.total,r.water)):0;
 function histCardHTML(r,f){
-const st=r.target!=null&&!(r.auto&&r.sec===r.target)?timeStateFor(r.sec,r.target,f.steep||f.cup||f.imm):null;   // v25 · v26 · v36: o alvo que ninguém confirmou não é «no alvo»
-const diz={risk:'sinal de moagem fina demais',over:'passou do alvo',draining:f.steep?'após o tempo de corte':f.cup?'depois do fim da prova':f.imm?'depois do fim do plano':'depois do alvo',ok:'dentro do alvo'};
+const st=r.target!=null&&!(r.auto&&r.sec===r.target)?timeStateFor(r.sec,r.target,f.steep||f.cup||f.imm||f.fora):null;   // v25 · v26 · v36: o alvo que ninguém confirmou não é «no alvo»
 const d=new Date(r.ts);
 const meta=[f.gone?'receita apagada':esc(f.dripper)];
 if(r.dose!=null)meta.push(fmtDose(r.dose));
 /* no Flash Brew a água da linha é só a quente; o gelo sai da mesma conta do setup */
-if(r.water!=null)meta.push(`${rnd(r.water)} ml`+(f.iceFrac&&r.dose!=null&&r.ratio!=null?` + ${rnd(r.dose*r.ratio*f.iceFrac)} g ${f.jarAfter?'de água depois':f.jarTemp?'de água na jarra':'gelo'}`:''));   // v31 · v33: a água do fim
+const jarra=histJarra(r,f);
+if(r.water!=null)meta.push(`${rnd(r.water)} ml`+(jarra?` + ${jarra} ${f.jarAfter?'ml de água depois':f.jarTemp?'ml de água na jarra':'g gelo'}`:''));   // v31 · v33: a água do fim
 if(r.ratio!=null)meta.push(ratioLabel(r.ratio));
 const rated=r.acid!=null;
 return `<article class="hist-card">
 <div class="hc-top"><span class="hc-ic" aria-hidden="true">${marcaHTML(f.ic)}</span><span class="hc-name">${liga(esc(f.name))}</span><span class="hc-hour">${p2(d.getHours())}:${p2(d.getMinutes())}</span></div>
-<div class="hc-time"><span class="hc-real">${fmtShort(r.sec)}</span>${st?`<span class="fin-cmp" data-tstate="${st}">${st==='risk'?ico('alerta'):''}${cmpText(r.sec,r.target)}<span class="sr-only">, ${diz[st]}</span></span>`:''}</div>
+<div class="hc-time"><span class="hc-real">${fmtShort(r.sec)}</span>${st?`<span class="fin-cmp" data-tstate="${st}">${st==='risk'?ico('alerta'):''}${cmpText(r.sec,r.target)}<span class="sr-only">, ${fraseDe(st,f)}</span></span>`:''}</div>
 <div class="hc-meta">${liga(meta.join(' · '))}</div>${(r.grind||r.coffee)?`<div class="hc-note">${liga([r.grind?'Moagem '+esc(r.grind):'',r.coffee?esc(r.coffee):''].filter(Boolean).join(' · '))}</div>`:''}
 ${r.auto?'<div class="hc-auto">encerrou sozinho · tempo não confirmado</div>':''}
 <div class="hc-foot"><div class="hc-tip${rated?'':' none'}">${rated?coachingTipFor(r.acid,r.strength,f.cup?'cup':(f.steep||f.imm)).split(' · ').map(t=>`<span class="hc-part">${iconize(liga(esc(semEmoji(t))))}</span>`).join('<span class="sr-only"> · </span>'):'sem avaliação'}</div>
@@ -5196,7 +5281,7 @@ say('dt-st-save',msg.baixou+name);
 }
 /* A planilha: as linhas que o histórico mostra, com os mesmos números. Texto que começa com = + - @
    vira texto (apóstrofo), para o Excel não tomar por fórmula. */
-const CSV_HEAD='data;hora;receita;dripper;dose (g);água (ml);proporção (1:x);tempo (s);alvo (s);encerrou sozinho;acidez;força;moagem;café';
+const CSV_HEAD='data;hora;receita;dripper;dose (g);água (ml);proporção (1:x);tempo (s);alvo (s);encerrou sozinho;acidez;força;moagem;café;gelo ou água da jarra (g ou ml)';   // v37: a última coluna fecha a conta da proporção
 const ACID_TXT=['azedo','equilíbrio','amargo'],STRENGTH_TXT=['forte','médio','leve'];
 function csvCell(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 const csvNum=v=>v==null?'':String(Math.round(v*10)/10).replace('.',',');
@@ -5209,7 +5294,7 @@ const d=new Date(r.ts),f=info(r);
 out.push([`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`,`${p2(d.getHours())}:${p2(d.getMinutes())}`,
 csvCell(f.name),csvCell(f.dripper||''),csvNum(r.dose),r.water==null?'':String(Math.round(r.water)),csvNum(r.ratio),
 String(r.sec),r.target==null?'':String(r.target),r.auto?'sim':'não',
-r.acid!=null?ACID_TXT[r.acid]:'',r.strength!=null?STRENGTH_TXT[r.strength]:'',csvCell(r.grind),csvCell(r.coffee)].join(';'));
+r.acid!=null?ACID_TXT[r.acid]:'',r.strength!=null?STRENGTH_TXT[r.strength]:'',csvCell(r.grind),csvCell(r.coffee),histJarra(r,f)||''].join(';'));
 });
 return '\uFEFF'+out.join('\r\n')+'\r\n';
 }
@@ -5344,7 +5429,7 @@ t0=d.pausa==null?d.t0:Date.now()-d.pausa*1000;
 if(d.el>limiteDe(d.alvo)){finishBrew(true,d.alvo);return;}   // «Guardar»: a tela final, com o alvo não confirmado
 /* a tela do instante em que o app saiu; o tique que vem em seguida conta o que passou desde então */
 const visto=Math.min(d.visto,d.el);
-curIdx=Math.min(passoEm(visto),R.steps.length-2);lastTickEl=Math.max(.001,visto);riskAnnounced=visto>=RISK_SEC;
+curIdx=Math.min(passoEm(visto),R.steps.length-2);lastTickEl=Math.max(.001,visto);riskAnnounced=timeState(visto)==='risk';
 renderStep(curIdx);updateDots();buildNextBar();
 brewTick();
 if(d.pausa!=null){clearInterval(ticker);ticker=null;pausedElapsed=d.pausa;setPaused(true);}
