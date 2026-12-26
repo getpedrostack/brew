@@ -11,7 +11,7 @@ const st=JSON.parse(w.localStorage.getItem('wbrc_v1'));
 A.deepStrictEqual(Object.keys(st.recipes),['jaafar2026']);
 A.ok(!('lixo' in st.recipes.jaafar2026));
 ev("pickRecipe('kwong2026')");A.ok(!w.document.getElementById('pwn'));
-ev("pickRecipe('jaafar2026')");const h=$('setup-memory').innerHTML;
+ev("pickRecipe('jaafar2026')");const h=$('setup-memory').innerHTML.replace(/&nbsp;/g,' ');   // v40: o número não se separa da unidade
 A.ok(/17 g/.test(h)&&/22 clicks/.test(h)&&!/<b>/.test(h));A.strictEqual(ev('dose'),17);
 console.log('1 ok · cópia restaurada');}
 // 2 · encerramento automático grava o alvo, a confirmar (desde a v36; antes, o limite), e não a hora da volta; 3 · aviso de passo atrasado
