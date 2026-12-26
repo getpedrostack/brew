@@ -198,7 +198,7 @@ b,strong{font-weight:700}
 /* grupos */
 .year-group,.extras-group,.mine-group{margin-bottom:var(--s6)}
 .year-header,.extras-header.is-mine,.extras-group:not(.eh-fold) .extras-header{margin-bottom:var(--s2)}
-:where(.recipe-card,.extra-card)+:is(.recipe-card,.extra-card,.create-card){margin-top:var(--s2)}
+:where(.recipe-card,.extra-card,.podium-card)+:is(.recipe-card,.extra-card,.create-card,.podium-card){margin-top:var(--s2)}
 .eh-ic{display:none}
 /* extras: abre e fecha · moldura de botão, para não ler como título do primeiro ano */
 .eh-h{font:inherit}
@@ -211,6 +211,9 @@ b,strong{font-weight:700}
 .extras-group.open .extras-body{padding-top:var(--s2)}
 /* cartão da receita, da casa ou de campeonato */
 .recipe-card,.extra-card{padding:var(--s3) var(--s4)}
+/* v39 · só a colocação: sem moldura nem fundo, porque não se abre; a medalha e o nome ficam no eixo dos cartões vizinhos (1 px é a linha deles) */
+.podium-card{padding:calc(var(--s3) + 1px) calc(var(--s4) + 1px)}
+.podium-card .rc-name{color:var(--text-dim)}
 /* o ícone mora na margem de 40 px: o que não couber ao lado do nome desce para a coluna do texto */
 .rc-top,.ex-top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--s1) var(--s3);padding-left:var(--s10)}
 .rc-place,.ex-flag{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:28px;height:28px;margin:-3px 0 -3px calc(0px - var(--s10));font-size:var(--t-22);line-height:var(--lh-num);color:var(--text-dim)}
@@ -971,7 +974,7 @@ textarea.bld-in{height:auto;min-height:88px;padding:var(--s3);line-height:var(--
 .s1-top .chips{grid-area:2/1/auto/-1;margin-top:var(--s3)}
 .year-group,.mine-group,.extras-group:not(.eh-fold),.extras-body:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
 :is(.year-group,.mine-group,.extras-group)>:is(.year-header,.extras-header){grid-column:1/-1;margin-bottom:0}
-:is(.year-group,.mine-group,.extras-group,.extras-body)>:is(.recipe-card,.extra-card,.create-card){margin-top:0}
+:is(.year-group,.mine-group,.extras-group,.extras-body)>:is(.recipe-card,.extra-card,.create-card,.podium-card){margin-top:0}
 /* na mesma linha, os nomes começam juntos e os dados terminam juntos, com um nome de uma ou de duas linhas */
 :is(.year-group,.mine-group,.extras-group,.extras-body)>:is(.recipe-card,.extra-card){display:flex;flex-direction:column}
 :is(.rc-meta,.ex-meta){order:2;margin-top:auto;padding-top:var(--s2)}
@@ -1588,7 +1591,6 @@ function textoIco(el,t){t=String(t==null?'':t);if(el.dataset.t===t)return;el.dat
      fonte     [rótulo, endereço] do que foi lido
      sobre     o equipamento, e o que o app completou porque não foi publicado
      desc      o que é preciso saber antes de começar
-     semFonte  a receita da apresentação não foi publicada: o que está aqui é um roteiro do app, e a tela diz isso
      rev, era  a versão em que a receita foi corrigida; a dose e a proporção que ela tinha antes (restoreDose)
      fixo      passo com a válvula fechada: é imersão, e dura o mesmo em qualquer dose (applyTimeScale)
      xicara    o passo acaba pelo peso do que saiu, nesta parte da água, e não pelo relógio (`descarte`: não se bebe)
@@ -1710,16 +1712,6 @@ designDose:15.5,steps:[
 {atSec:90,type:'pour',label:'4º Despejo',frac:50/250,temp:91},
 {atSec:120,type:'pour',label:'5º Despejo',frac:50/250,temp:91},
 {atSec:160,type:'serve',label:'Servir'}]},
-{id:'giachgia2023',year:2023,place:2,flag:'🇬🇷',champion:'Savina Giachgia',country:'Grécia',
-dripper:'Hario V60',ratio:15,semFonte:true,
-sobre:'O que está aqui é um roteiro de V60 do próprio app, e não a receita de Savina Giachgia.',
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:40,type:'pour',label:'2º Despejo',frac:70/300,temp:93},
-{atSec:80,type:'pour',label:'3º Despejo',frac:70/300,temp:93},
-{atSec:120,type:'pour',label:'4º Despejo',frac:60/300,temp:93},
-{atSec:160,type:'pour',label:'5º Despejo',frac:50/300,temp:93},
-{atSec:210,type:'serve',label:'Servir'}]},
 {id:'um2023',year:2023,place:3,flag:'🇧🇷',champion:'Garam Victor Um',country:'Brasil',
 dripper:'Dripper de metal + tela',ratio:280/20,rev:38,era:[20,15],
 sobre:'Dripper de metal com a tela da Hario; o papel entra sob a tela entre o primeiro e o segundo despejo. A hora de pôr o papel não foi dita (1:10 é do app), e a do terceiro despejo foi medida no vídeo.',fonte:[palco('Q4Njn07-uhM')],
@@ -1808,15 +1800,6 @@ designDose:14,steps:[
 {atSec:65,type:'pour',label:'3º Despejo',frac:30/200,temp:91,note:'em círculos'},
 {atSec:100,type:'pour',label:'4º Despejo',frac:70/200,temp:91,note:'no centro'},
 {atSec:180,type:'serve',label:'Servir'}]},
-{id:'galtieri2019',year:2019,place:3,flag:'🇮🇹',champion:'Alessandro Galtieri',country:'Itália',
-dripper:'Hario V60',ratio:15,semFonte:true,
-sobre:'O que está aqui é um roteiro de V60 do próprio app, e não a receita de Alessandro Galtieri.',
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:75,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:115,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:185,type:'serve',label:'Servir'}]},
 // ═══ 2018 Brazil ═══
 {id:'fukahori2018',year:2018,place:1,flag:'🇨🇭',champion:'Emi Fukahori',country:'Suíça',
 dripper:'GINA',ratio:220/17,
@@ -1829,24 +1812,6 @@ designDose:17,steps:[
 {atSec:105,type:'pour',fixo:true,label:'3ª Fase · Final',frac:70/220,temp:80,note:'válvula fechada'},
 {atSec:150,type:'drain',...ABRE,label:'Abra a válvula',note:'deixe escorrer',dur:25},
 {atSec:175,type:'serve',label:'Servir'}]},
-{id:'beng2018',year:2018,place:2,flag:'🇲🇾',champion:'Regine Wai Yee Beng',country:'Malásia',
-dripper:'Hario V60',ratio:15,semFonte:true,
-sobre:'A apresentação foi num sifão: 200 g de água, 1:14,7 e 2:30, sem dizer a temperatura nem a agitação. O que está aqui é um roteiro de V60 do próprio app, e não a receita de Regine Wai Yee Beng.',fonte:[palco('DOnNXeR4PKQ')],
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:70,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:110,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:180,type:'serve',label:'Servir'}]},
-{id:'koremtas2018',year:2018,place:3,flag:'🇬🇷',champion:'Stathis Koremtas',country:'Grécia',
-dripper:'Hario V60',ratio:15,semFonte:true,
-sobre:'O que está aqui é um roteiro de V60 do próprio app, e não a receita de Stathis Koremtas em 2018.',
-designDose:20,steps:[
-{atSec:0,type:'pour',label:'Bloom',frac:50/300,temp:93},
-{atSec:35,type:'pour',label:'2º Despejo',frac:80/300,temp:93},
-{atSec:75,type:'pour',label:'3º Despejo',frac:80/300,temp:93},
-{atSec:115,type:'pour',label:'4º Despejo',frac:90/300,temp:93},
-{atSec:185,type:'serve',label:'Servir'}]},
 // ═══ 2017 Budapest ═══
 {id:'wang2017',year:2017,place:1,flag:'🇹🇼',champion:'Chad Wang',country:'Taiwan',
 dripper:'Hario V60',ratio:250/15,rev:38,
@@ -1914,6 +1879,13 @@ designDose:14,steps:[
 {atSec:30,type:'pour',label:'Despejo Principal',frac:206/236,temp:93,note:'de uma vez'},
 {atSec:130,type:'serve',label:'Servir'}]},
 ];
+/* v39 · quem subiu ao pódio e nunca publicou a receita: a lista mostra só a colocação. Até a v38 havia aqui um roteiro do app (V60, 20 g, 1:15).
+   O id fica: o histórico de quem preparou esse roteiro e o preparo que atravessa a troca de versão (lePreparo) ainda chegam por ele. */
+const SO_COLOCACAO=[
+{id:'giachgia2023',year:2023,place:2,flag:'🇬🇷',champion:'Savina Giachgia',country:'Grécia'},
+{id:'galtieri2019',year:2019,place:3,flag:'🇮🇹',champion:'Alessandro Galtieri',country:'Itália'},
+{id:'beng2018',year:2018,place:2,flag:'🇲🇾',champion:'Regine Wai Yee Beng',country:'Malásia'},
+{id:'koremtas2018',year:2018,place:3,flag:'🇬🇷',champion:'Stathis Koremtas',country:'Grécia'}];
 
 /* ═══ KASUYA VARIANTS (separate array) ═══ */
 const KASUYA=[
@@ -2670,6 +2642,8 @@ return `${m.designDose?'receita para '+String(m.designDose).replace('.',',')+' g
 function buildList(){
 const extras=EXTRAS.filter(e=>matchesFilter(e,true)&&matchesSearch(e));
 const recipes=RECIPES.filter(r=>matchesFilter(r,false)&&matchesSearch(r));
+/* v39 · a colocação sem receita não tem dripper: aparece na lista completa e na busca, nunca num filtro, e não conta como receita */
+const lugares=filterMode==='all'?SO_COLOCACAO.filter(matchesSearch):[];
 /* receitas do usuário: a editada por último primeiro. Não são "Extras", mas
    entram nos filtros de dripper e na busca como qualquer outra. */
 const mine=loadCustoms().sort((a,b)=>(b.updated||0)-(a.updated||0)).map(customToRecipe)
@@ -2727,13 +2701,26 @@ ${fold?'</div>':''}</section>`;
 }
 
 const byYear={};
-recipes.forEach(r=>{if(!byYear[r.year])byYear[r.year]=[];byYear[r.year].push(r);});
+[...recipes,...lugares].sort((a,b)=>a.place-b.place).forEach(r=>{if(!byYear[r.year])byYear[r.year]=[];byYear[r.year].push(r);});
 const years=Object.keys(byYear).sort((a,b)=>b-a);
-html+=years.map(year=>`
+html+=years.map(year=>{
+const n=byYear[year].filter(r=>!lugares.includes(r)).length;
+return `
 <section class="year-group" aria-labelledby="yr-${year}">
-<h2 class="year-header" id="yr-${year}"><span>${year}</span>
-<span class="yh-n">${byYear[year].length} receita${byYear[year].length>1?'s':''}</span></h2>
+<h2 class="year-header" id="yr-${year}"><span>${year}</span>${n?`
+<span class="yh-n">${n} receita${n>1?'s':''}</span>`:''}</h2>
 ${byYear[year].map(r=>{
+if(lugares.includes(r))return `<div class="podium-card">
+<span class="sr-only">${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. Receita não publicada.</span>
+<span class="rc-top" aria-hidden="true">
+<span class="rc-place">${marcaHTML(medals[r.place])}</span>
+<span class="rc-info">
+<span class="rc-name">${r.champion}</span>
+<span class="rc-method">Receita não publicada&nbsp;· ${r.country}</span>
+</span>
+<span class="rc-flag">${r.flag}</span>
+</span>
+</div>`;
 const m=recipeMeta(r);
 if(r.isVariantGroup){
 return `<button type="button" class="recipe-card place-${r.place}" onclick="openVariants()"
@@ -2751,12 +2738,12 @@ aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}, ${r.dri
 </button>`;
 }
 return `<button type="button" class="recipe-card place-${r.place}" onclick="pickRecipe('${r.id}')"
-aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.semFonte?'Receita não publicada; roteiro do app em ':''}${r.dripper}, proporção ${ratioLabel(r.ratio).replace(':',' para ')}. ${metaSpoken(m)}">
+aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.dripper}, proporção ${ratioLabel(r.ratio).replace(':',' para ')}. ${metaSpoken(m)}">
 <span class="rc-top">
 <span class="rc-place" aria-hidden="true">${marcaHTML(medals[r.place])}</span>
 <span class="rc-info">
 <span class="rc-name">${r.champion}</span>
-<span class="rc-method">${r.semFonte?'Receita não publicada':r.dripper}&nbsp;· ${r.country}</span>
+<span class="rc-method">${r.dripper}&nbsp;· ${r.country}</span>
 </span>
 <span class="rc-side"><span class="rc-ratio" aria-hidden="true">${ratioLabel(r.ratio)}</span>
 <span class="rc-flag" aria-hidden="true">${r.flag}</span></span>
@@ -2764,9 +2751,9 @@ aria-label="${placeName[r.place]}, ${year}: ${r.champion}, ${r.country}. ${r.sem
 <span class="rc-meta" aria-hidden="true">${metaTags(m)}</span>
 </button>`;
 }).join('')}
-</section>`).join('');
+</section>`;}).join('');
 
-if(!mine.length&&!extras.length&&!recipes.length){
+if(!mine.length&&!extras.length&&!recipes.length&&!lugares.length){
 html=`<div class="empty-state" role="status">
 <div class="es-ic" aria-hidden="true">${ico('xicara')}</div>
 <div class="es-t">Nenhuma receita encontrada</div>
@@ -2881,10 +2868,10 @@ renderSetup();show('s-setup');
 }
 
 /* ═══ PICK RECIPE ═══ */
-function pickRecipe(id){
+function pickRecipe(id,r=RECIPES.find(q=>q.id===id)){
 redo=null;cameFromHistory=false;   // v22
 ensureAudio();wakeLockOn();
-R=JSON.parse(JSON.stringify(RECIPES.find(r=>r.id===id)));
+R=JSON.parse(JSON.stringify(r));
 cameFromVariants=false;restoreDose();
 applyTimeScale();
 buildAccumCache();
@@ -3156,16 +3143,16 @@ if(ed){ed.hidden=!R.isCustom;if(sp)sp.hidden=!!R.isCustom;}
 /* imersão: o construtor não tem esse modelo (a cópia ganharia alerta de 4:00) */
 const cpb=document.getElementById('setup-copy');if(cpb)cpb.hidden=!!R.isCustom||!!R.cup||!!R.jarTemp;   // v31: nem na jarra com água (o construtor não tem a jarra)   // v26: a AeroPress ganha cópia; a prova continua sem
 const nl=document.getElementById('recipe-note-label');
-if(nl)nl.textContent=R.isCustom?'Suas notas':R.semFonte?'Receita não publicada':'Sobre a receita';
+if(nl)nl.textContent=R.isCustom?'Suas notas':'Sobre a receita';
 /* nota descritiva (só aparece quando a receita traz uma) */
 const note=document.getElementById('recipe-note');
 if(note){
-const d=marcas(R.semFonte?R.sobre:R.desc);   // v38: a receita que não foi publicada diz isso antes dos despejos
+const d=marcas(R.desc);
 if(d){document.getElementById('recipe-note-text').innerHTML=liga(esc(d));note.hidden=false;}
 else note.hidden=true;
 }
 /* v38 · de onde vem: o equipamento e o que o app completou, e um toque até a fonte */
-const org=document.getElementById('recipe-src'),so=R.semFonte?'':marcas(R.sobre)||'',fo=R.fonte||[],ot=document.getElementById('recipe-src-text');
+const org=document.getElementById('recipe-src'),so=marcas(R.sobre)||'',fo=R.fonte||[],ot=document.getElementById('recipe-src-text');
 org.hidden=!so&&!fo.length;ot.innerHTML=liga(esc(so));ot.hidden=!so;
 document.getElementById('recipe-src-links').innerHTML=fo.map(([q,u])=>`<a class="src-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(q)} (abre em nova aba)"><span>${liga(esc(q))}</span>${ico('fora')}</a>`).join('');
 
@@ -5225,9 +5212,11 @@ const v=KASUYA.find(k=>'kasuya_'+k.variantName===key);
 if(v)return{ic:medals[1],name:`Kasuya 4:6 · ${v.variantName}`,dripper:'Hario V60',steep:false,iceFrac:0};
 const r=RECIPES.find(q=>q.id===key&&!q.isVariantGroup);
 if(r)return{ic:medals[r.place],name:`${r.champion} · ${r.year}`,dripper:r.dripperShort||r.dripper,steep:!!r.steep,iceFrac:r.iceFrac||0};
+const p=SO_COLOCACAO.find(q=>q.id===key);
+if(p)return{ic:medals[p.place],name:`${p.champion} · ${p.year}`,dripper:'Hario V60',steep:false,iceFrac:0,gone:'Hario V60 · receita retirada do app'};   // v39
 const c=customs.find(q=>'custom_'+q.id===key);
 if(c)return{ic:'📝',name:c.name,dripper:c.dripper||'Coado',steep:false,imm:!!c.imm,fora:filtroFora(customSteps(c)),iceFrac:0};
-return{ic:'📝',name:name0||'Receita apagada',dripper:null,steep:false,imm:!!imm0,iceFrac:0,gone:true};
+return{ic:'📝',name:name0||'Receita apagada',dripper:null,steep:false,imm:!!imm0,iceFrac:0,gone:'receita apagada'};
 }
 const p2=n=>String(n).padStart(2,'0');
 /* Dia do aparelho: HOJE, ONTEM, 12/11 e, em outro ano, 30/12/2025. */
@@ -5244,7 +5233,7 @@ const histJarra=(r,f)=>f.iceFrac&&r.water!=null&&r.total!=null?Math.max(0,jarraD
 function histCardHTML(r,f){
 const st=r.target!=null&&!(r.auto&&r.sec===r.target)?timeStateFor(r.sec,r.target,f.steep||f.cup||f.imm||f.fora):null;   // v25 · v26 · v36: o alvo que ninguém confirmou não é «no alvo»
 const d=new Date(r.ts);
-const meta=[f.gone?'receita apagada':esc(f.dripper)];
+const meta=[f.gone||esc(f.dripper)];
 if(r.dose!=null)meta.push(fmtDose(r.dose));
 /* no Flash Brew a água da linha é só a quente; o gelo sai da mesma conta do setup */
 const jarra=histJarra(r,f);
@@ -5607,7 +5596,8 @@ return o[0].type==='pour'&&!o[0].atSec&&o[o.length-1].type==='serve'&&o.every((s
 function lePreparo(){
 const d=guardado(PREPARO_KEY);
 if(!d||typeof d.key!=='string'||![d.dose,d.ratio,d.alvo,d.t0,d.visto,d.ts,d.pausa==null?0:d.pausa].every(Number.isFinite))return null;
-const q=receitaDe(d.key),agora=Date.now(),el=d.pausa==null?(agora-d.t0)/1000:d.pausa,igual=q&&passosDe(q.r)===d.passos,antes=q&&!igual&&!(q.r.updated>d.t0)?passosDeAntes(d.passos):null;   // a receita que a pessoa editou depois de começar não volta (v36)
+const s=SO_COLOCACAO.find(r=>r.id===d.key);   // v39: a receita saiu do app, mas o preparo que já corria termina, com os passos que tinha
+const q=s?{r:s,abre:()=>pickRecipe(s.id,{...s,dripper:'Hario V60',ratio:15,designDose:20,steps:antes,desc:'A receita não foi publicada. Este é um roteiro de V60 do próprio app, que saiu da lista.'})}:receitaDe(d.key),agora=Date.now(),el=d.pausa==null?(agora-d.t0)/1000:d.pausa,igual=q&&!s&&passosDe(q.r)===d.passos,antes=q&&!igual&&!(q.r.updated>d.t0)?passosDeAntes(d.passos):null;   // a receita que a pessoa editou depois de começar não volta (v36)
 return q&&(igual||antes)&&el>=0&&agora-d.ts<432e5?{...d,q,el,antes}:null;
 }
 function retomaPreparo(d){
